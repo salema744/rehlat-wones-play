@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المحادثة</title>
+<script data-goatcounter="https://rehlatwones.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<style>
+/* Matches the home page of رحلة مع ونس: sky-blue ground, Baloo Bhaijaan 2, colourful press-down blocks */
+body{margin:0}[hidden]{display:none!important}
+:root{
+  --bg:#EAF5FF;--surface:#FFFFFF;--ink:#22305A;--muted:#66759A;--line:#D3E2F4;
+  --olive:#2F6FEB;--olive-soft:#E3EDFF;--terra:#7C4DFF;--terra-soft:#EEE8FF;
+  --ok:#14995F;--ok-soft:#DDF6EA;--bad:#E5484D;--bad-soft:#FFE5E7;
+  --sun:#FFC83D;--sun-e:#E3A000;--grass:#5BD08F;--grass-e:#2FA765;--sky:#6FB6FF;--sky-e:#3C8CE6;
+  --berry:#FF8AA6;--berry-e:#E35D7F;--grape:#B48CFF;--grape-e:#8A5CF0;--blk-ink:#22305A;
+  --f-body:"Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif;--f-word:"Noto Naskh Arabic","Amiri",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B33;--surface:#18284A;--ink:#EAF0FF;--muted:#9FB0D6;--line:#2A3D66;--olive:#7EA6FF;--olive-soft:#1E3360;--terra:#B69CFF;--terra-soft:#2D2452;--ok:#4AD39A;--ok-soft:#163A2C;--bad:#FF7A80;--bad-soft:#3E1F27;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B33;--surface:#18284A;--ink:#EAF0FF;--muted:#9FB0D6;--line:#2A3D66;--olive:#7EA6FF;--olive-soft:#1E3360;--terra:#B69CFF;--terra-soft:#2D2452;--ok:#4AD39A;--ok-soft:#163A2C;--bad:#FF7A80;--bad-soft:#3E1F27;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding-inline:16px;padding-block:18px 28px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-weight:800;margin:0;line-height:1.25;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:26px;font-weight:800;color:var(--olive);line-height:1}
+.brand small{display:block;font-size:13px;color:var(--muted);margin-top:4px;font-weight:500}
+.back{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:4px 12px;font-weight:700;color:var(--ink);text-decoration:none;flex:none}
+.hello{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:22px;background:var(--olive);color:#FDFAF5}
+.hello h1{font-size:clamp(26px,7vw,36px)}
+.hello p{opacity:.92}
+.player{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#ffffff26;border-radius:999px;padding:2px 4px 2px 12px;width:fit-content}
+.player svg{width:38px;height:38px}
+.player button{border:0;background:#FDFAF5;color:#2F6FEB;border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.section-title{font-size:22px}
+.blk{--c:var(--sun);--e:var(--sun-e);border:0;border-radius:22px;background:var(--c);color:var(--blk-ink);box-shadow:0 6px 0 var(--e);transition:transform .08s,box-shadow .08s;font-weight:800;position:relative;text-decoration:none}
+.blk:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--e)}
+.blk:disabled{filter:grayscale(.7);opacity:.55;cursor:default}
+.blk.sun{--c:var(--sun);--e:var(--sun-e)}.blk.grass{--c:var(--grass);--e:var(--grass-e)}.blk.sky{--c:var(--sky);--e:var(--sky-e)}.blk.berry{--c:var(--berry);--e:var(--berry-e)}.blk.grape{--c:var(--grape);--e:var(--grape-e)}
+.blk.sm{padding:8px 18px;font-size:17px;border-radius:14px;box-shadow:0 4px 0 var(--e);display:inline-flex;align-items:center;gap:6px;min-height:46px}
+.blk.plain{--c:var(--surface);--e:var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.grid>.blk:last-child:nth-child(odd){grid-column:1/-1}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;min-height:118px;text-align:center}
+.tile .te{font-size:42px;line-height:1.1}
+.tile .tn{font-size:18px;line-height:1.3}
+.tile .ts{font-size:14px;font-weight:600;opacity:.8}
+.tile .tm{display:block;width:70%;height:7px;border-radius:9px;background:rgba(255,255,255,.55);overflow:hidden;margin-top:4px}
+.tile .tm span{display:block;height:100%;background:var(--blk-ink);opacity:.55;border-radius:9px}
+.lvl{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;font-size:18px;line-height:1.2}
+.lvl small{font-size:13px;font-weight:600}
+.lvls{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){.lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trk .lvl{min-height:70px}.trk .lvl small{opacity:.8}
+.bs,.ms{display:none}.sad .bs,.sad .ms{display:block}.sad .m1{display:none}.talk .ms{display:none}
+.options.words{grid-template-columns:repeat(3,minmax(0,1fr))}.options.words .opt{font-size:20px}
+.fillq{direction:rtl}.blank{display:inline-block;min-width:80px;border-bottom:4px dashed var(--terra);color:var(--terra);margin:0 6px;line-height:1.2}
+#phone.ring{animation:ring .15s infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes ring{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+#rain.show line{animation:rain .6s linear infinite}@keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(14px)}}
+.ans{min-height:64px;border:3px dashed var(--line);border-radius:18px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bg)}
+.ans.shake{animation:shake .45s;border-color:var(--bad)}.ph{color:var(--muted);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:52px}
+.chip{border:0;border-radius:14px;padding:6px 14px;font-family:var(--f-word);font-size:20px;font-weight:700;background:var(--surface);box-shadow:0 0 0 3px var(--grape) inset,0 4px 0 var(--grape-e);min-height:48px}
+.chip.in{background:var(--grape);color:#fff;box-shadow:0 4px 0 var(--grape-e)}
+.ba,.mf{display:none}.angry .ba,.angry .mf{display:block}.angry .m1{display:none}.talk .mf{display:none}
+.lvl.on{outline:4px solid var(--ink);outline-offset:3px}
+.card{background:var(--surface);border-radius:24px;padding:18px 16px;box-shadow:0 8px 0 var(--line)}
+.who{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
+.who button{width:120px;border:3px solid var(--line);background:var(--bg);border-radius:20px;padding:6px;font-size:18px;font-weight:800}
+.who button[aria-pressed=true]{border-color:var(--terra);background:var(--terra-soft)}
+.who svg{width:100%;height:80px;display:block}
+label{font-weight:700;display:block;margin-bottom:6px}
+input{font:inherit;min-height:48px;width:min(100%,300px);padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+.soon{background:var(--surface);border-radius:22px;padding:22px;color:var(--muted);text-align:center;box-shadow:0 6px 0 var(--line)}
+/* game */
+.lv-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px 16px;border-radius:22px;background:var(--olive);color:#FDFAF5}
+.lv-head h2{font-size:24px}
+.lv-head small{display:block;font-size:13px;opacity:.9;font-weight:500}
+.stars{display:flex;gap:2px}.stars svg{width:22px;height:22px}
+.stars path{fill:#ffffff40;transition:fill .4s,transform .4s;transform-origin:center;transform-box:fill-box}
+.stars .on path{fill:var(--sun);transform:scale(1.12)}.stars .half path{fill:#ffe7a6}
+.game{display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;aspect-ratio:16/10;background:#cfe9f2;overflow:hidden;border-radius:24px;box-shadow:0 8px 0 var(--line)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.bub{position:absolute;top:4%;max-width:45%;background:#fff;color:#22305A;border-radius:18px;padding:6px 12px;font-family:var(--f-word);font-size:clamp(16px,3.4vw,22px);line-height:1.6;font-weight:700;box-shadow:0 4px 12px #0002;display:flex;gap:6px;align-items:center;transition:opacity .25s,transform .25s}
+.bub.w{right:3%;border:3px solid #2F6FEB}.bub.c{left:3%;border:3px solid #7C4DFF}
+.bub.hide{opacity:0;transform:translateY(-8px);pointer-events:none}
+.pop{position:absolute;left:50%;top:38%;transform:translate(-50%,0);font-size:clamp(26px,6vw,40px);font-weight:800;color:#FFC83D;text-shadow:0 2px 0 #22305A;pointer-events:none;animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,20px) scale(.6)}30%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50px)}}
+.panel{background:var(--surface);border-radius:24px;padding:16px 14px 18px;box-shadow:0 8px 0 var(--line);min-height:150px;display:flex;flex-direction:column;gap:12px}
+.panel h3{font-size:20px;text-align:center}
+.options{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.options.nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ow{display:flex;gap:8px;align-items:stretch}
+.opt{flex:1;border:0;background:var(--surface);border-radius:20px;min-height:62px;padding:6px 12px;font-family:var(--f-word);font-size:21px;font-weight:700;line-height:1.6;box-shadow:0 0 0 3px var(--line) inset,0 6px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.opt:active:not(:disabled){transform:translateY(4px)}
+.options .ow:nth-child(4n+1) .opt{box-shadow:0 0 0 3px var(--sky) inset,0 6px 0 var(--sky-e)}
+.options .ow:nth-child(4n+2) .opt{box-shadow:0 0 0 3px var(--berry) inset,0 6px 0 var(--berry-e)}
+.options .ow:nth-child(4n+3) .opt{box-shadow:0 0 0 3px var(--grass) inset,0 6px 0 var(--grass-e)}
+.options .ow:nth-child(4n+4) .opt{box-shadow:0 0 0 3px var(--grape) inset,0 6px 0 var(--grape-e)}
+.opt.right{background:var(--grass)!important;color:#fff!important;box-shadow:0 6px 0 var(--grass-e)!important}
+.opt.wrong{background:var(--bad-soft)!important;color:var(--bad)!important;box-shadow:0 0 0 3px var(--bad) inset,0 6px 0 var(--bad)!important;animation:shake .45s}
+.opt:disabled:not(.right){opacity:.6;cursor:default}
+.opt.num{font-family:var(--f-body);font-size:30px;line-height:1.15}.opt.num span{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+@keyframes shake{25%{transform:translateX(8px)}50%{transform:translateX(-8px)}75%{transform:translateX(5px)}}
+.hear{width:48px;border:0;border-radius:16px;background:var(--olive-soft);color:var(--olive);display:grid;place-items:center;flex:none}
+.bub .hear{width:32px;min-height:32px;border-radius:10px;background:#E3EDFF;color:#2F6FEB}
+.turn{font-size:18px;color:var(--terra);font-weight:800;text-align:center}
+.big{font-family:var(--f-word);font-size:clamp(24px,6vw,32px);font-weight:700;line-height:1.6;text-align:center}
+.panel .row{justify-content:center}
+.note{min-height:24px;text-align:center;font-size:15px}
+.learn{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.learn li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:4px 6px 4px 12px;font-family:var(--f-word);font-size:19px;font-weight:700}
+.learn li span{flex:1}.learn .hear{min-height:40px;width:40px}
+footer{padding-top:12px;border-top:2px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+footer b{color:var(--olive)}
+/* scene motion */
+.bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.wave .arm{animation:wave .55s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(155deg)}to{transform:rotate(118deg)}}
+.m2{display:none}.talk .m2{display:block;animation:tk .22s infinite alternate;transform-box:fill-box;transform-origin:center}.talk .m1{display:none}
+@keyframes tk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.pose{transition:transform .5s}.fall .pose{transform:rotate(-24deg) translateY(6px)}
+.hl{filter:drop-shadow(0 0 6px #ffd23f) drop-shadow(0 0 10px #ffd23f)}
+.hl .bob{animation:bob .7s ease-in-out infinite}
+.prop{display:none}.prop.show{display:inline}
+#ball.show>g{animation:roll 1.6s ease-in-out infinite}
+@keyframes roll{0%{transform:translate(-140px,0)}25%{transform:translate(0,-95px)}50%{transform:translate(140px,0)}75%{transform:translate(0,-95px)}100%{transform:translate(-140px,0)}}
+#cat.show>g{animation:peek .8s ease-out}@keyframes peek{from{transform:translateX(30px);opacity:0}}
+.cloud{animation:drift 30s linear infinite alternate}@keyframes drift{to{transform:translateX(60px)}}
+@media(max-width:600px){.stage{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.bob,.wave .arm,.cloud,#ball.show>g,.talk .m2,.pop,#cat.show>g,.hl .bob{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">رِحْلَةٌ مَعَ وَنَس<small>الْمُحادَثَةُ</small></div>
+    <a class="back" href="./" id="backLink">→ الرئيسية</a>
+  </header>
+
+  <section id="vHome" class="wrap" style="padding:0">
+    <div class="hello">
+      <h1>الْمُحادَثَةُ 🗣️</h1>
+      <p>مواقف من الحياة اليومية مع ونس: اسمع، واختر الردّ المناسب، ثم قُله بصوتك.</p>
+      <div class="player" id="playerChip"></div>
+    </div>
+    <h2 class="section-title">اخْتَرِ الْمَسارَ</h2>
+    <div class="grid trk" id="tracks"></div>
+    <h2 class="section-title">اخْتَرِ الْمُسْتَوى</h2>
+    <div class="grid lvls" id="levels"></div>
+    <h2 class="section-title" id="mapTitle">الْمَواقِفُ</h2>
+    <div id="mapBox"></div>
+  </section>
+
+  <section id="vSetup" hidden>
+    <div class="card">
+      <h2 class="section-title">مَنْ سَيَلْعَبُ؟</h2>
+      <div class="who"><button type="button" id="pb" aria-pressed="false"></button><button type="button" id="pg" aria-pressed="false"></button></div>
+      <label for="nm">اسْمُ الطِّفْلِ</label>
+      <div class="row"><input id="nm" autocomplete="off" maxlength="20" placeholder="اكتب الاسم هنا"><button class="blk sm sun" id="go" type="button" disabled>هَيّا ←</button></div>
+      <p class="hint">نختار ولد أو بنت ليخاطب ونس الطفل بالمذكّر أو المؤنّث الصحيح، ويُحفظ الاسم على هذا الجهاز.</p>
+    </div>
+  </section>
+
+  <section id="vPlay" class="game" hidden>
+    <div class="lv-head"><h2 id="gTitle"></h2><div class="stars" id="stars"></div></div>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="scene"></svg>
+      <div class="bub w hide" id="bw"></div>
+      <div class="bub c hide" id="bc"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <footer><b>رحلة ونس</b> — وعي ينمو وونس يدوم · إعداد: رحلة ونس - أ. سالمة سيد</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>';
+const KEY='rw-muhadatha-v1',PKEY='rw-muhadatha-player';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- characters ---------- */
+function person(o){
+  const sk=o.skin;let legs,body,head,top='';
+  if(o.long){legs=`<ellipse cx="-14" cy="-3" rx="15" ry="7" fill="#4a3324"/><ellipse cx="14" cy="-3" rx="15" ry="7" fill="#4a3324"/>`;
+    body=`<path d="M-32 -146 Q0 -154 32 -146 L52 -6 Q0 2 -52 -6Z" fill="${o.shirt}"/><path d="M-32 -146 L-26 -146 L-40 -6 L-52 -6Z" fill="#fff" opacity=".12"/>`}
+  else{const lc=o.girl?sk:o.pants;
+    legs=`<rect x="-24" y="-64" width="18" height="62" rx="7" fill="${lc}"/><rect x="6" y="-64" width="18" height="62" rx="7" fill="${lc}"/><ellipse cx="-16" cy="-3" rx="16" ry="7" fill="#4a3324"/><ellipse cx="16" cy="-3" rx="16" ry="7" fill="#4a3324"/>`;
+    body=o.girl?`<path d="M-30 -142 Q0 -150 30 -142 L50 -56 Q0 -46 -50 -56Z" fill="${o.shirt}"/>`
+      :`<rect x="-36" y="-144" width="72" height="88" rx="24" fill="${o.shirt}"/><rect x="-36" y="-144" width="14" height="88" rx="7" fill="#fff" opacity=".12"/>`}
+  const r=o.hijab?37:43;
+  if(o.hijab){head=`<path d="M-54 -196 Q-54 -252 0 -252 Q54 -252 54 -196 L58 -134 Q0 -120 -58 -134Z" fill="${o.hijab}"/><circle cx="0" cy="-190" r="${r}" fill="${sk}"/><path d="M-38 -198 Q-37 -230 0 -232 Q37 -230 38 -198 Q20 -214 0 -214 Q-20 -214 -38 -198Z" fill="${o.hijab}"/>`}
+  else if(o.girl){head=`<circle cx="0" cy="-192" r="${r}" fill="${sk}"/><path d="M-44 -186 Q-50 -240 0 -238 Q50 -240 44 -186 Q36 -150 40 -128 L28 -150 Q30 -205 0 -210 Q-30 -205 -28 -150 L-40 -128 Q-36 -150 -44 -186Z" fill="${o.hc}"/><circle cx="-46" cy="-212" r="15" fill="${o.hc}"/><circle cx="46" cy="-212" r="15" fill="${o.hc}"/><circle cx="-40" cy="-226" r="7" fill="#C97735"/><circle cx="40" cy="-226" r="7" fill="#C97735"/>`}
+  else{head=`<circle cx="0" cy="-192" r="${r}" fill="${sk}"/><path d="M-43 -192 Q-46 -240 0 -238 Q46 -240 43 -192 Q34 -214 6 -212 Q-4 -222 -14 -212 Q-30 -214 -43 -192Z" fill="${o.hc}"/>`}
+  if(o.glasses)top+=`<circle cx="-15" cy="-190" r="10" fill="none" stroke="#5a4a3a" stroke-width="3"/><circle cx="15" cy="-190" r="10" fill="none" stroke="#5a4a3a" stroke-width="3"/><path d="M-5 -190h10" stroke="#5a4a3a" stroke-width="3"/>`;
+  if(o.cap)top+=`<path d="M-45 -204 Q-45 -246 0 -246 Q45 -246 45 -204Z" fill="#22305A"/><path d="M-4 -206 H58 Q62 -198 52 -196 H-4Z" fill="#22305A"/><circle cx="0" cy="-226" r="7" fill="#FFC83D"/>`;
+  if(o.must)top+=`<path d="M-16 -176 Q-8 -184 0 -178 Q8 -184 16 -176 Q8 -172 0 -175 Q-8 -172 -16 -176Z" fill="${o.hc}"/>`;
+  return `<g class="pose"><g class="bob">
+  <ellipse cx="0" cy="2" rx="50" ry="9" fill="#000" opacity=".16"/>${legs}
+  ${o.pack?'<rect x="22" y="-140" width="28" height="68" rx="12" fill="#C97735"/><rect x="27" y="-112" width="18" height="16" rx="4" fill="#a65e27"/>':''}
+  ${body}${o.bow?'<path d="M-13 -146 L0 -140 L13 -146 L13 -132 L0 -140 L-13 -132Z" fill="#e5484d"/><circle cx="0" cy="-120" r="3" fill="#22305A"/><circle cx="0" cy="-104" r="3" fill="#22305A"/>':''}${o.apron?'<path d="M-26 -124 H26 V-52 Q0 -44 -26 -52Z" fill="#fff"/><path d="M-18 -124 L-10 -150 M18 -124 L10 -150" stroke="#fff" stroke-width="5"/><rect x="-12" y="-98" width="24" height="14" rx="3" fill="#e3e9f0"/>':''}${o.coat?'<path d="M0 -144 V-58" stroke="#c9d3df" stroke-width="3"/><rect x="-36" y="-144" width="72" height="88" rx="24" fill="none" stroke="#c9d3df" stroke-width="3"/><path d="M-18 -142 Q-24 -104 0 -100 Q24 -104 18 -142" stroke="#33415c" stroke-width="4" fill="none"/><circle cx="0" cy="-98" r="7" fill="#33415c"/><rect x="14" y="-126" width="14" height="5" rx="2" fill="#e5484d"/>':''}${o.pack?'<path d="M22 -140 Q12 -104 20 -72" stroke="#C97735" stroke-width="7" fill="none" stroke-linecap="round"/>':''}
+  <rect x="-9" y="-158" width="18" height="18" fill="${sk}"/>
+  <g transform="translate(34,-134)"><rect x="-7" y="0" width="15" height="58" rx="7" fill="${o.shirt}"/><circle cx="0" cy="62" r="9" fill="${sk}"/></g>
+  <g transform="translate(-34,-134)"><g class="arm"><rect x="-8" y="0" width="15" height="58" rx="7" fill="${o.shirt}"/><circle cx="0" cy="62" r="9" fill="${sk}"/></g></g>
+  ${head}
+  <circle cx="-15" cy="-190" r="5.5" fill="#2b1d12"/><circle cx="15" cy="-190" r="5.5" fill="#2b1d12"/><circle cx="-13" cy="-192" r="1.8" fill="#fff"/><circle cx="17" cy="-192" r="1.8" fill="#fff"/>
+  <circle cx="-25" cy="-176" r="6.5" fill="#f29b8a" opacity=".55"/><circle cx="25" cy="-176" r="6.5" fill="#f29b8a" opacity=".55"/>
+  <path class="m1" d="M-11 -170 Q0 -160 11 -170" stroke="#7a3b22" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse class="m2" cx="0" cy="-166" rx="8" ry="7" fill="#7a3b22"/><path class="ms" d="M-11 -163 Q0 -174 11 -163" stroke="#7a3b22" stroke-width="4" fill="none" stroke-linecap="round"/><path class="bs" d="M-25 -200 L-8 -207 M8 -207 L25 -200" stroke="#3a2416" stroke-width="3.5" stroke-linecap="round"/><path class="ba" d="M-25 -207 L-8 -200 M8 -200 L25 -207" stroke="#3a2416" stroke-width="4" stroke-linecap="round"/><path class="mf" d="M-10 -168 H10" stroke="#7a3b22" stroke-width="4" stroke-linecap="round"/>
+  ${top}</g></g>`;
+}
+const K={
+  wones:{shirt:'#64663A',pants:'#3f4122',skin:'#f1c7a0',hc:'#4a2f1d',pack:true},
+  boy:{shirt:'#C97735',pants:'#4b5a6e',skin:'#e9b88f',hc:'#2e1f14'},
+  girl:{shirt:'#7fa7c9',skin:'#f0c39c',hc:'#3a2416',girl:true},
+  mom:{shirt:'#8b6f9c',skin:'#eebf98',hijab:'#C97735',long:true},
+  dad:{shirt:'#4f6b7a',pants:'#3a3a3a',skin:'#e2b088',hc:'#2b1d12',must:true},
+  bro:{shirt:'#7fa36a',pants:'#5a5a6e',skin:'#ecbd94',hc:'#2e1f14'},
+  gma:{shirt:'#7d7a6a',skin:'#ecc3a2',hijab:'#efeadf',long:true,glasses:true},
+  teach:{shirt:'#6FB6FF',skin:'#efc29b',hijab:'#7C4DFF',long:true},
+  seller:{shirt:'#5a8f6a',pants:'#3a3a3a',skin:'#dcaa80',hc:'#2b1d12',must:true,apron:true},
+  driver:{shirt:'#2F6FEB',pants:'#22305A',skin:'#d9a57c',hc:'#2b1d12',must:true,cap:true},
+  waiter:{shirt:'#f6f8fb',pants:'#22305A',skin:'#e2b088',hc:'#2b1d12',bow:true},
+  lib:{shirt:'#F2B24E',skin:'#eebf98',hijab:'#22A06B',long:true,glasses:true},
+  yusuf:{shirt:'#3C8CE6',pants:'#5a5a6e',skin:'#e9b88f',hc:'#5a3a22',glasses:true},
+  sara:{shirt:'#5BD08F',skin:'#e8b48a',hc:'#1e1410',girl:true},
+  clerk:{shirt:'#3C8CE6',skin:'#eebf98',hijab:'#22305A',long:true},
+  gpa:{shirt:'#8a7a5a',pants:'#5a5040',skin:'#e2b088',hc:'#d9d9d9',must:true,glasses:true},
+  doc:{shirt:'#f6f8fb',pants:'#4b5a6e',skin:'#e2b088',hc:'#2b1d12',coat:true,glasses:true}
+};
+
+/* ---------- scenes ---------- */
+const DEFS=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ea"/><stop offset="1" stop-color="#e8f5f0"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff6c9"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
+<g id="cl"><ellipse cx="0" cy="0" rx="46" ry="20" fill="#fff"/><ellipse cx="30" cy="-12" rx="30" ry="22" fill="#fff"/><ellipse cx="-26" cy="-8" rx="24" ry="17" fill="#fff"/></g>
+<g id="tree"><rect x="-10" y="-70" width="20" height="74" rx="6" fill="#7a5a3a"/><circle cx="0" cy="-100" r="46" fill="#6f7a3c"/><circle cx="-30" cy="-78" r="32" fill="#7e8a46"/><circle cx="30" cy="-80" r="34" fill="#5f6a32"/><circle cx="-10" cy="-120" r="24" fill="#8f9a52"/></g>
+<g id="fl"><circle r="5" fill="#C97735"/><circle r="2.2" fill="#ffe08a"/></g></defs>`;
+const BALL=`<g id="ball" class="prop"><g><circle cx="400" cy="382" r="17" fill="#C97735"/><path d="M384 377 Q400 370 416 377 M386 390 Q400 396 414 390" stroke="#fff" stroke-width="3" fill="none"/></g></g>`;
+const WIN=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#sky)"/><circle cx="${x+w*.7}" cy="${y+h*.35}" r="12" fill="#ffd86b"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="#fff" stroke-width="8"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#fff" stroke-width="6"/>`;
+const SCENES={
+ park:()=>`<rect width="800" height="450" fill="url(#sky)"/><circle cx="400" cy="70" r="90" fill="url(#sun)"/><circle cx="400" cy="70" r="34" fill="#ffd86b"/>
+  <g class="cloud"><use href="#cl" x="140" y="90"/><use href="#cl" x="640" y="60"/></g>
+  <path d="M0 300 Q160 220 340 285 T800 260 V450 H0Z" fill="#b7c27a"/><path d="M0 330 Q220 280 460 320 T800 310 V450 H0Z" fill="#9aa65c"/>
+  <use href="#tree" x="80" y="350"/><use href="#tree" x="735" y="345"/><g transform="translate(660,330) scale(.6)"><use href="#tree"/></g>
+  <rect x="0" y="360" width="800" height="90" fill="#8d9a4e"/><path d="M0 360H800" stroke="#a6b360" stroke-width="6"/>
+  <path d="M300 450 Q380 380 400 362 Q420 380 500 450Z" fill="#e6d3ad" opacity=".75"/>
+  <use href="#fl" x="120" y="425"/><use href="#fl" x="690" y="410"/><use href="#fl" x="560" y="440"/><use href="#fl" x="250" y="438"/><use href="#fl" x="150" y="400"/>${BALL}`,
+ living:()=>`<rect width="800" height="450" fill="#eef0dc"/><path d="M0 0H800V40H0Z" fill="#e3e6c8"/>
+  <rect x="0" y="360" width="800" height="90" fill="#b98d5e"/><path d="M0 360H800" stroke="#8e6a45" stroke-width="6"/>
+  <ellipse cx="400" cy="410" rx="330" ry="34" fill="#C97735" opacity=".55"/>
+  <rect x="150" y="70" width="110" height="80" rx="6" fill="#fff" stroke="#8e6a45" stroke-width="6"/><path d="M160 140 L195 100 L220 125 L235 110 L250 140Z" fill="#9aa65c"/><circle cx="235" cy="92" r="8" fill="#ffd86b"/>
+  <rect x="540" y="60" width="90" height="100" rx="6" fill="#fff" stroke="#8e6a45" stroke-width="6"/><circle cx="585" cy="100" r="16" fill="#C97735" opacity=".7"/><rect x="565" y="120" width="40" height="24" rx="10" fill="#64663A" opacity=".7"/>
+  <rect x="210" y="235" width="380" height="80" rx="26" fill="#64663A"/><rect x="230" y="200" width="340" height="60" rx="24" fill="#787b45"/><rect x="190" y="230" width="40" height="90" rx="16" fill="#5a5c33"/><rect x="570" y="230" width="40" height="90" rx="16" fill="#5a5c33"/>
+  <rect x="632" y="300" width="64" height="12" rx="4" fill="#8e6a45"/><path d="M642 312v48M686 312v48" stroke="#8e6a45" stroke-width="7"/><g id="phone"><rect x="647" y="282" width="34" height="20" rx="6" fill="#e5484d"/><rect x="643" y="276" width="42" height="9" rx="4" fill="#c73c40"/><circle cx="664" cy="292" r="5" fill="#fff"/></g>
+  <rect x="40" y="290" width="50" height="70" rx="8" fill="#C97735"/><circle cx="65" cy="255" r="34" fill="#7e8a46"/><circle cx="45" cy="275" r="22" fill="#6f7a3c"/><circle cx="85" cy="272" r="22" fill="#8f9a52"/>`,
+ room:()=>`<rect width="800" height="450" fill="#f4e6cf"/>
+  <rect x="0" y="360" width="800" height="90" fill="#c9a273"/><path d="M0 360H800" stroke="#9c7a52" stroke-width="6"/><path d="M0 395H800M0 425H800" stroke="#b58e60" stroke-width="2"/>
+  <g id="win">${WIN(110,60,150,120)}<path d="M100 54 Q120 130 104 200 L90 200 L90 54Z M270 54 Q250 130 266 200 L280 200 L280 54Z" fill="#C97735"/></g>
+  <g id="rain" class="prop"><rect x="114" y="64" width="142" height="112" fill="#8aa0b4" opacity=".55"/><ellipse cx="160" cy="84" rx="34" ry="14" fill="#dfe6ee"/><ellipse cx="205" cy="80" rx="28" ry="12" fill="#dfe6ee"/><g stroke="#2F6FEB" stroke-width="3" stroke-linecap="round">${[130,150,170,190,210,230,245].map((x,k)=>`<line x1="${x}" y1="${105+(k%3)*12}" x2="${x-4}" y2="${117+(k%3)*12}"/>`).join('')}</g></g>
+  <g id="umb" class="prop"><path d="M150 330 Q180 288 210 330Z" fill="#7C4DFF"/><path d="M180 330 V368 q0 8 -8 6" stroke="#22305A" stroke-width="4" fill="none"/></g>
+  <g id="door"><rect x="672" y="150" width="96" height="210" rx="6" fill="#a8774a"/><rect x="686" y="166" width="68" height="78" rx="4" fill="#b98756"/><rect x="686" y="258" width="68" height="88" rx="4" fill="#b98756"/><circle cx="684" cy="262" r="6" fill="#ffd86b"/></g>
+  <g id="bed"><rect x="300" y="250" width="16" height="122" rx="4" fill="#64663A"/><rect x="300" y="300" width="230" height="44" rx="8" fill="#fff"/><rect x="340" y="296" width="190" height="52" rx="10" fill="#C97735"/><rect x="314" y="284" width="44" height="24" rx="10" fill="#fff" stroke="#e3dcc8" stroke-width="2"/><rect x="300" y="340" width="232" height="10" fill="#64663A"/><rect x="516" y="290" width="14" height="82" rx="4" fill="#64663A"/></g>
+  <g id="cat" class="prop"><g><ellipse cx="420" cy="366" rx="24" ry="10" fill="#9a9a9a"/><circle cx="444" cy="360" r="10" fill="#9a9a9a"/><path d="M437 352 L440 343 L445 351Z M447 351 L452 343 L453 353Z" fill="#9a9a9a"/><circle cx="447" cy="359" r="1.8" fill="#222"/><path d="M396 364 Q382 352 390 344" stroke="#9a9a9a" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+  <g id="chair"><rect x="128" y="300" width="70" height="12" rx="4" fill="#8e6a45"/><rect x="186" y="236" width="12" height="76" rx="4" fill="#8e6a45"/><rect x="132" y="310" width="8" height="54" fill="#8e6a45"/><rect x="186" y="310" width="8" height="54" fill="#8e6a45"/></g>`,
+ art:()=>`<rect width="800" height="450" fill="#fff4e3"/><path d="M0 0H800V30H0Z" fill="#ffe2b8"/>
+  <rect x="0" y="360" width="800" height="90" fill="#9fc3e8"/><path d="M0 360H800" stroke="#7aa6d6" stroke-width="6"/>
+  <path d="M330 300 L300 372 M470 300 L500 372 M400 300 L400 372" stroke="#8e6a45" stroke-width="10" stroke-linecap="round"/>
+  <rect x="290" y="96" width="220" height="210" rx="10" fill="#fff" stroke="#8e6a45" stroke-width="8"/>
+  <g id="ap"><circle cx="345" cy="160" r="26" fill="#e5484d"/><path d="M345 134 q3 -12 12 -14" stroke="#5a3a1a" stroke-width="4" fill="none"/><ellipse cx="358" cy="124" rx="9" ry="4" fill="#5BD08F"/></g>
+  <g id="car"><rect x="420" y="150" width="70" height="24" rx="8" fill="#2F6FEB"/><path d="M432 150 L442 134 H468 L480 150Z" fill="#2F6FEB"/><rect x="446" y="138" width="18" height="10" fill="#cfe9f2"/><circle cx="436" cy="176" r="8" fill="#22305A"/><circle cx="474" cy="176" r="8" fill="#22305A"/></g>
+  <g id="leaf"><ellipse cx="345" cy="250" rx="34" ry="18" transform="rotate(-30 345 250)" fill="#22A06B"/><path d="M318 266 L372 234" stroke="#fff" stroke-width="3"/></g>
+  <g id="sn"><circle cx="455" cy="250" r="20" fill="#FFC83D"/><g stroke="#FFC83D" stroke-width="5" stroke-linecap="round"><path d="M455 216v-8M455 284v8M421 250h-8M489 250h8M431 226l-6 -6M479 274l6 6M479 226l6 -6M431 274l-6 6"/></g></g>
+  <g transform="translate(560,410)"><rect x="0" y="0" width="40" height="10" rx="5" fill="#e5484d"/><rect x="50" y="6" width="40" height="10" rx="5" fill="#2F6FEB"/><rect x="100" y="-2" width="40" height="10" rx="5" fill="#22A06B"/></g>
+  <g transform="translate(80,420)"><rect x="0" y="0" width="40" height="10" rx="5" fill="#FFC83D"/><rect x="50" y="-6" width="40" height="10" rx="5" fill="#B48CFF"/></g>`,
+ clinic:()=>`<rect width="800" height="450" fill="#e6f4f1"/><rect x="0" y="230" width="800" height="130" fill="#d6ece7"/>
+  <rect x="0" y="360" width="800" height="90" fill="#cfd8e3"/><path d="M0 360H800" stroke="#aab7c7" stroke-width="6"/>
+  <rect x="330" y="70" width="140" height="100" rx="8" fill="#fff" stroke="#aab7c7" stroke-width="4"/><path d="M400 146 C370 124 362 104 380 96 C392 92 400 102 400 108 C400 102 408 92 420 96 C438 104 430 124 400 146Z" fill="#e5484d"/>
+  <rect x="40" y="250" width="150" height="40" rx="10" fill="#fff" stroke="#aab7c7" stroke-width="4"/><rect x="40" y="244" width="40" height="18" rx="8" fill="#9fd3ea"/><path d="M60 290v70M170 290v70" stroke="#8e9bb0" stroke-width="8"/>
+  <rect x="660" y="290" width="110" height="16" rx="5" fill="#a8774a"/><path d="M675 306v54M755 306v54" stroke="#8e6a45" stroke-width="9"/>
+  <g id="med" class="prop"><rect x="700" y="252" width="30" height="40" rx="6" fill="#7C4DFF"/><rect x="704" y="244" width="22" height="10" rx="3" fill="#fff"/><rect x="704" y="264" width="22" height="12" fill="#fff" opacity=".8"/></g>
+  <rect x="740" y="270" width="20" height="22" rx="4" fill="#9fd3ea" opacity=".9"/>`,
+ classroom:()=>`<rect width="800" height="450" fill="#fdf6e9"/>
+  <rect x="0" y="360" width="800" height="90" fill="#c9a273"/><path d="M0 360H800" stroke="#9c7a52" stroke-width="6"/>
+  <rect x="270" y="50" width="260" height="130" rx="8" fill="#2f5d4a" stroke="#a8774a" stroke-width="8"/><text x="400" y="132" text-anchor="middle" font-size="54" fill="#fff" font-family="Noto Naskh Arabic,serif">أ ب ت</text>
+  <rect x="60" y="70" width="110" height="80" rx="6" fill="#fff" stroke="#6FB6FF" stroke-width="5"/><circle cx="95" cy="100" r="12" fill="#FFC83D"/><path d="M70 140 L105 112 L130 132 L160 118 V140Z" fill="#5BD08F"/>
+  <g id="desk"><rect x="320" y="290" width="160" height="14" rx="4" fill="#a8774a"/><rect x="330" y="304" width="10" height="64" fill="#8e6a45"/><rect x="460" y="304" width="10" height="64" fill="#8e6a45"/><rect x="350" y="276" width="40" height="14" rx="3" fill="#2F6FEB"/><rect x="410" y="280" width="34" height="10" rx="3" fill="#FFC83D"/><rect x="368" y="330" width="56" height="34" rx="8" fill="#7C4DFF"/></g>
+  <g id="spill" class="prop"><rect x="330" y="410" width="40" height="9" rx="4" fill="#e5484d" transform="rotate(14 350 414)"/><rect x="390" y="420" width="40" height="9" rx="4" fill="#2F6FEB" transform="rotate(-10 410 424)"/><rect x="440" y="404" width="40" height="9" rx="4" fill="#22A06B" transform="rotate(30 460 408)"/><rect x="300" y="428" width="40" height="9" rx="4" fill="#FFC83D"/></g>`,
+ shop:()=>`<rect width="800" height="450" fill="#eef7ee"/><rect x="0" y="0" width="800" height="40" fill="#5BD08F"/><text x="400" y="30" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">سوبر ماركت ونس</text>
+  <rect x="0" y="360" width="800" height="90" fill="#d9dee5"/><path d="M0 360H800" stroke="#b4bcc8" stroke-width="6"/>
+  ${[120,200].map(y=>`<rect x="20" y="${y}" width="170" height="10" fill="#a8774a"/><rect x="610" y="${y}" width="170" height="10" fill="#a8774a"/>`).join('')}
+  ${[40,80,120,160].map(x=>`<circle cx="${x}" cy="106" r="13" fill="#e5484d"/><circle cx="${x+590}" cy="106" r="13" fill="#FFA62B"/><rect x="${x-10}" y="166" width="20" height="34" rx="5" fill="#fff" stroke="#b4bcc8" stroke-width="2"/><path d="M${x+580} 196 q14 -16 28 0" stroke="#f3cf45" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}
+  <rect x="300" y="250" width="200" height="110" rx="10" fill="#a8774a"/><rect x="300" y="250" width="200" height="16" rx="6" fill="#c9965e"/><rect x="420" y="214" width="56" height="36" rx="6" fill="#22305A"/><rect x="428" y="220" width="40" height="14" rx="2" fill="#5BD08F"/>
+  <g id="ora" class="prop"><circle cx="330" cy="238" r="12" fill="#FFA62B"/><circle cx="352" cy="240" r="12" fill="#FFA62B"/><circle cx="341" cy="226" r="12" fill="#FF9500"/></g>
+  <g id="bnn" class="prop"><path d="M318 240 Q345 258 372 228 Q368 244 345 250 Q326 252 318 240Z" fill="#f3cf45" stroke="#c9a12a" stroke-width="2"/></g>
+  <g id="milk" class="prop"><rect x="382" y="214" width="26" height="36" rx="4" fill="#fff" stroke="#6FB6FF" stroke-width="3"/><path d="M382 222 L395 208 L408 222" fill="#6FB6FF"/></g>
+  <g id="cash" class="prop"><rect x="300" y="262" width="54" height="26" rx="3" fill="#7fc79a" stroke="#2FA765" stroke-width="2" transform="rotate(-8 327 275)"/><text x="327" y="281" text-anchor="middle" font-size="14" font-weight="800" fill="#1d5e3a" font-family="sans-serif">50</text></g>`,
+ party:()=>`<rect width="800" height="450" fill="#fff0f5"/>
+  <path d="M40 40 Q400 110 760 40" stroke="#B48CFF" stroke-width="3" fill="none"/>${[90,170,250,330,410,490,570,650,720].map((x,k)=>`<path d="M${x-14} ${44+Math.sin(k)*6+(x<400?(x-40)/10:(760-x)/10)} h28 l-14 26z" fill="${['#FF8AA6','#FFC83D','#6FB6FF','#5BD08F'][k%4]}"/>`).join('')}
+  ${[[90,150,'#FF8AA6'],[130,120,'#FFC83D'],[690,140,'#6FB6FF'],[730,110,'#5BD08F']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="32" fill="${c}"/><path d="M${x} ${y+32} q8 40 -4 90" stroke="#999" stroke-width="2" fill="none"/>`).join('')}
+  <rect x="0" y="360" width="800" height="90" fill="#e9c9a9"/><path d="M0 360H800" stroke="#c9a07a" stroke-width="6"/>
+  <rect x="300" y="300" width="200" height="14" rx="5" fill="#fff" stroke="#f0c8d6" stroke-width="3"/><path d="M314 314v54M486 314v54" stroke="#c9a07a" stroke-width="8"/>
+  <g id="cake" class="prop"><rect x="350" y="250" width="100" height="50" rx="8" fill="#fbe1ea"/><rect x="350" y="250" width="100" height="14" rx="6" fill="#FF8AA6"/>${[362,374,386,398,410,422,434].map(x=>`<rect x="${x-2}" y="228" width="5" height="22" fill="#6FB6FF"/>`).join('')}<g id="flames">${[362,374,386,398,410,422,434].map(x=>`<ellipse cx="${x}" cy="223" rx="3.5" ry="6" fill="#FFA62B"/>`).join('')}</g></g>
+  <g id="gift" class="prop"><rect x="460" y="264" width="34" height="36" rx="4" fill="#7C4DFF"/><rect x="474" y="264" width="6" height="36" fill="#FFC83D"/><path d="M477 264 q-14 -16 -10 -4 M477 264 q14 -16 10 -4" stroke="#FFC83D" stroke-width="4" fill="none"/></g>`,
+ farm:()=>`<rect width="800" height="450" fill="url(#sky)"/><circle cx="400" cy="70" r="34" fill="#ffd86b"/><g class="cloud"><use href="#cl" x="160" y="80"/><use href="#cl" x="640" y="70"/></g>
+  <path d="M0 310 Q200 250 400 300 T800 290 V450 H0Z" fill="#b7c27a"/>
+  <g transform="translate(40,170)"><path d="M0 60 L70 0 L140 60Z" fill="#a33a2c"/><rect x="10" y="60" width="120" height="110" fill="#c94a37"/><rect x="50" y="100" width="40" height="70" fill="#7a2a20"/><path d="M50 100 L90 170 M90 100 L50 170" stroke="#f4e6cf" stroke-width="4"/></g>
+  <rect x="0" y="360" width="800" height="90" fill="#8d9a4e"/>
+  <g stroke="#a8774a" stroke-width="8">${[260,320,380,440,500,560].map(x=>`<path d="M${x} 296 V360"/>`).join('')}<path d="M240 310 H580 M240 336 H580"/></g>
+  <g id="bird"><ellipse cx="470" cy="300" rx="14" ry="10" fill="#6FB6FF"/><circle cx="482" cy="292" r="7" fill="#6FB6FF"/><path d="M488 292 l8 2 l-8 3z" fill="#FFA62B"/><circle cx="484" cy="290" r="1.6" fill="#222"/><path d="M458 298 l-10 -6 l2 10z" fill="#3C8CE6"/></g>
+  <g id="dog"><ellipse cx="320" cy="370" rx="30" ry="16" fill="#b07a4a"/><circle cx="350" cy="352" r="15" fill="#b07a4a"/><ellipse cx="358" cy="344" rx="6" ry="11" fill="#7a5032" transform="rotate(20 358 344)"/><circle cx="355" cy="350" r="2" fill="#222"/><circle cx="364" cy="356" r="3" fill="#222"/><path d="M290 364 q-14 -14 -6 -24" stroke="#b07a4a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M302 382v14M336 382v14" stroke="#b07a4a" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="cat2"><ellipse cx="470" cy="384" rx="22" ry="11" fill="#9a9a9a"/><circle cx="492" cy="374" r="11" fill="#9a9a9a"/><path d="M484 366 L487 356 L492 365Z M494 365 L499 356 L501 367Z" fill="#9a9a9a"/><circle cx="495" cy="373" r="1.8" fill="#222"/><path d="M448 382 Q434 370 442 360" stroke="#9a9a9a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <g id="rab"><ellipse cx="404" cy="396" rx="15" ry="12" fill="#fff"/><circle cx="404" cy="378" r="10" fill="#fff"/><ellipse cx="399" cy="360" rx="4" ry="12" fill="#fff"/><ellipse cx="409" cy="360" rx="4" ry="12" fill="#fff"/><circle cx="401" cy="377" r="1.6" fill="#222"/><path d="M420 404 l16 -10" stroke="#FF8A1F" stroke-width="7" stroke-linecap="round"/><path d="M436 394 l5 -6" stroke="#22A06B" stroke-width="3"/></g>`,
+ bus:()=>`<rect width="800" height="450" fill="#fff7d6"/><rect x="0" y="60" width="800" height="120" fill="#22305A"/>
+  ${[20,220,420].map(x=>`<rect x="${x}" y="72" width="180" height="96" rx="12" fill="url(#sky)"/>`).join('')}
+  <rect x="620" y="72" width="170" height="96" rx="12" fill="url(#sky)"/>
+  <rect x="0" y="360" width="800" height="90" fill="#9aa3ad"/><path d="M0 360H800" stroke="#7d8692" stroke-width="6"/>
+  ${[300,520].map(x=>`<rect x="${x}" y="240" width="70" height="80" rx="12" fill="#2F6FEB"/><rect x="${x-6}" y="310" width="82" height="24" rx="8" fill="#3C8CE6"/><path d="M${x+10} 334v26M${x+60} 334v26" stroke="#555" stroke-width="6"/>`).join('')}
+  <rect x="640" y="250" width="130" height="40" rx="10" fill="#555"/><circle cx="690" cy="248" r="26" fill="none" stroke="#22305A" stroke-width="8"/><path d="M690 222v52M664 248h52" stroke="#22305A" stroke-width="5"/>
+  <path d="M200 60 V360" stroke="#FFC83D" stroke-width="8"/><path d="M200 120 H260" stroke="#FFC83D" stroke-width="6"/>`,
+ zoo:()=>`<rect width="800" height="450" fill="url(#sky)"/><circle cx="660" cy="70" r="30" fill="#ffd86b"/>
+  <path d="M0 290 Q200 240 400 285 T800 270 V450 H0Z" fill="#a9b86a"/><use href="#tree" x="70" y="330"/><use href="#tree" x="740" y="320"/>
+  <rect x="0" y="360" width="800" height="90" fill="#c9b07a"/>
+  <g id="gir"><path d="M470 300 L478 150 L492 150 L500 300Z" fill="#f2c14e"/><ellipse cx="485" cy="310" rx="44" ry="28" fill="#f2c14e"/><ellipse cx="496" cy="146" rx="20" ry="11" fill="#f2c14e"/><path d="M482 136 v-12 M492 136 v-12" stroke="#8a5a2a" stroke-width="4"/>${[[480,190],[490,230],[478,265],[470,305],[500,315]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#b5772f"/>`).join('')}<circle cx="503" cy="143" r="2.4" fill="#222"/><path d="M455 330v34M515 330v34" stroke="#f2c14e" stroke-width="10"/></g>
+  <g id="eleph"><ellipse cx="330" cy="320" rx="50" ry="34" fill="#9aa3ad"/><circle cx="292" cy="298" r="26" fill="#9aa3ad"/><ellipse cx="300" cy="296" rx="16" ry="22" fill="#b4bcc8"/><path d="M270 306 q-14 30 6 48" stroke="#9aa3ad" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="282" cy="292" r="2.5" fill="#222"/><path d="M302 348v18M354 348v18" stroke="#9aa3ad" stroke-width="14" stroke-linecap="round"/></g>
+  <g id="lion"><circle cx="404" cy="372" r="24" fill="#c97a2a"/><circle cx="404" cy="372" r="15" fill="#f2b24e"/><circle cx="399" cy="369" r="2" fill="#222"/><circle cx="409" cy="369" r="2" fill="#222"/><path d="M400 378 q4 4 8 0" stroke="#7a3b22" stroke-width="2" fill="none"/><ellipse cx="438" cy="392" rx="26" ry="13" fill="#f2b24e"/></g>
+  <g stroke="#6b5a45" stroke-width="5" opacity=".75">${[250,290,330,370,410,450,490,530].map(x=>`<path d="M${x} 340 V405"/>`).join('')}<path d="M240 345 H540"/></g>`,
+ mosque:()=>`<rect width="800" height="450" fill="#f6f1e3"/><rect x="0" y="0" width="800" height="26" fill="#2f7d5b"/><path d="M0 26 H800" stroke="#c9a85a" stroke-width="5"/>
+  ${[110,250,550,690].map(x=>`<path d="M${x-36} 230 V130 Q${x-36} 80 ${x} 64 Q${x+36} 80 ${x+36} 130 V230Z" fill="#cfe7df" stroke="#2f7d5b" stroke-width="5"/>`).join('')}
+  <path d="M340 300 V140 Q340 80 400 60 Q460 80 460 140 V300Z" fill="#2f7d5b"/><path d="M356 300 V146 Q356 98 400 82 Q444 98 444 146 V300Z" fill="#e4d4a6"/>
+  <rect x="0" y="300" width="800" height="150" fill="#b5473a"/>${[330,372,414].map(y=>`<path d="M0 ${y} H800" stroke="#d26a5a" stroke-width="5"/>`).join('')}
+  <g id="shoes"><rect x="24" y="250" width="120" height="70" rx="6" fill="#a8774a"/><path d="M24 285 H144" stroke="#8e6a45" stroke-width="5"/>${[40,72,104].map(x=>`<ellipse cx="${x+8}" cy="276" rx="12" ry="6" fill="#22305A"/><ellipse cx="${x+8}" cy="310" rx="12" ry="6" fill="#7a3b22"/>`).join('')}</g>`,
+ playroom:()=>SCENES.living()+`<g id="tower"><rect x="374" y="330" width="52" height="30" rx="4" fill="#2F6FEB"/><rect x="380" y="300" width="40" height="30" rx="4" fill="#5BD08F"/><rect x="376" y="270" width="48" height="30" rx="4" fill="#FFC83D"/><rect x="384" y="244" width="32" height="26" rx="4" fill="#e5484d"/></g>
+  <g id="fallen" class="prop"><rect x="330" y="372" width="52" height="30" rx="4" fill="#2F6FEB" transform="rotate(-12 356 387)"/><rect x="400" y="380" width="40" height="30" rx="4" fill="#5BD08F" transform="rotate(20 420 395)"/><rect x="452" y="390" width="48" height="30" rx="4" fill="#FFC83D" transform="rotate(-30 476 405)"/><rect x="300" y="404" width="32" height="26" rx="4" fill="#e5484d"/></g>`,
+ restaurant:()=>`<rect width="800" height="450" fill="#fbeee0"/><rect x="0" y="0" width="800" height="200" fill="#f3dcc4"/>${[100,300,500,700].map(x=>`<path d="M${x} 0 v40" stroke="#8e6a45" stroke-width="2"/><path d="M${x-22} 40 h44 l-10 22 h-24z" fill="#FFC83D"/>`).join('')}
+  <rect x="320" y="80" width="160" height="90" rx="8" fill="#22305A"/><text x="400" y="118" text-anchor="middle" font-size="22" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">مطعم ونس</text><text x="400" y="150" text-anchor="middle" font-size="16" fill="#FFC83D" font-family="Baloo Bhaijaan 2,sans-serif">🍝 🍗 🐟 🧃</text>
+  <rect x="0" y="360" width="800" height="90" fill="#b98d5e"/><path d="M0 360H800" stroke="#8e6a45" stroke-width="6"/>
+  <rect x="290" y="300" width="220" height="16" rx="6" fill="#fff" stroke="#e5484d" stroke-width="3"/><path d="M290 316 L300 340 H500 L510 316Z" fill="#e5484d" opacity=".25"/><path d="M320 316v50M480 316v50" stroke="#8e6a45" stroke-width="8"/>
+  <path d="M330 300 v-12 M340 300 v-14" stroke="#9fb0c6" stroke-width="3"/><ellipse cx="460" cy="298" rx="10" ry="4" fill="#cfe9f2"/>
+  <g id="food" class="prop"><ellipse cx="400" cy="298" rx="40" ry="8" fill="#fff" stroke="#e3dcc8" stroke-width="2"/><ellipse cx="400" cy="290" rx="26" ry="9" fill="#e9a23b"/><circle cx="392" cy="286" r="4" fill="#e5484d"/><circle cx="408" cy="288" r="4" fill="#5BD08F"/></g>`,
+ library:()=>`<rect width="800" height="450" fill="#f4efe3"/>
+  ${[30,640].map(x=>`<rect x="${x}" y="60" width="140" height="300" fill="#a8774a"/>${[80,150,220,290].map(y=>`<rect x="${x+6}" y="${y}" width="128" height="6" fill="#8e6a45"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${x+10+i*17}" y="${y-44+(i%3)*4}" width="13" height="${44-(i%3)*4}" fill="${['#e5484d','#2F6FEB','#22A06B','#FFC83D','#7C4DFF','#FF8AA6','#3C8CE6'][i]}"/>`).join('')}`).join('')}`).join('')}
+  <rect x="0" y="360" width="800" height="90" fill="#c9a273"/><path d="M0 360H800" stroke="#9c7a52" stroke-width="6"/>
+  <rect x="300" y="70" width="200" height="60" rx="10" fill="#22A06B"/><text x="400" y="110" text-anchor="middle" font-size="26" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800">المكتبة 🤫</text>
+  <rect x="320" y="290" width="160" height="14" rx="4" fill="#a8774a"/><rect x="330" y="304" width="140" height="56" fill="#8e6a45"/>
+  <g id="book" class="prop"><rect x="378" y="270" width="44" height="20" rx="3" fill="#2F6FEB"/><rect x="382" y="266" width="36" height="6" fill="#fff"/></g>`,
+ giftshop:()=>`<rect width="800" height="450" fill="#fdf0f6"/><rect x="0" y="0" width="800" height="40" fill="#FF8AA6"/><text x="400" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">محل الهدايا</text>
+  <rect x="0" y="360" width="800" height="90" fill="#e9d2dc"/><path d="M0 360H800" stroke="#cfa9b9" stroke-width="6"/>
+  ${[150,230].map(y=>`<rect x="20" y="${y}" width="170" height="10" fill="#a8774a"/><rect x="610" y="${y}" width="170" height="10" fill="#a8774a"/>`).join('')}
+  <g><circle cx="50" cy="132" r="12" fill="#e5484d"/><circle cx="70" cy="126" r="12" fill="#FF8AA6"/><circle cx="90" cy="132" r="12" fill="#e5484d"/><path d="M70 138 v12" stroke="#22A06B" stroke-width="4"/><rect x="120" y="120" width="30" height="30" rx="4" fill="#fff" stroke="#7C4DFF" stroke-width="3"/><circle cx="160" cy="212" r="16" fill="#fff" stroke="#22305A" stroke-width="4"/><path d="M160 202v10l7 4" stroke="#22305A" stroke-width="3" fill="none"/><rect x="40" y="196" width="40" height="34" rx="4" fill="#7C4DFF"/><rect x="56" y="196" width="8" height="34" fill="#FFC83D"/></g>
+  <g><rect x="630" y="118" width="30" height="32" rx="5" fill="#fff" stroke="#e5484d" stroke-width="3"/><rect x="680" y="112" width="40" height="38" rx="4" fill="#3C8CE6"/><rect x="696" y="112" width="8" height="38" fill="#fff"/><circle cx="750" cy="132" r="16" fill="#FFC83D"/><circle cx="650" cy="212" r="16" fill="#5BD08F"/></g>
+  <rect x="300" y="250" width="200" height="110" rx="10" fill="#a8774a"/><rect x="300" y="250" width="200" height="16" rx="6" fill="#c9965e"/>
+  <g id="gift" class="prop"><rect x="376" y="208" width="48" height="42" rx="5" fill="#FF8AA6"/><rect x="396" y="208" width="8" height="42" fill="#FFC83D"/><path d="M400 208 q-18 -18 -12 -4 M400 208 q18 -18 12 -4" stroke="#FFC83D" stroke-width="5" fill="none"/></g>`,
+ street:()=>`<rect width="800" height="450" fill="url(#sky)"/><g class="cloud"><use href="#cl" x="200" y="70"/></g>
+  <rect x="20" y="120" width="200" height="240" fill="#f2c99b"/><path d="M10 120 L120 60 L230 120Z" fill="#c94a37"/><rect x="60" y="170" width="50" height="50" fill="#9fd3ea" stroke="#fff" stroke-width="4"/><rect x="140" y="270" width="50" height="90" fill="#8e6a45"/>
+  <rect x="580" y="110" width="210" height="250" fill="#cfe0f2"/><path d="M570 110 L685 50 L800 110Z" fill="#3C8CE6"/><rect x="620" y="160" width="50" height="50" fill="#9fd3ea" stroke="#fff" stroke-width="4"/><rect x="700" y="160" width="50" height="50" fill="#9fd3ea" stroke="#fff" stroke-width="4"/><rect x="660" y="270" width="50" height="90" fill="#8e6a45"/>
+  <g id="bakery"><rect x="300" y="190" width="200" height="120" fill="#fff4e3" stroke="#a8774a" stroke-width="4"/><rect x="300" y="170" width="200" height="30" fill="#FFA62B"/><text x="400" y="192" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">مخبز 🥖</text><rect x="320" y="220" width="70" height="60" fill="#9fd3ea"/><rect x="410" y="220" width="70" height="60" fill="#9fd3ea"/></g>
+  <rect x="0" y="360" width="800" height="90" fill="#b4bcc8"/><path d="M0 360H800" stroke="#9aa3ad" stroke-width="6"/><path d="M0 410 H800" stroke="#fff" stroke-width="5" stroke-dasharray="30 24"/>`,
+ hall:()=>`<rect width="800" height="450" fill="#eef4fb"/><rect x="0" y="0" width="800" height="30" fill="#6FB6FF"/>
+  <g id="dplay"><rect x="100" y="140" width="120" height="220" rx="6" fill="#5BD08F"/><rect x="90" y="96" width="140" height="36" rx="8" fill="#fff" stroke="#5BD08F" stroke-width="3"/><text x="160" y="122" text-anchor="middle" font-size="20" font-weight="800" fill="#2FA765" font-family="Baloo Bhaijaan 2,sans-serif">← الملعب</text></g>
+  <g><rect x="340" y="140" width="120" height="220" rx="6" fill="#FFC83D"/><rect x="330" y="96" width="140" height="36" rx="8" fill="#fff" stroke="#FFC83D" stroke-width="3"/><text x="400" y="122" text-anchor="middle" font-size="20" font-weight="800" fill="#b78400" font-family="Baloo Bhaijaan 2,sans-serif">الفصل</text></g>
+  <g id="dlib"><rect x="580" y="140" width="120" height="220" rx="6" fill="#B48CFF"/><rect x="570" y="96" width="140" height="36" rx="8" fill="#fff" stroke="#B48CFF" stroke-width="3"/><text x="640" y="122" text-anchor="middle" font-size="20" font-weight="800" fill="#8A5CF0" font-family="Baloo Bhaijaan 2,sans-serif">المكتبة →</text></g>
+  <rect x="0" y="360" width="800" height="90" fill="#cfd8e3"/><path d="M0 360H800" stroke="#aab7c7" stroke-width="6"/>`,
+ field:()=>`<rect width="800" height="450" fill="url(#sky)"/><circle cx="400" cy="60" r="30" fill="#ffd86b"/>
+  <rect x="0" y="200" width="800" height="250" fill="#5bb36a"/>${[0,1,2,3,4].map(i=>`<rect x="${i*160}" y="200" width="80" height="250" fill="#52a861"/>`).join('')}
+  <path d="M0 330 H800" stroke="#fff" stroke-width="4" opacity=".8"/><circle cx="400" cy="330" r="50" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+  <g stroke="#fff" stroke-width="7" fill="none"><path d="M330 230 V170 H470 V230"/></g><path d="M334 174 H466 V230 H334Z" fill="#fff" opacity=".2"/>
+  ${[60,110,690,740].map((x,k)=>`<circle cx="${x}" cy="196" r="12" fill="${k<2?'#2F6FEB':'#e5484d'}"/><rect x="${x-10}" y="206" width="20" height="26" rx="6" fill="${k<2?'#2F6FEB':'#e5484d'}"/>`).join('')}${BALL}`,
+ ramadan:()=>SCENES.living()+`<path d="M60 0 Q400 90 740 0" stroke="#C97735" stroke-width="3" fill="none"/>${[[150,40,'#FFC83D'],[280,62,'#e5484d'],[520,62,'#5BD08F'],[650,40,'#6FB6FF']].map(([x,y,c])=>`<path d="M${x} ${y-10} v10" stroke="#C97735" stroke-width="2"/><path d="M${x-12} ${y} h24 l6 14 l-6 18 h-24 l-6 -18z" fill="${c}"/><path d="M${x-8} ${y+32} h16 l-8 10z" fill="${c}"/><circle cx="${x}" cy="${y+16}" r="5" fill="#fff6c9"/>`).join('')}
+  <path d="M700 110 a26 26 0 1 0 22 40 a20 20 0 1 1 -22 -40z" fill="#FFC83D"/>
+  <g id="iftar"><rect x="330" y="318" width="140" height="10" rx="4" fill="#8e6a45"/><ellipse cx="370" cy="314" rx="22" ry="6" fill="#fff"/>${[360,368,376,384].map(x=>`<ellipse cx="${x}" cy="309" rx="4" ry="6" fill="#6b3a1e"/>`).join('')}<rect x="420" y="290" width="18" height="26" rx="3" fill="#cfe9f2" stroke="#9fb0c6" stroke-width="2"/></g>`,
+ airport:()=>`<rect width="800" height="450" fill="#eaf2fb"/><rect x="0" y="40" width="800" height="150" fill="#cfe0f2"/>${[60,260,460,660].map(x=>`<rect x="${x}" y="56" width="160" height="118" fill="url(#sky)"/>`).join('')}<path d="M500 110 l60 -10 l-40 18 l-12 16 l-8 -2 l6 -12z" fill="#fff"/>
+  <rect x="270" y="10" width="260" height="34" rx="6" fill="#22305A"/><text x="400" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#FFC83D" font-family="Baloo Bhaijaan 2,sans-serif">المغادرة ✈ بوابة ٧</text>
+  <rect x="0" y="360" width="800" height="90" fill="#cfd8e3"/><path d="M0 360H800" stroke="#aab7c7" stroke-width="6"/>
+  <rect x="440" y="270" width="230" height="90" rx="8" fill="#3C8CE6"/><rect x="440" y="262" width="230" height="14" rx="5" fill="#2F6FEB"/><rect x="600" y="230" width="44" height="32" rx="4" fill="#22305A"/>
+  <g id="suitcase"><rect x="300" y="300" width="70" height="60" rx="8" fill="#7C4DFF"/><path d="M322 300 v-14 h26 v14" stroke="#22305A" stroke-width="5" fill="none"/><path d="M300 330 H370" stroke="#B48CFF" stroke-width="4"/><circle cx="312" cy="362" r="5" fill="#22305A"/><circle cx="358" cy="362" r="5" fill="#22305A"/><rect x="384" y="330" width="34" height="30" rx="5" fill="#FF8AA6"/></g>`,
+ pharmacy:()=>`<rect width="800" height="450" fill="#f0faf4"/><rect x="0" y="0" width="800" height="40" fill="#22A06B"/><text x="400" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2,sans-serif">صيدلية</text>
+  <g transform="translate(70,70)"><rect x="18" y="0" width="24" height="60" fill="#22A06B"/><rect x="0" y="18" width="60" height="24" fill="#22A06B"/></g>
+  ${[140,210,280].map(y=>`<rect x="600" y="${y}" width="190" height="8" fill="#a8774a"/>${[0,1,2,3,4,5].map(i=>`<rect x="${610+i*30}" y="${y-30}" width="20" height="30" rx="3" fill="${['#fff','#FF8AA6','#6FB6FF','#FFC83D','#5BD08F','#fff'][i]}" stroke="#cfd8e3"/>`).join('')}`).join('')}
+  <rect x="0" y="360" width="800" height="90" fill="#dfe8e2"/><path d="M0 360H800" stroke="#b9c9bf" stroke-width="6"/>
+  <rect x="300" y="270" width="200" height="90" rx="8" fill="#fff" stroke="#22A06B" stroke-width="4"/><rect x="300" y="262" width="200" height="14" rx="5" fill="#22A06B"/>
+  <g id="med" class="prop"><rect x="380" y="226" width="30" height="36" rx="5" fill="#7C4DFF"/><rect x="384" y="218" width="22" height="10" rx="3" fill="#fff"/><rect x="420" y="240" width="40" height="22" rx="4" fill="#fff" stroke="#FF8AA6" stroke-width="3"/></g>`,
+ parktrash:()=>SCENES.park()+`<g id="trash"><path d="M300 400 l16 -8 l6 12 l-16 6z" fill="#cfd8e3"/><rect x="460" y="404" width="14" height="24" rx="3" fill="#9fd3ea" transform="rotate(70 467 416)"/><rect x="250" y="420" width="16" height="22" rx="3" fill="#5BD08F" opacity=".7" transform="rotate(-60 258 431)"/><path d="M520 380 q10 -10 24 0 q-6 12 -24 0z" fill="#e5484d" opacity=".7"/><circle cx="380" cy="430" r="7" fill="#cfd8e3"/><rect x="330" y="372" width="18" height="12" fill="#fff" stroke="#cfd8e3"/></g>
+  <g id="recycle"><rect x="640" y="330" width="44" height="54" rx="6" fill="#2F6FEB"/><rect x="636" y="324" width="52" height="10" rx="4" fill="#22305A"/><text x="662" y="364" text-anchor="middle" font-size="22" fill="#fff">♻</text></g>
+  <g id="flowers" class="prop">${[290,350,410,470,530].map(x=>`<use href="#fl" x="${x}" y="${410+(x%3)*8}"/>`).join('')}</g>`,
+ kitchen:()=>`<rect width="800" height="450" fill="#fbf3e4"/>
+  <g stroke="#efe2c8" stroke-width="2">${Array.from({length:9},(_,i)=>`<path d="M0 ${60+i*34}H800"/>`).join('')}</g>
+  <rect x="0" y="0" width="800" height="56" fill="#64663A"/><rect x="20" y="0" width="160" height="50" rx="4" fill="#787b45"/><rect x="620" y="0" width="160" height="50" rx="4" fill="#787b45"/>
+  ${WIN(320,80,160,110)}
+  <rect x="0" y="360" width="800" height="90" fill="#d8c3a0"/><path d="M0 360H800" stroke="#b59d76" stroke-width="6"/>
+  <rect x="262" y="330" width="276" height="16" rx="6" fill="#a8774a"/><rect x="280" y="346" width="14" height="70" fill="#8e6a45"/><rect x="506" y="346" width="14" height="70" fill="#8e6a45"/>
+  <ellipse cx="400" cy="328" rx="46" ry="9" fill="#fff" stroke="#e3dcc8" stroke-width="2"/>
+  <g id="apple" class="prop"><circle cx="400" cy="312" r="15" fill="#d2453a"/><path d="M400 298 q2 -8 8 -10" stroke="#5a3a1a" stroke-width="3" fill="none"/><ellipse cx="408" cy="296" rx="6" ry="3" fill="#6f7a3c"/></g>
+  <g id="banana" class="prop"><path d="M372 318 Q400 336 430 306 Q426 320 400 326 Q380 328 372 318Z" fill="#f3cf45" stroke="#c9a12a" stroke-width="2"/></g>
+  <g id="bread"><ellipse cx="320" cy="324" rx="22" ry="8" fill="#e0b26a"/><ellipse cx="480" cy="324" rx="18" ry="7" fill="#9aa65c"/></g>
+  <g id="juice" class="prop"><path d="M330 410 Q360 392 400 404 Q440 396 470 412 Q440 428 400 422 Q360 430 330 410Z" fill="#FFA62B" opacity=".85"/><rect x="452" y="392" width="16" height="22" rx="3" fill="#cfe9f2" stroke="#9fb0c6" stroke-width="2" transform="rotate(70 460 403)"/></g>`
+};
+
+/* ---------- content ---------- */
+const AGES={f:[['٣','ثَلاثُ سَنَواتٍ'],['٤','أَرْبَعُ سَنَواتٍ'],['٥','خَمْسُ سَنَواتٍ'],['٦','سِتُّ سَنَواتٍ'],['٧','سَبْعُ سَنَواتٍ'],['٨','ثَماني سَنَواتٍ']],
+ a:[['٣','تلات سنين'],['٤','أربع سنين'],['٥','خمس سنين'],['٦','ست سنين'],['٧','سبع سنين'],['٨','تمن سنين']]};
+const LEVELS=[
+ {id:'kg',name:'الرَّوْضَةُ',open:true},
+ {id:'g12',name:'الْأَوَّلُ وَالثّاني',open:true,read:true},
+ {id:'g34',name:'الثّالِثُ وَالرّابِعُ',open:true,read:true},
+ {id:'g56',name:'الْخامِسُ وَالسّادِسُ',open:true,read:true}
+];
+const TRACKS=[{id:'f',name:'الْفُصْحى'},{id:'a',name:'الْعامِّيَّةُ الْمِصْرِيَّةُ'}];
+/* every line is T(fusha, ammiya); G(boy, girl) picks the child's gender */
+const SITS={kg:[
+ {id:'kg1',ic:'👋',title:'صَديقٌ جَديدٌ',desc:'السلام، والتعارف بالاسم والعمر، والسؤال عن الحال.',scene:'park',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('السَّلامُ عَلَيْكُمْ!','السلام عليكم!'),ok:T('وَعَلَيْكُمُ السَّلامُ','وعليكم السلام'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('شُكْرًا','شكرًا')],wave:1},
+   {say:T(`أَنا اسْمي وَنَسٌ. ما ${G('اسْمُكَ','اسْمُكِ')}؟`,`أنا اسمي ونس. ${G('إنت','إنتي')} اسمك إيه؟`),ok:T(`اسْمي ${n}`,`اسمي ${n}`),no:[T('أَنا بِخَيْرٍ',G('أنا كويس','أنا كويسة')),T('إِلى اللِّقاءِ','سلام')]},
+   {say:T(`تَشَرَّفْنا يا ${n}! كَيْفَ ${G('حالُكَ','حالُكِ')}؟`,`اتشرفنا يا ${n}! ${G('إزيك','إزيِّك')}؟`),ok:T('أَنا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ',G('أنا كويس، الحمد لله','أنا كويسة، الحمد لله')),no:[T(`اسْمي ${n}`,`اسمي ${n}`),T('مَعَ السَّلامَةِ','مع السلامة')]},
+   {say:T(`كَمْ ${G('عُمْرُكَ','عُمْرُكِ')}؟`,`${G('عندك','عندِك')} كام سنة؟`),age:1,reply:T('وَأَنا عُمْري سِتُّ سَنَواتٍ','وأنا عندي ست سنين')},
+   {say:T(`هَلْ ${G('تُحِبُّ أَنْ تَلْعَبَ','تُحِبّينَ أَنْ تَلْعَبي')} مَعي بِالْكُرَةِ؟`,`${G('تحب تلعب','تحبي تلعبي')} معايا كورة؟`),ok:T('نَعَمْ، أُحِبُّ ذلِكَ','أيوه، يلا بينا'),no:[T('أَنا بِخَيْرٍ',G('أنا كويس','أنا كويسة')),T(`اسْمي ${n}`,`اسمي ${n}`)],after:'ball'},
+   {say:T(`شُكْرًا يا ${G('صَديقي','صَديقَتي')}! إِلى اللِّقاءِ`,`شكرًا يا ${G('صاحبي','صاحبتي')}! أشوفك بكرة`),ok:T('مَعَ السَّلامَةِ','مع السلامة'),no:[T('صَباحُ الْخَيْرِ','صباح الخير'),T(`اسْمي ${n}`,`اسمي ${n}`)],wave:1}
+  ]},
+ {id:'kg2',ic:'👨‍👩‍👧',title:'أُسْرَتي',desc:'ونس يزور البيت، والطفل يعرّفه بأسرته.',scene:'living',partner:'wones',
+  extras:[['dad','dad',272,.84],['mom','mom',362,.8],['bro','bro',446,.6],['gma','gma',530,.78]],child:[150,.78],px:652,
+  steps:(G,n,T)=>[
+   {say:T(`السَّلامُ عَلَيْكُمْ! أَهْلًا يا ${n}`,`السلام عليكم! أهلًا يا ${n}`),ok:T('وَعَلَيْكُمُ السَّلامُ، أَهْلًا يا وَنَسُ','وعليكم السلام، أهلًا يا ونس'),no:[T('شُكْرًا','شكرًا'),T('مَعَ السَّلامَةِ','مع السلامة')],wave:1},
+   {say:T('مَنْ هذا؟','مين ده؟'),hl:'dad',ok:T('هذا أَبي','ده بابا'),no:[T('هذِهِ أُمّي','دي ماما'),T('هذا أَخي','ده أخويا')]},
+   {say:T('وَمَنْ هذِهِ؟','ومين دي؟'),hl:'mom',ok:T('هذِهِ أُمّي','دي ماما'),no:[T('هذا أَبي','ده بابا'),T('هذِهِ جَدَّتي','دي تيتة')]},
+   {say:T('وَمَنْ هذا الصَّغيرُ؟','ومين الصغير ده؟'),hl:'bro',ok:T('هذا أَخي الصَّغيرُ','ده أخويا الصغير'),no:[T('هذِهِ أُمّي','دي ماما'),T('هذا أَبي','ده بابا')]},
+   {say:T('وَمَنْ هذِهِ؟','ومين دي؟'),hl:'gma',ok:T('هذِهِ جَدَّتي','دي تيتة'),no:[T('هذا أَخي الصَّغيرُ','ده أخويا الصغير'),T('هذِهِ أُمّي','دي ماما')]},
+   {say:T(`${G('أُسْرَتُكَ','أُسْرَتُكِ')} جَميلَةٌ!`,`${G('عيلتك','عيلتِك')} حلوة أوي!`),ok:T('شُكْرًا يا وَنَسُ','شكرًا يا ونس'),no:[T('هذا أَبي','ده بابا'),T('صَباحُ الْخَيْرِ','صباح الخير')],waveAll:1}
+  ]},
+ {id:'kg3',ic:'🛏️',title:'في غُرْفَتي',desc:'أشياء الغرفة… وأين القطة؟',scene:'room',partner:'wones',child:[236,.8],px:585,
+  steps:(G,n,T)=>[
+   {say:T(`ما أَجْمَلَ ${G('غُرْفَتَكَ','غُرْفَتَكِ')}! ما هذا؟`,`${G('أوضتك','أوضتِك')} حلوة أوي! إيه ده؟`),hl:'bed',ok:T('هذا سَريرٌ','ده سرير'),no:[T('هذا بابٌ','ده باب'),T('هذِهِ نافِذَةٌ','ده شباك')]},
+   {say:T('وَما هذِهِ؟','وإيه ده؟'),hl:'win',ok:T('هذِهِ نافِذَةٌ','ده شباك'),no:[T('هذا سَريرٌ','ده سرير'),T('هذا كُرْسِيٌّ','ده كرسي')]},
+   {say:T('وَما هذا؟','وده إيه؟'),hl:'door',ok:T('هذا بابٌ','ده باب'),no:[T('هذِهِ نافِذَةٌ','ده شباك'),T('هذا سَريرٌ','ده سرير')]},
+   {say:T('وَما هذا؟','وده إيه؟'),hl:'chair',ok:T('هذا كُرْسِيٌّ','ده كرسي'),no:[T('هذا بابٌ','ده باب'),T('هذِهِ نافِذَةٌ','ده شباك')]},
+   {say:T('مِياو! أَسْمَعُ قِطَّةً! أَيْنَ الْقِطَّةُ؟','مياو! سامع قطة! القطة فين؟'),pre:'cat',ok:T('الْقِطَّةُ تَحْتَ السَّريرِ','القطة تحت السرير'),no:[T('الْقِطَّةُ عَلى الْكُرْسِيِّ','القطة على الكرسي'),T('هذا بابٌ','ده باب')]},
+   {say:T(`قِطَّةٌ جَميلَةٌ! هَلْ ${G('تُحِبُّ','تُحِبّينَ')} الْقِطَطَ؟`,`قطة حلوة! ${G('بتحب','بتحبي')} القطط؟`),pick:[T('نَعَمْ، أُحِبُّ الْقِطَطَ','أيوه، بحب القطط'),T('لا، لا أُحِبُّ الْقِطَطَ','لأ، مش بحب القطط')],reply:T('أَنا أُحِبُّها كَثيرًا!','أنا بحبها أوي!')}
+  ]},
+ {id:'kg4',ic:'🍽️',title:'وَقْتُ الطَّعامِ',desc:'مع ماما على المائدة: بسم الله، من فضلك، شكرًا، الحمد لله.',scene:'kitchen',partner:'mom',child:[200,.8],px:600,ps:.92,
+  bye:(G,T)=>T(G('بِالْهَناءِ وَالشِّفاءِ يا حَبيبي','بِالْهَناءِ وَالشِّفاءِ يا حَبيبَتي'),G('بالهنا والشفا يا حبيبي','بالهنا والشفا يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T(`هَلْ ${G('أَنْتَ جائِعٌ','أَنْتِ جائِعَةٌ')} يا ${n}؟`,`${G('إنت جعان','إنتي جعانة')} يا ${n}؟`),ok:T(G('نَعَمْ، أَنا جائِعٌ','نَعَمْ، أَنا جائِعَةٌ'),G('أيوه، أنا جعان','أيوه، أنا جعانة')),no:[T('هذا بابٌ','ده باب'),T('مَعَ السَّلامَةِ','مع السلامة')]},
+   {say:T('الطَّعامُ جاهِزٌ! ماذا نَقولُ قَبْلَ الْأَكْلِ؟','الأكل جاهز! بنقول إيه قبل الأكل؟'),ok:T('بِسْمِ اللَّهِ','بسم الله'),no:[T('الْحَمْدُ لِلَّهِ','الحمد لله'),T('صَباحُ الْخَيْرِ','صباح الخير')]},
+   {say:T(`ماذا ${G('تُريدُ','تُريدينَ')}: تُفّاحَةً أَمْ مَوْزَةً؟`,`${G('عايز','عايزة')} تفاحة ولا موزة؟`),pick:[T('أُريدُ تُفّاحَةً، مِنْ فَضْلِكِ',G('عايز تفاحة لو سمحتي','عايزة تفاحة لو سمحتي')),T('أُريدُ مَوْزَةً، مِنْ فَضْلِكِ',G('عايز موزة لو سمحتي','عايزة موزة لو سمحتي'))],acts:['apple','banana']},
+   {say:T(G('تَفَضَّلْ','تَفَضَّلي'),G('اتفضل','اتفضلي')),ok:T('شُكْرًا يا أُمّي','شكرًا يا ماما'),no:[T('بِسْمِ اللَّهِ','بسم الله'),T('هذا كُرْسِيٌّ','ده كرسي')]},
+   {say:T('هَلِ الطَّعامُ لَذيذٌ؟','الأكل حلو؟'),ok:T('نَعَمْ، الطَّعامُ لَذيذٌ','أيوه، حلو أوي'),no:[T('هذِهِ جَدَّتي','دي تيتة'),T('مَعَ السَّلامَةِ','مع السلامة')]},
+   {say:T(`${G('شَبِعْتَ','شَبِعْتِ')}؟ ماذا نَقولُ بَعْدَ الْأَكْلِ؟`,`${G('شبعت','شبعتي')}؟ بنقول إيه بعد الأكل؟`),ok:T('الْحَمْدُ لِلَّهِ','الحمد لله'),no:[T('بِسْمِ اللَّهِ','بسم الله'),T('صَباحُ الْخَيْرِ','صباح الخير')]}
+  ]},
+ {id:'kg5',ic:'⚽',title:'أَلْعَبُ مَعَ صَديقي',desc:'اللعب بالدور، والسؤال عن صديق وقع.',scene:'park',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('هَيّا نَلْعَبُ! بِماذا نَلْعَبُ؟','يلا نلعب! نلعب بإيه؟'),ok:T('نَلْعَبُ بِالْكُرَةِ','نلعب كورة'),no:[T('هذا سَريرٌ','ده سرير'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1},
+   {say:T('مَنْ يَبْدَأُ؟','مين يبدأ؟'),ok:T('أَنْتَ أَوَّلًا يا وَنَسُ','إنت الأول يا ونس'),no:[T('الْقِطَّةُ تَحْتَ السَّريرِ','القطة تحت السرير'),T('هذا أَبي','ده بابا')],after:'ball'},
+   {say:T('آه! وَقَعْتُ!','آه! وقعت!'),pre:'fall',ok:T('هَلْ أَنْتَ بِخَيْرٍ يا وَنَسُ؟','إنت كويس يا ونس؟'),no:[T('شُكْرًا','شكرًا'),T('صَباحُ الْخَيْرِ','صباح الخير')],reply:T(`نَعَمْ، أَنا بِخَيْرٍ. شُكْرًا ${G('لَكَ','لَكِ')}!`,'أيوه، أنا كويس. شكرًا!'),post:'up'},
+   {say:T(`الْآنَ ${G('دَوْرُكَ! خُذِ','دَوْرُكِ! خُذي')} الْكُرَةَ`,`دلوقتي دورك! ${G('خد','خدي')} الكورة`),ok:T('شُكْرًا يا وَنَسُ','شكرًا يا ونس'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('هذِهِ نافِذَةٌ','ده شباك')],after:'ball'},
+   {say:T(`لَعِبْنا كَثيرًا! هَلْ ${G('أَنْتَ سَعيدٌ','أَنْتِ سَعيدَةٌ')}؟`,`لعبنا كتير! ${G('إنت مبسوط','إنتي مبسوطة')}؟`),ok:T(G('نَعَمْ، أَنا سَعيدٌ','نَعَمْ، أَنا سَعيدَةٌ'),G('أيوه، أنا مبسوط','أيوه، أنا مبسوطة')),no:[T('هذا كُرْسِيٌّ','ده كرسي'),T('بِسْمِ اللَّهِ','بسم الله')]},
+   {say:T('إِلى اللِّقاءِ! نَلْعَبُ غَدًا','سلام! نلعب بكرة'),ok:T('مَعَ السَّلامَةِ يا وَنَسُ','مع السلامة يا ونس'),no:[T('صَباحُ الْخَيْرِ','صباح الخير'),T('هذِهِ أُمّي','دي ماما')],wave:1}
+  ]},
+ {id:'kg6',ic:'🌅',title:'صَباحُ الْخَيْرِ',desc:'الصباح مع ماما: صباح النور، دعاء الاستيقاظ، والاستعداد للروضة.',scene:'room',partner:'mom',child:[236,.8],px:585,ps:.92,
+  bye:(G,T)=>T(G('في أَمانِ اللَّهِ يا حَبيبي','في أَمانِ اللَّهِ يا حَبيبَتي'),G('ربنا معاك يا حبيبي','ربنا معاكي يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T(G('صَباحُ الْخَيْرِ يا حَبيبي','صَباحُ الْخَيْرِ يا حَبيبَتي'),G('صباح الخير يا حبيبي','صباح الخير يا حبيبتي')),ok:T('صَباحُ النّورِ يا أُمّي','صباح النور يا ماما'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1},
+   {say:T(`هَلْ ${G('نِمْتَ','نِمْتِ')} جَيِّدًا؟`,`${G('نمت','نمتي')} كويس؟`),ok:T('نَعَمْ، نِمْتُ جَيِّدًا','أيوه، نمت كويس'),no:[T('هذِهِ نافِذَةٌ','ده شباك'),T('مَعَ السَّلامَةِ','مع السلامة')]},
+   {say:T('ماذا نَقولُ عِنْدَما نَسْتَيْقِظُ؟','بنقول إيه لما نصحى؟'),ok:T('الْحَمْدُ لِلَّهِ الَّذي أَحْيانا','الحمد لله الذي أحيانا'),no:[T('بِسْمِ اللَّهِ','بسم الله'),T('صَباحُ النّورِ','صباح النور')]},
+   {say:T(G('اغْسِلْ وَجْهَكَ وَنَظِّفْ أَسْنانَكَ','اغْسِلي وَجْهَكِ وَنَظِّفي أَسْنانَكِ'),G('اغسل وشك وسنانك','اغسلي وشك وسنانك')),ok:T('حَسَنًا يا أُمّي','حاضر يا ماما'),no:[T('هذا كُرْسِيٌّ','ده كرسي'),T('إِلى اللِّقاءِ','سلام')]},
+   {say:T(`هَلْ ${G('أَنْتَ جاهِزٌ','أَنْتِ جاهِزَةٌ')} لِلرَّوْضَةِ؟`,`${G('إنت جاهز','إنتي جاهزة')} للحضانة؟`),ok:T(G('نَعَمْ، أَنا جاهِزٌ','نَعَمْ، أَنا جاهِزَةٌ'),G('أيوه، أنا جاهز','أيوه، أنا جاهزة')),no:[T('الْقِطَّةُ تَحْتَ السَّريرِ','القطة تحت السرير'),T('الْحَمْدُ لِلَّهِ','الحمد لله')]},
+   {say:T('إِلى اللِّقاءِ! في أَمانِ اللَّهِ',G('باي يا حبيبي! في رعاية الله','باي يا حبيبتي! في رعاية الله')),ok:T('مَعَ السَّلامَةِ يا أُمّي','مع السلامة يا ماما'),no:[T('صَباحُ الْخَيْرِ','صباح الخير'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1}
+  ]},
+ {id:'kg7',ic:'🎨',title:'أَلْواني',desc:'نرسم مع ونس ونسمّي الألوان: أحمر، أزرق، أخضر، أصفر.',scene:'art',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('مَرْحَبًا! هَيّا نَتَعَلَّمُ الْأَلْوانَ','أهلًا! يلا نتعلم الألوان'),ok:T('مَرْحَبًا يا وَنَسُ','أهلًا يا ونس'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1},
+   {say:T('ما لَوْنُ التُّفّاحَةِ؟','التفاحة لونها إيه؟'),hl:'ap',ok:T('التُّفّاحَةُ حَمْراءُ','التفاحة حمرا'),no:[T('التُّفّاحَةُ زَرْقاءُ','التفاحة زرقا'),T('التُّفّاحَةُ صَفْراءُ','التفاحة صفرا')]},
+   {say:T('وَما لَوْنُ السَّيّارَةِ؟','والعربية لونها إيه؟'),hl:'car',ok:T('السَّيّارَةُ زَرْقاءُ','العربية زرقا'),no:[T('السَّيّارَةُ خَضْراءُ','العربية خضرا'),T('السَّيّارَةُ حَمْراءُ','العربية حمرا')]},
+   {say:T('وَما لَوْنُ الْوَرَقَةِ؟','والورقة لونها إيه؟'),hl:'leaf',ok:T('الْوَرَقَةُ خَضْراءُ','الورقة خضرا'),no:[T('الْوَرَقَةُ حَمْراءُ','الورقة حمرا'),T('الْوَرَقَةُ صَفْراءُ','الورقة صفرا')]},
+   {say:T('وَما لَوْنُ الشَّمْسِ؟','والشمس لونها إيه؟'),hl:'sn',ok:T('الشَّمْسُ صَفْراءُ','الشمس صفرا'),no:[T('الشَّمْسُ زَرْقاءُ','الشمس زرقا'),T('الشَّمْسُ خَضْراءُ','الشمس خضرا')]},
+   {say:T(`ما ${G('لَوْنُكَ','لَوْنُكِ')} الْمُفَضَّلُ؟`,`${G('بتحب','بتحبي')} أنهي لون أكتر؟`),pick:T(['لَوْني الْمُفَضَّلُ الْأَحْمَرُ','لَوْني الْمُفَضَّلُ الْأَزْرَقُ','لَوْني الْمُفَضَّلُ الْأَخْضَرُ','لَوْني الْمُفَضَّلُ الْأَصْفَرُ'],['بحب الأحمر','بحب الأزرق','بحب الأخضر','بحب الأصفر']),reply:T('وَأَنا لَوْني الْمُفَضَّلُ الْأَخْضَرُ','وأنا بحب الأخضر')}
+  ]},
+ {id:'kg8',ic:'💛',title:'مَشاعِري',desc:'ونس حزين: نعرف شعوره، ونسأله، ونساعده… ثم نعبّر عن مشاعرنا.',scene:'park',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T(`${G('اُنْظُرْ','اُنْظُري')} إِلَيَّ… كَيْفَ أَشْعُرُ؟`,`${G('بص','بصي')} عليا… أنا حاسس بإيه؟`),pre:'sad',ok:T('أَنْتَ حَزينٌ','إنت زعلان'),no:[T('أَنْتَ سَعيدٌ','إنت مبسوط'),T('أَنْتَ جائِعٌ','إنت جعان')]},
+   {say:T('نَعَمْ، أَنا حَزينٌ','أيوه، أنا زعلان'),ok:T('لِماذا أَنْتَ حَزينٌ يا وَنَسُ؟','زعلان ليه يا ونس؟'),no:[T('أَنا سَعيدٌ','أنا مبسوط'),T('صَباحُ النّورِ','صباح النور')],reply:T('ضاعَتْ كُرَتي!','الكورة بتاعتي ضاعت!')},
+   {say:T('ماذا أَفْعَلُ؟','أعمل إيه؟'),ok:T('لا تَحْزَنْ، سَأُساعِدُكَ','متزعلش، أنا هساعدك'),no:[T('هذا بابٌ','ده باب'),T('الْحَمْدُ لِلَّهِ','الحمد لله')],post:'happy',after:'ball',ballSay:T('ها هِيَ كُرَتي!','أهي الكورة!')},
+   {say:T('وَجَدْنا الْكُرَةَ! كَيْفَ أَشْعُرُ الْآنَ؟','لقينا الكورة! أنا حاسس بإيه دلوقتي؟'),ok:T('أَنْتَ سَعيدٌ','إنت مبسوط'),no:[T('أَنْتَ حَزينٌ','إنت زعلان'),T('أَنْتَ مَريضٌ','إنت عيان')]},
+   {say:T(`وَأَنْتَ، كَيْفَ ${G('تَشْعُرُ','تَشْعُرينَ')} الْيَوْمَ؟`,`و${G('إنت حاسس','إنتي حاسة')} بإيه النهارده؟`),pick:T(G(['أَنا سَعيدٌ','أَنا مُتْعَبٌ','أَنا حَزينٌ'],['أَنا سَعيدَةٌ','أَنا مُتْعَبَةٌ','أَنا حَزينَةٌ']),G(['أنا مبسوط','أنا تعبان','أنا زعلان'],['أنا مبسوطة','أنا تعبانة','أنا زعلانة'])),reply:T(G('شُكْرًا لِأَنَّكَ أَخْبَرْتَني','شُكْرًا لِأَنَّكِ أَخْبَرْتِني'),G('شكرًا إنك قلتلي','شكرًا إنك قلتيلي'))},
+   {say:T(G('شُكْرًا لِأَنَّكَ ساعَدْتَني!','شُكْرًا لِأَنَّكِ ساعَدْتِني!'),G('شكرًا إنك ساعدتني!','شكرًا إنك ساعدتيني!')),ok:T('عَفْوًا يا وَنَسُ','العفو يا ونس'),no:[T('صَباحُ الْخَيْرِ','صباح الخير'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1}
+  ]},
+ {id:'kg9',ic:'🩺',title:'عِنْدَ الطَّبيبِ',desc:'نقول للطبيب بماذا نشعر، وماذا يؤلمنا، ونشكره.',scene:'clinic',partner:'doc',ps:.95,
+  bye:(G,T)=>T(G('أَنْتَ بَطَلٌ!','أَنْتِ بَطَلَةٌ!'),G('إنت بطل!','إنتي بطلة!')),
+  steps:(G,n,T)=>[
+   {say:T(`السَّلامُ عَلَيْكُمْ! ${G('تَفَضَّلْ','تَفَضَّلي')} بِالْجُلوسِ`,`السلام عليكم! ${G('اتفضل اقعد','اتفضلي اقعدي')}`),ok:T('وَعَلَيْكُمُ السَّلامُ يا طَبيبُ','وعليكم السلام يا دكتور'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('صَباحُ النّورِ','صباح النور')],wave:1},
+   {say:T(`كَيْفَ ${G('حالُكَ','حالُكِ')} الْيَوْمَ؟`,`${G('عامل','عاملة')} إيه النهارده؟`),ok:T(G('أَنا مَريضٌ قَليلًا','أَنا مَريضَةٌ قَليلًا'),G('أنا تعبان شوية','أنا تعبانة شوية')),no:[T('هذا بابٌ','ده باب'),T('نَعَمْ، أُحِبُّ ذلِكَ','أيوه، يلا بينا')]},
+   {say:T(`ماذا ${G('يُؤْلِمُكَ','يُؤْلِمُكِ')}؟`,`إيه اللي ${G('واجعك','واجعِك')}؟`),pick:T(['رَأْسي يُؤْلِمُني','بَطْني يُؤْلِمُني','أُذُني تُؤْلِمُني'],['راسي بتوجعني','بطني بتوجعني','ودني بتوجعني']),reply:T(`لا بَأْسَ، ${G('سَأَفْحَصُكَ','سَأَفْحَصُكِ')} الْآنَ`,`معلش، هكشف ${G('عليك','عليكي')} دلوقتي`)},
+   {say:T(G('افْتَحْ فَمَكَ','افْتَحي فَمَكِ'),G('افتح بقك','افتحي بقك')),ok:T('حَسَنًا يا طَبيبُ','حاضر يا دكتور'),no:[T('شُكْرًا','شكرًا'),T('مَعَ السَّلامَةِ','مع السلامة')]},
+   {say:T(`هذا الدَّواءُ. ${G('اشْرَبْ','اشْرَبي')} ماءً كَثيرًا`,`ده الدوا. ${G('اشرب','اشربي')} مية كتير`),pre:'med',ok:T('شُكْرًا يا طَبيبُ','شكرًا يا دكتور'),no:[T('بِسْمِ اللَّهِ','بسم الله'),T('هذِهِ أُمّي','دي ماما')]},
+   {say:T(`${G('سَلامَتُكَ','سَلامَتُكِ')} يا ${n}!`,`${G('ألف سلامة عليك','ألف سلامة عليكي')} يا ${n}!`),ok:T('اللَّهُ يُسَلِّمُكَ','الله يسلمك'),no:[T('صَباحُ الْخَيْرِ','صباح الخير'),T(G('أَنا جائِعٌ','أَنا جائِعَةٌ'),G('أنا جعان','أنا جعانة'))],wave:1}
+  ]},
+ {id:'kg10',ic:'🐰',title:'في الْمَزْرَعَةِ',desc:'نزور المزرعة ونسمّي الحيوانات، ونرفق بها.',scene:'farm',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('هَيّا نَزورُ الْمَزْرَعَةَ!','يلا نزور المزرعة!'),ok:T('هَيّا بِنا!','يلا بينا!'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1},
+   {say:T('ما هذا؟','إيه ده؟'),hl:'dog',ok:T('هذا كَلْبٌ','ده كلب'),no:[T('هذِهِ قِطَّةٌ','دي قطة'),T('هذا عُصْفورٌ','ده عصفور')]},
+   {say:T('وَما هذِهِ؟','وإيه دي؟'),hl:'cat2',ok:T('هذِهِ قِطَّةٌ','دي قطة'),no:[T('هذا كَلْبٌ','ده كلب'),T('هذا أَرْنَبٌ','ده أرنب')]},
+   {say:T('وَمَنْ يُغَرِّدُ فَوْقَ السّورِ؟','ومين بيزقزق فوق السور؟'),hl:'bird',ok:T('هذا عُصْفورٌ','ده عصفور'),no:[T('هذا أَرْنَبٌ','ده أرنب'),T('هذِهِ قِطَّةٌ','دي قطة')]},
+   {say:T('ماذا يَأْكُلُ الْأَرْنَبُ؟','الأرنب بياكل إيه؟'),hl:'rab',ok:T('الْأَرْنَبُ يَأْكُلُ الْجَزَرَ','الأرنب بياكل جزر'),no:[T('الْأَرْنَبُ يَأْكُلُ الْكُرَةَ','الأرنب بياكل الكورة'),T('هذا كَلْبٌ','ده كلب')]},
+   {say:T(`أَيُّ حَيَوانٍ ${G('تُحِبُّ','تُحِبّينَ')}؟`,`${G('بتحب','بتحبي')} أنهي حيوان؟`),pick:T(['أُحِبُّ الْقِطَّةَ','أُحِبُّ الْكَلْبَ','أُحِبُّ الْأَرْنَبَ','أُحِبُّ الْعُصْفورَ'],['بحب القطة','بحب الكلب','بحب الأرنب','بحب العصفور']),reply:T('وَنَحْنُ نَرْفُقُ بِالْحَيَواناتِ دائِمًا','وإحنا بنرفق بالحيوانات دايمًا')}
+  ]}
+
+],g12:[
+ {id:'g1',ic:'🏫',title:'أَوَّلُ يَوْمٍ في الْمَدْرَسَةِ',desc:'نتعرّف على المعلّمة والصف وقواعده.',scene:'classroom',partner:'teach',ps:.92,
+  bye:(G,T)=>T(G('إِلى اللِّقاءِ غَدًا يا بَطَلُ','إِلى اللِّقاءِ غَدًا يا بَطَلَةُ'),G('أشوفك بكرة يا بطل','أشوفك بكرة يا بطلة')),
+  steps:(G,n,T)=>[
+   {say:T('صَباحُ الْخَيْرِ! أَهْلًا بِكُمْ في الصَّفِّ','صباح الخير! أهلًا بيكم في الفصل'),ok:T('صَباحُ النّورِ يا مُعَلِّمَتي','صباح النور يا ميس'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1},
+   {say:T(`أَنا الْمُعَلِّمَةُ مَرْيَمُ. ما ${G('اسْمُكَ','اسْمُكِ')}؟`,`أنا ميس مريم. ${G('إنت','إنتي')} اسمك إيه؟`),ok:T(`اسْمي ${n}، تَشَرَّفْتُ بِكِ`,`اسمي ${n}، اتشرفت بيكي`),no:[T('أَنا في الْبَيْتِ','أنا في البيت'),T('هذا كِتابي','ده كتابي')]},
+   {say:T(`في أَيِّ صَفٍّ ${G('أَنْتَ','أَنْتِ')}؟`,`${G('إنت','إنتي')} في سنة كام؟`),fill:{t:T('أَنا في الصَّفِّ ___','أنا في سنة ___'),ans:T('الْأَوَّلِ','أولى'),opts:T(['الْأَوَّلِ','الْأَحْمَرِ','الْكَبيرِ'],['أولى','حمرا','كبيرة'])}},
+   {say:T(`ماذا في ${G('حَقيبَتِكَ','حَقيبَتِكِ')}؟`,`إيه اللي في ${G('شنطتك','شنطتِك')}؟`),pick:T(['في حَقيبَتي كِتابٌ وَقَلَمٌ','في حَقيبَتي دَفْتَرٌ وَمِمْحاةٌ'],['في شنطتي كتاب وقلم','في شنطتي كشكول وأستيكة'])},
+   {say:T('مَنْ يَعْرِفُ: أَيْنَ نَضَعُ الْحَقيبَةَ؟','مين يعرف: نحط الشنطة فين؟'),hl:'desk',fill:{t:T('نَضَعُ الْحَقيبَةَ ___ الْمَقْعَدِ','نحط الشنطة ___ الديسك'),ans:T('تَحْتَ','تحت'),opts:T(['تَحْتَ','أَمْسِ','شُكْرًا'],['تحت','امبارح','شكرًا'])}},
+   {say:T('إِذا أَرَدْنا الْكَلامَ في الصَّفِّ، ماذا نَفْعَلُ؟','لو عايزين نتكلم في الفصل، نعمل إيه؟'),ok:T('نَرْفَعُ أَيْدِيَنا أَوَّلًا','نرفع إيدينا الأول'),no:[T('نَصْرُخُ بِصَوْتٍ عالٍ','نزعق بصوت عالي'),T('نَنامُ عَلى الْمَقْعَدِ','ننام على الديسك')]},
+   {say:T(`هَلْ ${G('أَحْبَبْتَ يَوْمَكَ','أَحْبَبْتِ يَوْمَكِ')} الْأَوَّلَ؟`,`${G('حبيت','حبيتي')} أول يوم؟`),pick:T(['نَعَمْ، الْمَدْرَسَةُ جَميلَةٌ','قَليلًا، وَسَأُحِبُّها أَكْثَرَ'],['أيوه، المدرسة حلوة','شوية، وهحبها أكتر']),reply:T('سَنَتَعَلَّمُ وَنَلْعَبُ مَعًا كُلَّ يَوْمٍ!','هنتعلم ونلعب سوا كل يوم!'),wave:1}
+  ]},
+ {id:'g2',ic:'🛒',title:'في السّوبَرْ مارْكِتْ',desc:'نطلب ونسأل عن السعر وندفع ونشكر البائع.',scene:'shop',partner:'seller',
+  bye:(G,T)=>T(G('نَنْتَظِرُكَ مَرَّةً أُخْرى!','نَنْتَظِرُكِ مَرَّةً أُخْرى!'),G('نورت المحل!','نورتي المحل!')),
+  steps:(G,n,T)=>[
+   {say:T(`أَهْلًا وَسَهْلًا! كَيْفَ ${G('أُساعِدُكَ','أُساعِدُكِ')}؟`,`أهلًا وسهلًا! أقدر ${G('أساعدك','أساعدِك')} إزاي؟`),ok:T('أُريدُ أَنْ أَشْتَرِيَ فاكِهَةً، مِنْ فَضْلِكَ',G('عايز أشتري فاكهة لو سمحت','عايزة أشتري فاكهة لو سمحت')),no:[T('أَنا في الصَّفِّ الْأَوَّلِ','أنا في سنة أولى'),T('تُصْبِحُ عَلى خَيْرٍ','تصبح على خير')],wave:1},
+   {say:T(`عِنْدَنا تُفّاحٌ وَمَوْزٌ وَبُرْتُقالٌ. ماذا ${G('تُريدُ','تُريدينَ')}؟`,`عندنا تفاح وموز وبرتقان. ${G('عايز','عايزة')} إيه؟`),pick:T(['أُريدُ بُرْتُقالًا','أُريدُ مَوْزًا'],G(['عايز برتقان','عايز موز'],['عايزة برتقان','عايزة موز'])),acts:['ora','ban']},
+   {say:T(`كَمْ كيلو ${G('تُريدُ','تُريدينَ')}؟`,`${G('عايز','عايزة')} كام كيلو؟`),pick:T(['أُريدُ كيلو واحِدًا','أُريدُ كيلوَيْنِ'],G(['عايز كيلو واحد','عايز اتنين كيلو'],['عايزة كيلو واحد','عايزة اتنين كيلو']))},
+   {say:T(`${G('تَفَضَّلْ','تَفَضَّلي')}. هَلْ ${G('تُريدُ','تُريدينَ')} شَيْئًا آخَرَ؟`,`${G('اتفضل','اتفضلي')}. ${G('عايز','عايزة')} حاجة تانية؟`),ok:T('نَعَمْ، أُريدُ حَليبًا أَيْضًا',G('أيوه، وعايز لبن كمان','أيوه، وعايزة لبن كمان')),no:[T('صَباحُ النّورِ','صباح النور'),T('الشَّمْسُ صَفْراءُ','الشمس صفرا')],post:'milk'},
+   {say:T('هذا الْحَليبُ طازَجٌ وَلَذيذٌ','اللبن ده طازة وحلو'),fill:{t:T('___ هذا؟','ده ___؟'),ans:T('بِكَمْ','بكام'),opts:T(['بِكَمْ','مَتى','مَنْ'],['بكام','إمتى','مين'])},reply:T('كُلُّ شَيْءٍ بِخَمْسينَ جُنَيْهًا','الحساب كله بخمسين جنيه')},
+   {say:T('الْحِسابُ خَمْسونَ جُنَيْهًا','الحساب خمسين جنيه'),ok:T('تَفَضَّلْ، هذِهِ خَمْسونَ جُنَيْهًا','اتفضل، دول خمسين جنيه'),no:[T('شُكْرًا يا أُمّي','شكرًا يا ماما'),T('أَنا في الْبَيْتِ','أنا في البيت')],post:'cash'},
+   {say:T(`شُكْرًا ${G('لَكَ','لَكِ')}! مَعَ السَّلامَةِ`,'شكرًا! مع السلامة'),ok:T('شُكْرًا، مَعَ السَّلامَةِ','شكرًا، مع السلامة'),no:[T('صَباحُ الْخَيْرِ','صباح الخير'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1}
+  ]},
+ {id:'g3',ic:'🎂',title:'عيدُ ميلادِ صَديقي',desc:'نهنّئ ونس، ونقدّم الهدية، ونعدّ الشموع.',scene:'party',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('أَهْلًا! الْيَوْمَ عيدُ ميلادي!','أهلًا! النهارده عيد ميلادي!'),ok:T('كُلُّ عامٍ وَأَنْتَ بِخَيْرٍ يا وَنَسُ','كل سنة وإنت طيب يا ونس'),no:[T('أَلْفُ سَلامَةٍ','ألف سلامة'),T('بِسْمِ اللَّهِ','بسم الله')],wave:1},
+   {say:T(`وَأَنْتَ بِخَيْرٍ! شُكْرًا لِأَنَّكَ ${G('جِئْتَ','جِئْتِ')}`,`${G('وإنت طيب! شكرًا إنك جيت','وإنتي طيبة! شكرًا إنك جيتي')}`),ok:T('هذِهِ هَدِيَّةٌ لَكَ','دي هدية ليك'),no:[T('هذا بابٌ','ده باب'),T('بِكَمْ هذا؟','ده بكام؟')],post:'gift'},
+   {say:T('واو! هَدِيَّةٌ جَميلَةٌ! ماذا فيها؟','واو! هدية حلوة! فيها إيه؟'),pick:T(['فيها كُرَةٌ جَديدَةٌ','فيها كِتابُ قِصَصٍ'],['فيها كورة جديدة','فيها كتاب حواديت']),reply:T('أُحِبُّها كَثيرًا! شُكْرًا','بحبها أوي! شكرًا')},
+   {say:T(`${G('خَمِّنْ','خَمِّني')}: كَمْ عُمْري الْيَوْمَ؟ ${G('عُدَّ','عُدّي')} الشُّموعَ!`,`${G('خمّن','خمّني')}: عندي كام سنة النهارده؟ ${G('عِد','عِدّي')} الشمع!`),pre:'cake',hl:'cake',fill:{t:T('عُمْرُكَ ___ سَنَواتٍ','عندك ___ سنين'),ans:T('سَبْعُ','سبع'),opts:T(['سَبْعُ','ثَلاثُ','عَشْرُ'],['سبع','تلات','عشر'])}},
+   {say:T('صَحيحٌ! هَيّا نُطْفِئُ الشُّموعَ','صح! يلا نطفي الشمع'),ok:T('سَنَةٌ حِلْوَةٌ يا وَنَسُ!','سنة حلوة يا ونس!'),no:[T('مَعَ السَّلامَةِ','مع السلامة'),T('الْحِسابُ خَمْسونَ جُنَيْهًا','الحساب خمسين جنيه')],post:'blow'},
+   {say:T(`${G('تَفَضَّلْ','تَفَضَّلي')} قِطْعَةً مِنَ الْكَعْكَةِ`,`${G('اتفضل','اتفضلي')} حتة تورتة`),ok:T('شُكْرًا، الْكَعْكَةُ لَذيذَةٌ جِدًّا','شكرًا، التورتة حلوة أوي'),no:[T('أَيْنَ الْحَقيبَةُ؟','الشنطة فين؟'),T('نَرْفَعُ أَيْدِيَنا','نرفع إيدينا')]},
+   {say:T(`شُكْرًا لِأَنَّكَ ${G('فَرَّحْتَني','فَرَّحْتِني')} الْيَوْمَ!`,`شكرًا إنك ${G('فرّحتني','فرّحتيني')} النهارده!`),ok:T('عَفْوًا، أَتَمَنّى لَكَ عامًا سَعيدًا','العفو، عقبال مية سنة'),no:[T('صَباحُ النّورِ','صباح النور'),T('افْتَحْ فَمَكَ','افتح بقك')],wave:1}
+  ]},
+ {id:'g4',ic:'☔',title:'الْجَوُّ وَالْمَلابِسُ',desc:'مع ماما: المطر والبرد والصيف… وماذا نلبس.',scene:'room',partner:'mom',child:[236,.8],px:585,ps:.92,
+  bye:(G,T)=>T(G('في أَمانِ اللَّهِ يا حَبيبي','في أَمانِ اللَّهِ يا حَبيبَتي'),G('ربنا معاك يا حبيبي','ربنا معاكي يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T(`صَباحُ الْخَيْرِ! ${G('انْظُرْ','انْظُري')} مِنَ النّافِذَةِ`,`صباح الخير! ${G('بص','بصي')} من الشباك`),pre:'rain',hl:'win',ok:T('إِنَّها تُمْطِرُ يا أُمّي!','الدنيا بتمطر يا ماما!'),no:[T('الشَّمْسُ حارَّةٌ جِدًّا','الشمس حامية أوي'),T('الْقِطَّةُ تَحْتَ السَّريرِ','القطة تحت السرير')]},
+   {say:T('نَعَمْ، وَالْجَوُّ بارِدٌ الْيَوْمَ. ماذا نَلْبَسُ؟','أيوه، والجو برد النهارده. نلبس إيه؟'),fill:{t:T('نَلْبَسُ ___ لِأَنَّ الْجَوَّ بارِدٌ','نلبس ___ عشان الجو برد'),ans:T('الْمِعْطَفَ','الجاكيت'),opts:T(['الْمِعْطَفَ','الْمِلْعَقَةَ','الْكُرَةَ'],['الجاكيت','المعلقة','الكورة'])}},
+   {say:T('وَماذا نَأْخُذُ مَعَنا لِلْمَطَرِ؟','وناخد معانا إيه للمطر؟'),ok:T('نَأْخُذُ الْمِظَلَّةَ','ناخد الشمسية'),no:[T('نَأْخُذُ السَّريرَ','ناخد السرير'),T('نَأْخُذُ الْكَعْكَةَ','ناخد التورتة')],post:'umb'},
+   {say:T('وَفي الصَّيْفِ، كَيْفَ يَكونُ الْجَوُّ؟','وفي الصيف الجو بيبقى عامل إزاي؟'),ok:T('في الصَّيْفِ يَكونُ الْجَوُّ حارًّا','في الصيف الجو بيبقى حر'),no:[T('في الصَّيْفِ يَنْزِلُ الثَّلْجُ','في الصيف بينزل تلج'),T('في الصَّيْفِ نَلْبَسُ الْمِعْطَفَ','في الصيف بنلبس جاكيت')]},
+   {say:T('وَماذا نَلْبَسُ في الصَّيْفِ؟','وبنلبس إيه في الصيف؟'),fill:{t:T('نَلْبَسُ مَلابِسَ ___','بنلبس هدوم ___'),ans:T('خَفيفَةً','خفيفة'),opts:T(['خَفيفَةً','ثَقيلَةً','مُبْتَلَّةً'],['خفيفة','تقيلة','مبلولة'])}},
+   {say:T(`أَيُّ فَصْلٍ ${G('تُحِبُّ','تُحِبّينَ')}؟`,`${G('بتحب','بتحبي')} أنهي فصل؟`),pick:T(['أُحِبُّ الشِّتاءَ وَالْمَطَرَ','أُحِبُّ الصَّيْفَ وَالْبَحْرَ'],['بحب الشتا والمطر','بحب الصيف والبحر']),reply:T('وَأَنا أُحِبُّ الرَّبيعَ وَالزُّهورَ','وأنا بحب الربيع والورد')},
+   {say:T(`${G('الْبَسْ مِعْطَفَكَ','الْبَسي مِعْطَفَكِ')}، وَهَيّا إِلى الْمَدْرَسَةِ`,`${G('البس الجاكيت','البسي الجاكيت')} ويلا على المدرسة`),ok:T(G('حَسَنًا يا أُمّي، أَنا جاهِزٌ','حَسَنًا يا أُمّي، أَنا جاهِزَةٌ'),G('حاضر يا ماما، أنا جاهز','حاضر يا ماما، أنا جاهزة')),no:[T('سَنَةٌ حِلْوَةٌ','سنة حلوة'),T('بِكَمْ هذا؟','ده بكام؟')],wave:1}
+  ]},
+ {id:'g5',ic:'🤝',title:'صَديقٌ يَحْتاجُ مُساعَدَةً',desc:'ونس نسي قلمه: نعيره، ونعلّمه، ونساعده بلطف.',scene:'classroom',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('أوه! نَسيتُ قَلَمي في الْبَيْتِ!','يا خبر! نسيت القلم في البيت!'),pre:'sad',ok:T('لا تَقْلَقْ، يُمْكِنُكَ أَنْ تَسْتَعيرَ قَلَمي','متقلقش، ممكن تاخد قلمي'),no:[T('هذا لَيْسَ مُهِمًّا','مش مهم'),T('صَباحُ النّورِ','صباح النور')],post:'happy'},
+   {say:T('حَقًّا؟ شُكْرًا جَزيلًا!','بجد؟ شكرًا جدًا!'),ok:T('عَفْوًا، الْأَصْدِقاءُ يُساعِدونَ بَعْضَهُمْ','العفو، الصحاب بيساعدوا بعض'),no:[T('أُريدُ مَوْزًا','عايز موز'),T('إِنَّها تُمْطِرُ','الدنيا بتمطر')]},
+   {say:T('أُريدُ أَنْ أُلَوِّنَ الصّورَةَ… وَلَيْسَ مَعي أَلْوانٌ','عايز ألوّن الصورة… ومعاييش ألوان'),fill:{t:T('___ أَنْ نُلَوِّنَ مَعًا؟','___ نلوّن سوا؟'),ans:T('هَلْ تُحِبُّ','تحب'),opts:T(['هَلْ تُحِبُّ','أَيْنَ','لِماذا'],['تحب','فين','ليه'])}},
+   {say:T('نَعَمْ! لكِنْ… لا أَعْرِفُ كَيْفَ أَرْسُمُ قِطَّةً','أيوه! بس… مش عارف أرسم قطة'),ok:T('سَأُعَلِّمُكَ، الْأَمْرُ سَهْلٌ','هعلمك، دي سهلة'),no:[T('أَنْتَ لا تَعْرِفُ شَيْئًا','إنت مبتعرفش حاجة'),T('الْحِسابُ خَمْسونَ جُنَيْهًا','الحساب خمسين جنيه')]},
+   {say:T('أوه! وَقَعَتِ الْأَلْوانُ عَلى الْأَرْضِ!','أوبا! الألوان وقعت على الأرض!'),pre:'spill',ok:T('هَيّا نَجْمَعُها مَعًا','يلا نلمّها سوا'),no:[T('هذِهِ مُشْكِلَتُكَ أَنْتَ','دي مشكلتك إنت'),T('أَنا في الصَّفِّ الْأَوَّلِ','أنا في سنة أولى')],post:'tidy'},
+   {say:T(`${G('أَنْتَ صَديقٌ رائِعٌ! كَيْفَ تَشْعُرُ عِنْدَما تُساعِدُ غَيْرَكَ؟','أَنْتِ صَديقَةٌ رائِعَةٌ! كَيْفَ تَشْعُرينَ عِنْدَما تُساعِدينَ غَيْرَكِ؟')}`,G('إنت صاحب جدع! بتحس بإيه لما بتساعد غيرك؟','إنتي صاحبة جدعة! بتحسي بإيه لما بتساعدي غيرك؟')),pick:T(['أَشْعُرُ بِالسَّعادَةِ','أَشْعُرُ بِالْفَخْرِ'],G(['بحس إني مبسوط','بحس إني جدع'],['بحس إني مبسوطة','بحس إني جدعة'])),reply:T(`وَأَنا سَعيدٌ لِأَنَّكَ ${G('صَديقي','صَديقَتي')}`,`وأنا مبسوط إنك ${G('صاحبي','صاحبتي')}`)},
+   {say:T(`غَدًا سَأُحْضِرُ ${G('لَكَ','لَكِ')} هَدِيَّةً صَغيرَةً!`,`بكرة ${G('هجيبلك','هجيبلِك')} هدية صغيرة!`),ok:T(G('لا داعِيَ، أَنا سَعيدٌ بِمُساعَدَتِكَ','لا داعِيَ، أَنا سَعيدَةٌ بِمُساعَدَتِكَ'),G('مالوش لزوم، أنا مبسوط إني ساعدتك','مالوش لزوم، أنا مبسوطة إني ساعدتك')),no:[T('أُريدُ هَدِيَّةً كَبيرَةً',G('عايز هدية كبيرة','عايزة هدية كبيرة')),T('مَعَ السَّلامَةِ يا طَبيبُ','مع السلامة يا دكتور')],wave:1}
+  ]},
+ {id:'g6',ic:'📞',title:'مُكالَمَةٌ مَعَ جَدَّتي',desc:'نردّ على الهاتف، ونحكي عن يومنا، ونودّع بلطف.',scene:'living',partner:'gma',child:[220,.8],px:585,ps:.92,
+  bye:(G,T)=>T(G('وَأَنا أُحِبُّكَ يا حَبيبي','وَأَنا أُحِبُّكِ يا حَبيبَتي'),G('وأنا بحبك يا حبيبي','وأنا بحبك يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T(`أَلو! السَّلامُ عَلَيْكُمْ يا ${n}، أَنا ${G('جَدَّتُكَ','جَدَّتُكِ')}`,`ألو! السلام عليكم يا ${n}، أنا تيتة`),pre:'ring',ok:T('وَعَلَيْكُمُ السَّلامُ يا جَدَّتي! كَيْفَ حالُكِ؟','وعليكم السلام يا تيتة! إزيك؟'),no:[T('بِكَمْ هذا؟','ده بكام؟'),T('نَرْفَعُ أَيْدِيَنا','نرفع إيدينا')]},
+   {say:T(`أَنا بِخَيْرٍ وَالْحَمْدُ لِلَّهِ. اشْتَقْتُ ${G('إِلَيْكَ','إِلَيْكِ')} كَثيرًا!`,`أنا كويسة الحمد لله. ${G('وحشتني','وحشتيني')} أوي!`),ok:T('وَأَنا اشْتَقْتُ إِلَيْكِ يا جَدَّتي','وإنتي كمان وحشتيني يا تيتة'),no:[T('أَنا لا أَعْرِفُكِ','أنا معرفكيش'),T('الشَّمْسُ صَفْراءُ','الشمس صفرا')]},
+   {say:T(`ماذا ${G('فَعَلْتَ','فَعَلْتِ')} الْيَوْمَ في الْمَدْرَسَةِ؟`,`${G('عملت','عملتي')} إيه النهارده في المدرسة؟`),pick:T(['تَعَلَّمْتُ حَرْفًا جَديدًا','لَعِبْتُ مَعَ أَصْدِقائي','رَسَمْتُ صورَةً جَميلَةً'],['اتعلمت حرف جديد','لعبت مع صحابي','رسمت صورة حلوة']),reply:T(`ما شاءَ اللَّهُ! أَنا فَخورَةٌ ${G('بِكَ','بِكِ')}`,`ما شاء الله! أنا فخورة ${G('بيك','بيكي')}`)},
+   {say:T(`هَلْ ${G('سَتَزورُني','سَتَزورينَني')} يَوْمَ الْجُمُعَةِ؟`,`${G('هتيجي تزورني','هتيجي تزوريني')} يوم الجمعة؟`),fill:{t:T('نَعَمْ، سَأَزورُكِ يَوْمَ ___','أيوه، هزورك يوم ___'),ans:T('الْجُمُعَةِ','الجمعة'),opts:T(['الْجُمُعَةِ','الْمَطَرِ','الْمِظَلَّةِ'],['الجمعة','المطر','الشمسية'])}},
+   {say:T(`سَأَطْبُخُ لَكُمْ أَكْلَةً لَذيذَةً. ماذا ${G('تُحِبُّ','تُحِبّينَ')}؟`,`هعملكم أكلة حلوة. ${G('بتحب','بتحبي')} إيه؟`),pick:T(['أُحِبُّ الْمَكَرونَةَ','أُحِبُّ الْأُرْزَ وَالدَّجاجَ'],['بحب المكرونة','بحب الرز والفراخ']),reply:T(`حَسَنًا، سَأَطْبُخُها ${G('لَكَ','لَكِ')}`,`من عينيا، ${G('هعملهالك','هعملهالِك')}`)},
+   {say:T(`أَيْنَ ${G('أُمُّكَ','أُمُّكِ')}؟ أُريدُ أَنْ أُكَلِّمَها`,'ماما فين؟ عايزة أكلمها'),ok:T('لَحْظَةً مِنْ فَضْلِكِ، سَأُنادِيها','لحظة لو سمحتي، هناديها'),no:[T('لا أُريدُ',G('مش عايز','مش عايزة')),T('هذا سَريرٌ','ده سرير')]},
+   {say:T(`شُكْرًا يا ${G('حَبيبي','حَبيبَتي')}، مَعَ السَّلامَةِ`,`شكرًا يا ${G('حبيبي','حبيبتي')}، مع السلامة`),ok:T('مَعَ السَّلامَةِ يا جَدَّتي، أُحِبُّكِ','مع السلامة يا تيتة، بحبك'),no:[T('صَباحُ النّورِ','صباح النور'),T('افْتَحْ فَمَكَ','افتح بقك')],wave:1}
+  ]},
+ {id:'g7',ic:'🚌',title:'في الْحافِلَةِ',desc:'نحيّي السائق، ونربط الحزام، ونعطي مقعدنا لمن يحتاجه.',scene:'bus',partner:'driver',extras:[['gma','gma',430,.7]],
+  bye:(G,T)=>T(G('يَوْمًا سَعيدًا يا بَطَلُ','يَوْمًا سَعيدًا يا بَطَلَةُ'),G('يومك سعيد يا بطل','يومك سعيد يا بطلة')),
+  steps:(G,n,T)=>[
+   {say:T(`صَباحُ الْخَيْرِ! ${G('تَفَضَّلِ اصْعَدْ','تَفَضَّلي اصْعَدي')}`,`صباح الخير! ${G('اتفضل اطلع','اتفضلي اطلعي')}`),ok:T('صَباحُ النّورِ يا عَمّو','صباح النور يا عمو'),no:[T('تُصْبِحُ عَلى خَيْرٍ','تصبح على خير'),T('بِكَمْ هذا؟','ده بكام؟')],wave:1},
+   {say:T(`${G('اجْلِسْ وَارْبُطِ','اجْلِسي وَارْبُطي')} الْحِزامَ`,`${G('اقعد واربط','اقعدي واربطي')} الحزام`),ok:T('حَسَنًا، رَبَطْتُ الْحِزامَ','حاضر، ربطت الحزام'),no:[T('لا، سَأَقِفُ عَلى الْكُرْسِيِّ','لأ، هقف على الكرسي'),T('الْأَرْنَبُ يَأْكُلُ الْجَزَرَ','الأرنب بياكل جزر')]},
+   {say:T('الْحافِلَةُ تَسيرُ… لِماذا نَرْبُطُ الْحِزامَ؟','الأتوبيس ماشي… بنربط الحزام ليه؟'),fill:{t:T('نَرْبُطُ الْحِزامَ لِنَكونَ في ___','بنربط الحزام عشان نبقى في ___'),ans:T('أَمانٍ','أمان'),opts:T(['أَمانٍ','مَطْبَخٍ','حَديقَةٍ'],['أمان','مطبخ','جنينة'])}},
+   {say:T(`${G('انْظُرْ','انْظُري')}! جَدَّةٌ تَقِفُ وَلا تَجِدُ مَقْعَدًا`,`${G('بص','بصي')}! فيه تيتة واقفة ومش لاقية كرسي`),hl:'gma',ok:T('تَفَضَّلي يا جَدَّتي، اجْلِسي مَكاني','اتفضلي يا تيتة، اقعدي مكاني'),no:[T('هذا مَقْعَدي أَنا','ده كرسيي أنا'),T('أُريدُ حَليبًا',G('عايز لبن','عايزة لبن'))]},
+   {say:T(G('أَحْسَنْتَ! أَنْتَ مُهَذَّبٌ جِدًّا','أَحْسَنْتِ! أَنْتِ مُهَذَّبَةٌ جِدًّا'),G('برافو! إنت مؤدب جدًا','برافو! إنتي مؤدبة جدًا')),ok:T('شُكْرًا يا عَمّو','شكرًا يا عمو'),no:[T('هذا كَلْبٌ','ده كلب'),T('أَيْنَ الْقِطَّةُ؟','القطة فين؟')]},
+   {say:T(`أَيْنَ ${G('تَنْزِلُ','تَنْزِلينَ')}؟`,`${G('هتنزل','هتنزلي')} فين؟`),fill:{t:T('أَنْزِلُ عِنْدَ ___ مِنْ فَضْلِكَ','هنزل عند ___ لو سمحت'),ans:T('الْمَدْرَسَةِ','المدرسة'),opts:T(['الْمَدْرَسَةِ','الْمِظَلَّةِ','الْكَعْكَةِ'],['المدرسة','الشمسية','التورتة'])}},
+   {say:T(`وَصَلْنا! ${G('انْتَبِهْ وَأَنْتَ تَنْزِلُ','انْتَبِهي وَأَنْتِ تَنْزِلينَ')}`,`وصلنا! ${G('خلي بالك وإنت نازل','خلي بالك وإنتي نازلة')}`),ok:T('شُكْرًا يا عَمّو، مَعَ السَّلامَةِ','شكرًا يا عمو، مع السلامة'),no:[T('صَباحُ النّورِ','صباح النور'),T('عُمْري سَبْعُ سَنَواتٍ','عندي سبع سنين')],wave:1}
+  ]},
+ {id:'g8',ic:'🦒',title:'رِحْلَةٌ إِلى حَديقَةِ الْحَيَوانِ',desc:'مع المعلّمة: فيل وزرافة وأسد… وقواعد الزيارة.',scene:'zoo',partner:'teach',ps:.92,
+  bye:(G,T)=>T(G('إِلى اللِّقاءِ يا بَطَلُ','إِلى اللِّقاءِ يا بَطَلَةُ'),G('أشوفك بكرة يا بطل','أشوفك بكرة يا بطلة')),
+  steps:(G,n,T)=>[
+   {say:T('هَيّا يا أَطْفالُ، وَصَلْنا إِلى حَديقَةِ الْحَيَوانِ!','يلا يا ولاد، وصلنا جنينة الحيوانات!'),ok:T('ما أَجْمَلَ الْحَديقَةَ!','الجنينة حلوة أوي!'),no:[T('تُصْبِحينَ عَلى خَيْرٍ','تصبحي على خير'),T('بِكَمْ هذا؟','ده بكام؟')],wave:1},
+   {say:T('ما هذا الْحَيَوانُ الْكَبيرُ؟','إيه الحيوان الكبير ده؟'),hl:'eleph',ok:T('هذا فيلٌ، وَهُوَ كَبيرٌ جِدًّا','ده فيل، وهو كبير أوي'),no:[T('هذا أَرْنَبٌ صَغيرٌ','ده أرنب صغير'),T('هذِهِ قِطَّةٌ','دي قطة')]},
+   {say:T('وَهذِهِ زَرافَةٌ. كَيْفَ رَقَبَتُها؟','ودي زرافة. رقبتها عاملة إزاي؟'),hl:'gir',fill:{t:T('رَقَبَةُ الزَّرافَةِ ___','رقبة الزرافة ___'),ans:T('طَويلَةٌ','طويلة'),opts:T(['طَويلَةٌ','قَصيرَةٌ','زَرْقاءُ'],['طويلة','قصيرة','زرقا'])}},
+   {say:T('وَمَنْ هذا؟ إِنَّهُ مَلِكُ الْغابَةِ!','ومين ده؟ ده ملك الغابة!'),hl:'lion',ok:T('هذا أَسَدٌ قَوِيٌّ','ده أسد قوي'),no:[T('هذا عُصْفورٌ','ده عصفور'),T('هذِهِ زَرافَةٌ','دي زرافة')]},
+   {say:T('هَلْ نُعْطي الْحَيَواناتِ مِنْ طَعامِنا؟','نأكّل الحيوانات من أكلنا؟'),ok:T('لا، الْحارِسُ يُطْعِمُها طَعامًا خاصًّا','لأ، الحارس بيأكّلها أكل مخصوص'),no:[T('نَعَمْ، نُعْطيها الشّيبْسي','أيوه، نديها شيبسي'),T('نَضْرِبُ عَلى الْقَفَصِ','نخبط على القفص')]},
+   {say:T(`أَيُّ حَيَوانٍ ${G('أَعْجَبَكَ','أَعْجَبَكِ')} أَكْثَرَ؟`,`أنهي حيوان ${G('عجبك','عجبِك')} أكتر؟`),pick:T(['أَعْجَبَني الْفيلُ','أَعْجَبَتْني الزَّرافَةُ','أَعْجَبَني الْأَسَدُ'],['عجبني الفيل','عجبتني الزرافة','عجبني الأسد']),reply:T('اخْتِيارٌ جَميلٌ!','اختيار حلو!')},
+   {say:T('انْتَهَتِ الرِّحْلَةُ. هَلِ اسْتَمْتَعْتُمْ؟','الرحلة خلصت. انبسطتوا؟'),ok:T('نَعَمْ، اسْتَمْتَعْتُ كَثيرًا، شُكْرًا يا مُعَلِّمَتي','أيوه، انبسطت أوي، شكرًا يا ميس'),no:[T('الْأَسَدُ يَأْكُلُ الْجَزَرَ','الأسد بياكل جزر'),T('أَيْنَ الْهاتِفُ؟','التليفون فين؟')],wave:1}
+  ]},
+ {id:'g9',ic:'🕌',title:'مَعَ أَبي إِلى الْمَسْجِدِ',desc:'آداب المسجد: الحذاء، دعاء الدخول، الهدوء، والصف.',scene:'mosque',partner:'dad',ps:.92,
+  bye:(G,T)=>T(G('تَقَبَّلَ اللَّهُ مِنّا وَمِنْكَ','تَقَبَّلَ اللَّهُ مِنّا وَمِنْكِ'),'تقبل الله منا ومنكم'),
+  steps:(G,n,T)=>[
+   {say:T(`هَيّا يا ${n}، حانَ وَقْتُ صَلاةِ الْجُمُعَةِ`,`يلا يا ${n}، صلاة الجمعة قربت`),ok:T(G('هَيّا يا أَبي، أَنا جاهِزٌ','هَيّا يا أَبي، أَنا جاهِزَةٌ'),G('يلا يا بابا، أنا جاهز','يلا يا بابا، أنا جاهزة')),no:[T('سَنَةٌ حِلْوَةٌ','سنة حلوة'),T('أَيْنَ الْقِطَّةُ؟','القطة فين؟')],wave:1},
+   {say:T('وَصَلْنا إِلى الْمَسْجِدِ. ماذا نَفْعَلُ بِالْحِذاءِ؟','وصلنا الجامع. نعمل إيه في الجزمة؟'),hl:'shoes',ok:T('نَخْلَعُهُ وَنَضَعُهُ في مَكانِهِ','نقلعها ونحطها في مكانها'),no:[T('نَدْخُلُ بِهِ','ندخل بيها'),T('نَرْميهِ في أَيِّ مَكانٍ','نرميها في أي حتة')]},
+   {say:T('ماذا نَقولُ عِنْدَما نَدْخُلُ الْمَسْجِدَ؟','بنقول إيه وإحنا داخلين الجامع؟'),fill:{t:T('بِسْمِ اللَّهِ، اللَّهُمَّ افْتَحْ لي أَبْوابَ ___','بسم الله، اللهم افتح لي أبواب ___'),ans:T('رَحْمَتِكَ','رحمتك'),opts:T(['رَحْمَتِكَ','الْمَطْبَخِ','الْحافِلَةِ'],['رحمتك','المطبخ','الأتوبيس'])}},
+   {say:T('في الْمَسْجِدِ، كَيْفَ نَتَكَلَّمُ؟','في الجامع بنتكلم إزاي؟'),ok:T('نَتَكَلَّمُ بِصَوْتٍ هادِئٍ','بنتكلم بصوت واطي'),no:[T('نَصْرُخُ وَنَجْري','نزعق ونجري'),T('نَلْعَبُ بِالْكُرَةِ','نلعب كورة')]},
+   {say:T(`${G('انْظُرْ','انْظُري')}، النّاسُ يَقِفونَ لِلصَّلاةِ. أَيْنَ نَقِفُ؟`,`${G('بص','بصي')}، الناس واقفين للصلاة. نقف فين؟`),ok:T('نَقِفُ في الصَّفِّ بِجانِبِ بَعْضِنا','نقف في الصف جنب بعض'),no:[T('نَقِفُ بَعيدًا وَحْدَنا','نقف بعيد لوحدنا'),T('نَجْلِسُ عَلى الْحِذاءِ','نقعد على الجزمة')]},
+   {say:T('انْتَهَتِ الصَّلاةُ. مَنْ نُسَلِّمُ عَلَيْهِ؟','الصلاة خلصت. نسلم على مين؟'),pick:T(['أُسَلِّمُ عَلى مَنْ بِجانِبي: تَقَبَّلَ اللَّهُ','أُسَلِّمُ عَلى صَديقي: جُمُعَةٌ مُبارَكَةٌ'],['أسلم على اللي جنبي: تقبل الله','أسلم على صاحبي: جمعة مباركة']),reply:T('وَمِنْكُمْ! جُمُعَةٌ مُبارَكَةٌ','ومنكم! جمعة مباركة')},
+   {say:T(G('أَنا فَخورٌ بِكَ يا بُنَيَّ','أَنا فَخورٌ بِكِ يا بُنَيَّتي'),G('أنا فخور بيك يا حبيبي','أنا فخور بيكي يا حبيبتي')),ok:T('شُكْرًا يا أَبي، أُحِبُّ الْمَسْجِدَ','شكرًا يا بابا، بحب الجامع'),no:[T('بِكَمْ هذا؟','ده بكام؟'),T('افْتَحْ فَمَكَ','افتح بقك')],wave:1}
+  ]},
+ {id:'g10',ic:'🧱',title:'أَعْتَذِرُ',desc:'وقع برج ونس بسببنا: نعتذر، ونصلح الخطأ، ونشكره على المسامحة.',scene:'playroom',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T(`${G('انْظُرْ','انْظُري')}! بَنَيْتُ بُرْجًا عالِيًا مِنَ الْمُكَعَّباتِ`,`${G('بص','بصي')}! بنيت برج عالي من المكعبات`),hl:'tower',ok:T('ما شاءَ اللَّهُ! بُرْجٌ جَميلٌ','ما شاء الله! برج حلو'),no:[T('الْحافِلَةُ تَسيرُ','الأتوبيس ماشي'),T('هذا فيلٌ','ده فيل')],wave:1},
+   {say:T(`أوه! وَقَعَ الْبُرْجُ… ${G('لَمَسْتَهُ','لَمَسْتِهِ')} بِيَدِكَ!`,`يا خسارة! البرج وقع… ${G('إنت خبطته','إنتي خبطتيه')} بإيدك!`),pre:'crash',ok:T(G('أَنا آسِفٌ يا وَنَسُ، لَمْ أَقْصِدْ','أَنا آسِفَةٌ يا وَنَسُ، لَمْ أَقْصِدْ'),G('أنا آسف يا ونس، مكانش قصدي','أنا آسفة يا ونس، مكانش قصدي')),no:[T('لَيْسَ ذَنْبي','مش ذنبي'),T('هذا بُرْجٌ قَبيحٌ','ده برج وحش')]},
+   {say:T('أَنا حَزينٌ قَليلًا…','أنا زعلان شوية…'),ok:T('هَيّا نَبْنيهِ مَعًا مِنْ جَديدٍ','يلا نبنيه سوا من جديد'),no:[T('لا يُهِمُّني','ميهمنيش'),T('أَنا جائِعٌ',G('أنا جعان','أنا جعانة'))],post:'rebuild'},
+   {say:T('مُمْتازٌ! أَيْنَ نَضَعُ الْمُكَعَّبَ الْأَحْمَرَ؟','تمام! نحط المكعب الأحمر فين؟'),hl:'tower',fill:{t:T('نَضَعُهُ ___ الْمُكَعَّبِ الْأَزْرَقِ','نحطه ___ المكعب الأزرق'),ans:T('فَوْقَ','فوق'),opts:T(['فَوْقَ','أَمْسِ','شُكْرًا'],['فوق','امبارح','شكرًا'])}},
+   {say:T(`الْبُرْجُ أَجْمَلُ مِنْ قَبْلُ! شُكْرًا لِأَنَّكَ ${G('اعْتَذَرْتَ','اعْتَذَرْتِ')}`,`البرج أحلى من الأول! شكرًا إنك ${G('اعتذرت','اعتذرتي')}`),ok:T('وَشُكْرًا لِأَنَّكَ سامَحْتَني','وشكرًا إنك سامحتني'),no:[T('أَنا لَمْ أَفْعَلْ شَيْئًا','أنا معملتش حاجة'),T('صَباحُ النّورِ','صباح النور')]},
+   {say:T('ماذا نَقولُ عِنْدَما نُخْطِئُ؟','بنقول إيه لما نغلط؟'),ok:T('نَقولُ: آسِفٌ، وَنُصْلِحُ الْخَطَأَ','نقول: آسف، ونصلّح الغلط'),no:[T('نَهْرُبُ وَنَسْكُتُ','نهرب ونسكت'),T('نَلومُ غَيْرَنا','نلوم غيرنا')]},
+   {say:T(G('أَنْتَ صَديقي الْمُفَضَّلُ! هَيّا نَلْعَبُ','أَنْتِ صَديقَتي الْمُفَضَّلَةُ! هَيّا نَلْعَبُ'),G('إنت صاحبي الأنتيم! يلا نلعب','إنتي صاحبتي الأنتيم! يلا نلعب')),ok:T('هَيّا بِنا!','يلا بينا!'),no:[T('مَعَ السَّلامَةِ يا عَمّو','مع السلامة يا عمو'),T('رَقَبَةُ الزَّرافَةِ طَويلَةٌ','رقبة الزرافة طويلة')],wave:1}
+  ]}
+
+],g34:[
+ {id:'t1',ic:'🍽️',title:'في الْمَطْعَمِ',desc:'نطلب الطعام والشراب، ونمدح الأكل، ونطلب الحساب.',scene:'restaurant',partner:'waiter',
+  bye:(G,T)=>T('بِالْهَناءِ وَالشِّفاءِ، نَنْتَظِرُكُمْ مَرَّةً أُخْرى','بالهنا والشفا، مستنيينكم تاني'),
+  steps:(G,n,T)=>[
+   {say:T(`مَساءُ الْخَيْرِ! ${G('أَهْلًا بِكَ','أَهْلًا بِكِ')} في مَطْعَمِنا`,'مساء الخير! أهلًا بيكم في المطعم'),ok:T('مَساءُ النّورِ، طاوِلَةٌ لِشَخْصَيْنِ مِنْ فَضْلِكَ','مساء النور، ترابيزة لاتنين لو سمحت'),no:[T('صَباحُ النّورِ يا أُمّي','صباح النور يا ماما'),T('أَنا مَريضٌ قَليلًا','أنا تعبان شوية')],wave:1},
+   {say:T('تَفَضَّلوا. هذِهِ قائِمَةُ الطَّعامِ','اتفضلوا. ده المنيو'),ok:T('شُكْرًا، ماذا عِنْدَكُمُ الْيَوْمَ؟','شكرًا، عندكم إيه النهارده؟'),no:[T('أَيْنَ الْحافِلَةُ؟','الأتوبيس فين؟'),T('هذا بُرْجٌ جَميلٌ','ده برج حلو')]},
+   {say:T('عِنْدَنا مَعْكَرونَةٌ، وَدَجاجٌ مَشْوِيٌّ، وَسَمَكٌ','عندنا مكرونة، وفراخ مشوية، وسمك'),branch:[
+     [T('أُريدُ الدَّجاجَ الْمَشْوِيَّ، مِنْ فَضْلِكَ',G('عايز فراخ مشوية لو سمحت','عايزة فراخ مشوية لو سمحت')),T('اخْتِيارٌ مُمْتازٌ! الدَّجاجُ طازَجٌ الْيَوْمَ','اختيار ممتاز! الفراخ طازة النهارده')],
+     [T('أُريدُ السَّمَكَ، مِنْ فَضْلِكَ',G('عايز سمك لو سمحت','عايزة سمك لو سمحت')),T('السَّمَكُ عِنْدَنا لَذيذٌ جِدًّا!','السمك عندنا حلو أوي!')],
+     [T('أُريدُ الْمَعْكَرونَةَ، مِنْ فَضْلِكَ',G('عايز مكرونة لو سمحت','عايزة مكرونة لو سمحت')),T('مَعْكَرونَةٌ بِالصَّلْصَةِ؟ حاضِرٌ!','مكرونة بالصلصة؟ حاضر!')]]},
+   {say:T(`وَماذا ${G('تَشْرَبُ','تَشْرَبينَ')}؟`,`${G('وتشرب','وتشربي')} إيه؟`),order:T('أُريدُ كوبًا مِنَ الْعَصيرِ',G('عايز كوباية عصير برتقان','عايزة كوباية عصير برتقان'))},
+   {say:T(`${G('تَفَضَّلْ','تَفَضَّلي')} طَعامَكَ. بِالْهَناءِ وَالشِّفاءِ`,`${G('اتفضل','اتفضلي')} الأكل. بالهنا والشفا`),post:'food',fill:{t:T('شُكْرًا، رائِحَتُهُ ___ جِدًّا','شكرًا، ريحته ___ أوي'),ans:T('جَميلَةٌ','حلوة'),opts:T(['جَميلَةٌ','زَرْقاءُ','طَويلَةٌ'],['حلوة','زرقا','طويلة'])}},
+   {say:T(`هَلْ ${G('تُريدُ','تُريدينَ')} شَيْئًا آخَرَ؟`,`${G('عايز','عايزة')} حاجة تانية؟`),ok:T('الْحِسابَ مِنْ فَضْلِكَ','الحساب لو سمحت'),no:[T(G('أُريدُ أَنْ أَنامَ هُنا','أُريدُ أَنْ أَنامَ هُنا'),G('عايز أنام هنا','عايزة أنام هنا')),T('رَقَبَةُ الزَّرافَةِ طَويلَةٌ','رقبة الزرافة طويلة')]},
+   {say:T('الْحِسابُ مِئَةُ جُنَيْهٍ. شُكْرًا لِزِيارَتِكُمْ','الحساب مية جنيه. شكرًا إنكم شرفتونا'),ok:T('تَفَضَّلْ. الطَّعامُ كانَ لَذيذًا، شُكْرًا','اتفضل. الأكل كان حلو أوي، شكرًا'),no:[T('لَنْ أَدْفَعَ','مش هدفع'),T('صَباحُ الْخَيْرِ يا عَمّو','صباح الخير يا عمو')],wave:1}
+  ]},
+ {id:'t2',ic:'📚',title:'في الْمَكْتَبَةِ',desc:'نتكلم بهدوء، ونبحث عن كتاب، ونستعيره ونحافظ عليه.',scene:'library',partner:'lib',ps:.92,
+  bye:(G,T)=>T(G('قِراءَةً مُمْتِعَةً يا بَطَلُ','قِراءَةً مُمْتِعَةً يا بَطَلَةُ'),'قراية ممتعة!'),
+  steps:(G,n,T)=>[
+   {say:T(`أَهْلًا بِكَ في الْمَكْتَبَةِ. ${G('تَذَكَّرْ','تَذَكَّري')}: نَتَكَلَّمُ بِهُدوءٍ`,`أهلًا بيك في المكتبة. ${G('افتكر','افتكري')}: بنتكلم بهدوء`),ok:T('حَسَنًا، سَأَتَكَلَّمُ بِصَوْتٍ مُنْخَفِضٍ','حاضر، هتكلم بصوت واطي'),no:[T('سَأُغَنّي بِصَوْتٍ عالٍ','هغني بصوت عالي'),T('الْحِسابَ مِنْ فَضْلِكَ','الحساب لو سمحت')],wave:1},
+   {say:T(`كَيْفَ ${G('أُساعِدُكَ','أُساعِدُكِ')}؟`,`أقدر ${G('أساعدك','أساعدِك')} إزاي؟`),order:T('أَبْحَثُ عَنْ كِتابٍ عَنِ الْحَيَواناتِ','بدوّر على كتاب عن الحيوانات')},
+   {say:T(`عِنْدَنا كُتُبٌ عَنِ الْبَحْرِ، وَعَنِ الْغابَةِ. أَيُّهُما ${G('تُحِبُّ','تُحِبّينَ')}؟`,`عندنا كتب عن البحر، وعن الغابة. ${G('تحب','تحبي')} أنهي؟`),branch:[
+     [T('أُحِبُّ حَيَواناتِ الْبَحْرِ','بحب حيوانات البحر'),T('هذا كِتابٌ عَنِ الدُّلْفينِ وَالْحوتِ','ده كتاب عن الدولفين والحوت')],
+     [T('أُحِبُّ حَيَواناتِ الْغابَةِ','بحب حيوانات الغابة'),T('هذا كِتابٌ عَنِ الْأَسَدِ وَالْفيلِ','ده كتاب عن الأسد والفيل')]],post:'book'},
+   {say:T(`كَمْ يَوْمًا ${G('تُريدُ','تُريدينَ')} الْكِتابَ؟`,`${G('عايز','عايزة')} الكتاب قد إيه؟`),fill:{t:T('أُريدُهُ لِمُدَّةِ ___',G('عايزه لمدة ___','عايزاه لمدة ___')),ans:T('أُسْبوعٍ','أسبوع'),opts:T(['أُسْبوعٍ','مِظَلَّةٍ','كَعْكَةٍ'],['أسبوع','شمسية','تورتة'])}},
+   {say:T(`حَسَنًا. يَجِبُ أَنْ ${G('تُحافِظَ','تُحافِظي')} عَلى الْكِتابِ`,`تمام. لازم ${G('تحافظ','تحافظي')} على الكتاب`),ok:T('سَأُحافِظُ عَلَيْهِ وَلَنْ أَكْتُبَ فيهِ','هحافظ عليه ومش هكتب فيه'),no:[T('سَأَرْسُمُ عَلى صَفَحاتِهِ','هرسم على صفحاته'),T('سَأَقْطَعُ الصّورَ','هقطع الصور')]},
+   {say:T(`ما آخِرُ قِصَّةٍ ${G('قَرَأْتَها','قَرَأْتِها')}؟`,`إيه آخر قصة ${G('قريتها','قريتيها')}؟`),pick:T(['قِصَّةُ الْأَرْنَبِ وَالسُّلَحْفاةِ','قِصَّةٌ عَنْ وَلَدٍ يُساعِدُ جيرانَهُ'],['قصة الأرنب والسلحفاة','قصة عن ولد بيساعد جيرانه']),reply:T('قِصَّةٌ جَميلَةٌ! الْقِراءَةُ تَجْعَلُنا أَذْكى','قصة حلوة! القراية بتخلينا أذكى')},
+   {say:T(`${G('تَفَضَّلِ الْكِتابَ، أَعِدْهُ','تَفَضَّلي الْكِتابَ، أَعيديهِ')} بَعْدَ أُسْبوعٍ`,`${G('اتفضل الكتاب، رجّعه','اتفضلي الكتاب، رجّعيه')} بعد أسبوع`),ok:T('شُكْرًا، سَأُعيدُهُ في مَوْعِدِهِ','شكرًا، هرجّعه في معاده'),no:[T('لَنْ أُعيدَهُ أَبَدًا','مش هرجّعه خالص'),T('أَيْنَ الْأَسَدُ؟','الأسد فين؟')],wave:1}
+  ]},
+ {id:'t3',ic:'🎁',title:'هَدِيَّةٌ لِأُمّي',desc:'نختار هدية عيد الأم، ونسأل عن الأرخص، ونكتب بطاقة.',scene:'giftshop',partner:'seller',
+  bye:(G,T)=>T(G('كُلُّ عامٍ وَأُمُّكَ بِخَيْرٍ!','كُلُّ عامٍ وَأُمُّكِ بِخَيْرٍ!'),'كل سنة وماما طيبة!'),
+  steps:(G,n,T)=>[
+   {say:T(`أَهْلًا! عَنْ ماذا ${G('تَبْحَثُ','تَبْحَثينَ')}؟`,`أهلًا! ${G('بتدوّر','بتدوّري')} على إيه؟`),order:T('أُريدُ هَدِيَّةً لِأُمّي في عيدِ الْأُمِّ',G('عايز هدية لماما في عيد الأم','عايزة هدية لماما في عيد الأم')),wave:1},
+   {say:T('عِنْدَنا وُرودٌ، وَساعَةٌ، وَكوبٌ مَكْتوبٌ عَلَيْهِ «أُمّي»','عندنا ورد، وساعة، ومج مكتوب عليه «ماما»'),branch:[
+     [T('أُريدُ الْوُرودَ، أُمّي تُحِبُّها',G('عايز الورد، ماما بتحبه','عايزة الورد، ماما بتحبه')),T('الْوُرودُ الْحَمْراءُ رائِعَةٌ!','الورد الأحمر جميل!')],
+     [T('أُريدُ الْكوبَ الْمَكْتوبَ عَلَيْهِ «أُمّي»',G('عايز المج اللي عليه «ماما»','عايزة المج اللي عليه «ماما»')),T('فِكْرَةٌ جَميلَةٌ! سَتَفْرَحُ بِهِ كُلَّ صَباحٍ','فكرة حلوة! هتفرح بيه كل صبح')],
+     [T('أُريدُ السّاعَةَ',G('عايز الساعة','عايزة الساعة')),T('ساعَةٌ أَنيقَةٌ، اخْتِيارٌ مُمْتازٌ','ساعة شيك، اختيار ممتاز')]]},
+   {say:T('سِعْرُها ثَمانونَ جُنَيْهًا','دي بتمانين جنيه'),fill:{t:T('مَعي خَمْسونَ فَقَطْ. هَلْ عِنْدَكَ شَيْءٌ ___؟','معايا خمسين بس. عندك حاجة ___؟'),ans:T('أَرْخَصُ','أرخص'),opts:T(['أَرْخَصُ','أَطْوَلُ','أَبْرَدُ'],['أرخص','أطول','أبرد'])}},
+   {say:T('نَعَمْ، الْحَجْمُ الصَّغيرُ بِخَمْسينَ جُنَيْهًا','أيوه، الحجم الصغير بخمسين جنيه'),ok:T('مُمْتازٌ، سَآخُذُهُ','تمام، هاخده'),no:[T('أَعْطِني إِيّاهُ مَجّانًا','اديهولي ببلاش'),T('نَتَكَلَّمُ بِهُدوءٍ','بنتكلم بهدوء')]},
+   {say:T(`هَلْ ${G('تُريدُ','تُريدينَ')} أَنْ أُغَلِّفَهُ ${G('لَكَ','لَكِ')}؟`,`${G('عايزني أغلفهولك','عايزاني أغلفهولِك')}؟`),ok:T('نَعَمْ مِنْ فَضْلِكَ، بِوَرَقٍ مُلَوَّنٍ','أيوه لو سمحت، بورق ملون'),no:[T('لا، سَأَرْميهِ','لأ، هرميه'),T('أَنا آسِفٌ يا وَنَسُ','أنا آسف يا ونس')],post:'gift'},
+   {say:T(`وَماذا ${G('سَتَكْتُبُ','سَتَكْتُبينَ')} في الْبِطاقَةِ؟`,`${G('وهتكتب','وهتكتبي')} إيه في الكارت؟`),order:T('أُمّي الْحَبيبَةُ، أُحِبُّكِ كَثيرًا','ماما حبيبتي، بحبك أوي')},
+   {say:T(`كَلامٌ جَميلٌ! سَتَفْرَحُ ${G('أُمُّكَ','أُمُّكِ')} كَثيرًا`,'كلام حلو! ماما هتفرح أوي'),ok:T('شُكْرًا لِمُساعَدَتِكَ يا عَمّو','شكرًا إنك ساعدتني يا عمو'),no:[T('أَيْنَ الْمَكْتَبَةُ؟','المكتبة فين؟'),T('هذا فيلٌ','ده فيل')],wave:1}
+  ]},
+ {id:'t4',ic:'🏠',title:'جيرانٌ جُدُدٌ',desc:'نرحّب بجار جديد، ونعرّفه على المكان، وندعوه للّعب.',scene:'street',partner:'yusuf',ps:.85,
+  steps:(G,n,T)=>[
+   {say:T('مَرْحَبًا! أَنا يوسُفُ، جارُكُمُ الْجَديدُ','أهلًا! أنا يوسف، جاركم الجديد'),ok:T(`أَهْلًا يا يوسُفُ! أَنا ${n}، أَسْكُنُ في الْبَيْتِ الْمُجاوِرِ`,`أهلًا يا يوسف! أنا ${n}، ${G('ساكن','ساكنة')} في البيت اللي جنبكم`),no:[T('لا أُكَلِّمُ أَحَدًا','مش بكلم حد'),T('تَفَضَّلِ الْكِتابَ','اتفضل الكتاب')],wave:1},
+   {say:T('مِنْ أَيْنَ أَنْتُمْ؟ أَنا مِنَ الْإِسْكَنْدَرِيَّةِ','إنتوا منين؟ أنا من إسكندرية'),branch:[
+     [T('أَنا مِنَ الْقاهِرَةِ','أنا من القاهرة'),T('الْقاهِرَةُ كَبيرَةٌ وَجَميلَةٌ!','القاهرة كبيرة وحلوة!')],
+     [T('أَنا مِنْ بَلَدٍ آخَرَ، وَأَتَعَلَّمُ الْعَرَبِيَّةَ','أنا من بلد تاني، وبتعلم عربي'),T(`رائِعٌ! ${G('عَرَبِيَّتُكَ','عَرَبِيَّتُكِ')} جَميلَةٌ`,'جميل! عربيتك حلوة')]]},
+   {say:T('أَنا لا أَعْرِفُ أَحَدًا هُنا…','أنا مش عارف حد هنا…'),pre:'sad',ok:T('لا تَقْلَقْ، سَأُعَرِّفُكَ عَلى أَصْدِقائي','متقلقش، هعرّفك على صحابي'),no:[T('هذِهِ مُشْكِلَتُكَ','دي مشكلتك'),T('أُريدُ كوبًا مِنَ الْعَصيرِ',G('عايز كوباية عصير','عايزة كوباية عصير'))],post:'happy'},
+   {say:T('شُكْرًا! أَيْنَ تَلْعَبونَ عادَةً؟','شكرًا! بتلعبوا فين عادةً؟'),order:T('نَلْعَبُ في الْحَديقَةِ بَعْدَ الْعَصْرِ','بنلعب في الجنينة بعد العصر')},
+   {say:T('وَأَيْنَ أَقْرَبُ مَخْبَزٍ؟','وفين أقرب فرن؟'),hl:'bakery',fill:{t:T('الْمَخْبَزُ ___ الشّارِعِ، بِجانِبِ الصَّيْدَلِيَّةِ','الفرن ___ الشارع، جنب الصيدلية'),ans:T('في آخِرِ','في آخر'),opts:T(['في آخِرِ','تَحْتَ سَريرِ','داخِلَ كوبِ'],['في آخر','تحت سرير','جوه كوباية'])}},
+   {say:T(`هَلْ ${G('تُحِبُّ أَنْ تَزورَنا','تُحِبّينَ أَنْ تَزورينا')} غَدًا؟ أُمّي سَتَصْنَعُ كَعْكًا`,`${G('تحب تيجي','تحبي تيجي')} عندنا بكرة؟ ماما هتعمل كيك`),branch:[
+     [T('بِكُلِّ سُرورٍ! سَأَسْتَأْذِنُ أُمّي','أكيد! هستأذن ماما'),T(`مُمْتازٌ! ${G('نَنْتَظِرُكَ','نَنْتَظِرُكِ')}`,`تمام! ${G('مستنيينك','مستنيينِك')}`)],
+     [T('غَدًا عِنْدي دَرْسٌ، ما رَأْيُكَ في بَعْدِ غَدٍ؟','بكرة عندي درس، ينفع بعد بكرة؟'),T('لا مُشْكِلَةَ، بَعْدَ غَدٍ إِذَنْ','مفيش مشكلة، بعد بكرة يبقى')]]},
+   {say:T(`أَنا سَعيدٌ لِأَنَّكَ ${G('جاري','جارَتي')}`,`أنا مبسوط إنك ${G('جاري','جارتي')}`),ok:T('وَأَنا أَيْضًا، أَهْلًا وَسَهْلًا بِكُمْ','وأنا كمان، أهلًا وسهلًا بيكم'),no:[T('سَأُعيدُهُ في مَوْعِدِهِ','هرجّعه في معاده'),T('الْحِسابُ مِئَةُ جُنَيْهٍ','الحساب مية جنيه')],wave:1}
+  ]},
+ {id:'t5',ic:'🤒',title:'صَديقي مَريضٌ',desc:'نزور ونس المريض: نطمئن عليه، ونواسيه، وندعو له.',scene:'room',partner:'wones',child:[236,.8],px:585,
+  bye:(G,T)=>T(G('أَنْتَ صَديقٌ وَفِيٌّ!','أَنْتِ صَديقَةٌ وَفِيَّةٌ!'),G('إنت صاحب جدع!','إنتي صاحبة جدعة!')),
+  steps:(G,n,T)=>[
+   {say:T('أَهْلًا… أَنا مَريضٌ مُنْذُ يَوْمَيْنِ','أهلًا… أنا تعبان من يومين'),pre:'sad',ok:T('سَلامَتُكَ يا وَنَسُ! كَيْفَ تَشْعُرُ الْآنَ؟','ألف سلامة عليك يا ونس! حاسس بإيه دلوقتي؟'),no:[T('لِماذا لَمْ تَأْتِ لِلَّعِبِ؟','مجيتش تلعب ليه؟'),T('الطَّعامُ كانَ لَذيذًا','الأكل كان حلو')]},
+   {say:T(`اللَّهُ ${G('يُسَلِّمُكَ','يُسَلِّمُكِ')}. عِنْدي حَرارَةٌ وَزُكامٌ`,`الله ${G('يسلمك','يسلمِك')}. عندي سخونية وبرد`),fill:{t:T('أَتَمَنّى لَكَ ___ الْعاجِلَ','ربنا ___ يا ونس'),ans:T('الشِّفاءَ','يشفيك'),opts:T(['الشِّفاءَ','الْحِسابَ','الطَّريقَ'],['يشفيك','يتعبك','يتوّهك'])}},
+   {say:T(`هَلْ ${G('أَحْضَرْتَ','أَحْضَرْتِ')} لي شَيْئًا؟`,`${G('إنت جايبلي','إنتي جايبالي')} حاجة؟`),branch:[
+     [T('أَحْضَرْتُ لَكَ بُرْتُقالًا فيهِ فيتامين سي','جبتلك برتقان فيه فيتامين سي'),T('شُكْرًا! الْبُرْتُقالُ مُفيدٌ لي','شكرًا! البرتقان مفيد ليا')],
+     [T('أَحْضَرْتُ لَكَ رِسالَةً مِنْ أَصْدِقائِنا','جبتلك رسالة من صحابنا'),T('رِسالَةٌ؟! هذا يُفْرِحُني كَثيرًا','رسالة؟! دي بتفرحني أوي')]]},
+   {say:T('أَنا حَزينٌ لِأَنّي لا أَذْهَبُ إِلى الْمَدْرَسَةِ','أنا زعلان عشان مش بروح المدرسة'),ok:T('لا تَحْزَنْ، سَأَشْرَحُ لَكَ الدُّروسَ','متزعلش، هشرحلك الدروس'),no:[T('لَقَدْ فاتَكَ كُلُّ شَيْءٍ','إنت فاتك كل حاجة'),T('أُريدُ الْوُرودَ',G('عايز الورد','عايزة الورد'))]},
+   {say:T('شُكْرًا! ماذا أَفْعَلُ لِأُشْفى بِسُرْعَةٍ؟','شكرًا! أعمل إيه عشان أخف بسرعة؟'),order:T('اشْرَبْ ماءً كَثيرًا وَنَمْ جَيِّدًا','اشرب مية كتير ونام كويس')},
+   {say:T(`هَلْ ${G('تَدْعو','تَدْعينَ')} لي؟`,'هتدعيلي؟'),ok:T('اللَّهُمَّ اشْفِ وَنَسَ شِفاءً لا يُغادِرُ سَقَمًا','اللهم اشفِ ونس شفاءً لا يغادر سقمًا'),no:[T('لا أَعْرِفُ','مش عارف'),T('سَأَتَكَلَّمُ بِهُدوءٍ','هتكلم بهدوء')],post:'happy'},
+   {say:T('آمين! زِيارَتُكَ جَعَلَتْني أَفْضَلَ','آمين! زيارتك خلتني أحسن'),ok:T('الْحَمْدُ لِلَّهِ، سَأَزورُكَ غَدًا أَيْضًا','الحمد لله، هزورك بكرة كمان'),no:[T('لَنْ أَزورَكَ مَرَّةً أُخْرى','مش هزورك تاني'),T('الْمَخْبَزُ في آخِرِ الشّارِعِ','الفرن في آخر الشارع')],wave:1}
+  ]},
+ {id:'t6',ic:'🧭',title:'أَدُلُّ زَميلَتي الْجَديدَةَ',desc:'نصف الأماكن: يمين، يسار، في آخر الممر… ونطمئن زميلة خائفة.',scene:'hall',partner:'sara',ps:.82,
+  steps:(G,n,T)=>[
+   {say:T('مِنْ فَضْلِكَ، أَنا طالِبَةٌ جَديدَةٌ. اسْمي سارَةُ','لو سمحت، أنا طالبة جديدة. اسمي سارة'),ok:T(`أَهْلًا يا سارَةُ! أَنا ${n}، كَيْفَ أُساعِدُكِ؟`,`أهلًا يا سارة! أنا ${n}، أساعدك إزاي؟`),no:[T('لَيْسَ عِنْدي وَقْتٌ','معنديش وقت'),T('سَلامَتُكَ','ألف سلامة')],wave:1},
+   {say:T('أَيْنَ الْمَكْتَبَةُ؟','المكتبة فين؟'),hl:'dlib',fill:{t:T('الْمَكْتَبَةُ عَلى ___، بِجانِبِ الْفَصْلِ','المكتبة على ___، جنب الفصل'),ans:T('الْيَمينِ','اليمين'),opts:T(['الْيَمينِ','الْكَعْكَةِ','الْعَصيرِ'],['اليمين','التورتة','العصير'])}},
+   {say:T('وَأَيْنَ الْمَلْعَبُ؟','والملعب فين؟'),hl:'dplay',ok:T('الْمَلْعَبُ عَلى الْيَسارِ، في آخِرِ الْمَمَرِّ','الملعب على الشمال، في آخر الطرقة'),no:[T('الْمَلْعَبُ داخِلَ الْحَقيبَةِ','الملعب جوه الشنطة'),T('الْمَلْعَبُ فَوْقَ السَّحابِ','الملعب فوق السحاب')]},
+   {say:T('وَمَتى الْفُسْحَةُ؟','والفسحة إمتى؟'),order:T('الْفُسْحَةُ بَعْدَ الْحِصَّةِ الثّالِثَةِ','الفسحة بعد الحصة التالتة')},
+   {say:T('أَنا خائِفَةٌ قَليلًا، لا أَعْرِفُ أَحَدًا','أنا خايفة شوية، مش عارفة حد'),pre:'sad',ok:T('لا تَخافي، تَعالَيْ مَعي في الْفُسْحَةِ','متخافيش، تعالي معايا في الفسحة'),no:[T('هذِهِ مُشْكِلَتُكِ','دي مشكلتك'),T('اشْرَبْ ماءً كَثيرًا','اشرب مية كتير')],post:'happy'},
+   {say:T('ماذا تُحِبّونَ أَنْ تَلْعَبوا في الْفُسْحَةِ؟','بتحبوا تلعبوا إيه في الفسحة؟'),branch:[
+     [T('نَلْعَبُ كُرَةَ الْقَدَمِ','بنلعب كورة'),T('أَنا أُحِبُّ الْكُرَةَ أَيْضًا!','وأنا كمان بحب الكورة!')],
+     [T('نَلْعَبُ الِاسْتِغْمايَةَ','بنلعب استغماية'),T('لُعْبَةٌ مُمْتِعَةٌ! سَأَلْعَبُ مَعَكُمْ','لعبة حلوة! هلعب معاكم')]]},
+   {say:T(`شُكْرًا! ${G('أَنْتَ لَطيفٌ','أَنْتِ لَطيفَةٌ')} جِدًّا`,`شكرًا! ${G('إنت لطيف','إنتي لطيفة')} أوي`),ok:T('عَفْوًا، أَهْلًا بِكِ في مَدْرَسَتِنا','العفو، أهلًا بيكي في مدرستنا'),no:[T('الْحِسابُ مِئَةُ جُنَيْهٍ','الحساب مية جنيه'),T('سَأَرْسُمُ عَلى الْكِتابِ','هرسم على الكتاب')],wave:1}
+  ]},
+ {id:'t7',ic:'🏆',title:'الْمُباراةُ',desc:'نلعب كفريق، ونمرّر الكرة، ونتقبّل الخسارة بروح رياضية.',scene:'field',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('الْيَوْمَ مُباراةٌ بَيْنَ فَصْلِنا وَالْفَصْلِ الْآخَرِ!','النهارده ماتش بين فصلنا والفصل التاني!'),ok:T('هَيّا! سَنَلْعَبُ مَعًا كَفَريقٍ واحِدٍ','يلا! هنلعب سوا فريق واحد'),no:[T('سَأَلْعَبُ وَحْدي','هلعب لوحدي'),T('أَيْنَ الْمَكْتَبَةُ؟','المكتبة فين؟')],wave:1},
+   {say:T('ما أَهَمُّ شَيْءٍ في الْمُباراةِ؟','إيه أهم حاجة في الماتش؟'),order:T('أَنْ نَسْتَمْتِعَ وَنَلْعَبَ بِأَمانَةٍ','إننا ننبسط ونلعب بأمانة')},
+   {say:T(`${G('مَرِّرِ','مَرِّري')} الْكُرَةَ لي!`,G('باص الكورة ليا!','باصي الكورة ليا!')),ok:T('خُذْ يا وَنَسُ، سَجِّلْ هَدَفًا!','خد يا ونس، جيب جون!'),no:[T('لا، الْكُرَةُ لي وَحْدي','لأ، الكورة بتاعتي أنا بس'),T('الْفُسْحَةُ بَعْدَ الْحِصَّةِ','الفسحة بعد الحصة')],after:'ball',ballSay:T('هَدَفٌ!','جون!')},
+   {say:T('أوه… خَسِرْنا الْمُباراةَ','يا خسارة… خسرنا الماتش'),pre:'sad',ok:T('لا بَأْسَ، لَعِبْنا جَيِّدًا وَاسْتَمْتَعْنا','مش مشكلة، لعبنا كويس وانبسطنا'),no:[T('بِسَبَبِكَ خَسِرْنا!','خسرنا بسببك!'),T('الْحَكَمُ ظالِمٌ، لَنْ أَلْعَبَ ثانِيَةً','الحكم ظالم، مش هلعب تاني')],post:'happy'},
+   {say:T('الْفَريقُ الْآخَرُ فازَ. ماذا نَقولُ لَهُمْ؟','الفريق التاني كسب. نقولهم إيه؟'),fill:{t:T('___، لَعِبْتُمْ جَيِّدًا!','___، لعبتوا كويس!'),ans:T('مَبْروكٌ','مبروك'),opts:T(['مَبْروكٌ','سَلامَتُكُمْ','تُصْبِحونَ عَلى خَيْرٍ'],['مبروك','ألف سلامة','تصبحوا على خير'])}},
+   {say:T('كَيْفَ نَتَحَسَّنُ في الْمَرَّةِ الْقادِمَةِ؟','نتحسن إزاي المرة الجاية؟'),branch:[
+     [T('نَتَدَرَّبُ كُلَّ يَوْمٍ','نتمرن كل يوم'),T('فِكْرَةٌ رائِعَةٌ! التَّدْريبُ يَصْنَعُ الْأَبْطالَ','فكرة جميلة! التمرين بيعمل أبطال')],
+     [T('نُمَرِّرُ الْكُرَةَ لِبَعْضِنا أَكْثَرَ','نباصي لبعض أكتر'),T('صَحيحٌ! الْفَريقُ أَقْوى مِنَ اللّاعِبِ الْواحِدِ','صح! الفريق أقوى من اللاعب الواحد')]]},
+   {say:T(`${G('أَنْتَ أَفْضَلُ زَميلٍ','أَنْتِ أَفْضَلُ زَميلَةٍ')} في الْفَريقِ!`,`${G('إنت أحسن زميل','إنتي أحسن زميلة')} في الفريق!`),ok:T('وَأَنْتَ أَيْضًا! سَنَفوزُ الْمَرَّةَ الْقادِمَةَ','وإنت كمان! هنكسب المرة الجاية'),no:[T('أَنا أَفْضَلُ مِنَ الْجَميعِ','أنا أحسن من الكل'),T('أُريدُهُ لِمُدَّةِ أُسْبوعٍ',G('عايزه أسبوع','عايزاه أسبوع'))],wave:1}
+  ]},
+ {id:'t8',ic:'🧹',title:'أُساعِدُ في الْبَيْتِ',desc:'نساعد ماما: نرتّب، ونضع الأطباق، ونتصرّف حين ينسكب العصير.',scene:'kitchen',partner:'mom',child:[200,.8],px:600,ps:.92,
+  bye:(G,T)=>T(G('بارَكَ اللَّهُ فيكَ يا حَبيبي','بارَكَ اللَّهُ فيكِ يا حَبيبَتي'),G('ربنا يخليك ليا يا حبيبي','ربنا يخليكي ليا يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T(`هَلْ ${G('تُساعِدُني','تُساعِدينَني')} في تَرْتيبِ الْبَيْتِ؟`,`${G('تساعدني','تساعديني')} نرتب البيت؟`),ok:T('بِكُلِّ سُرورٍ يا أُمّي!','أكيد يا ماما!'),no:[T(G('لا، أَنا مَشْغولٌ بِاللَّعِبِ','لا، أَنا مَشْغولَةٌ بِاللَّعِبِ'),G('لأ، أنا مشغول باللعب','لأ، أنا مشغولة باللعب')),T('هَدَفٌ!','جون!')],wave:1},
+   {say:T(`ماذا ${G('تُحِبُّ أَنْ تَفْعَلَ','تُحِبّينَ أَنْ تَفْعَلي')}؟`,`${G('تحب تعمل','تحبي تعملي')} إيه؟`),branch:[
+     [T('أُرَتِّبُ غُرْفَتي وَأَلْعابي','أرتب أوضتي ولعبي'),T('مُمْتازٌ! الْغُرْفَةُ الْمُرَتَّبَةُ مُريحَةٌ','ممتاز! الأوضة المترتبة مريحة')],
+     [T('أَضَعُ الْأَطْباقَ عَلى الْمائِدَةِ','أحط الأطباق على السفرة'),T(`شُكْرًا! ${G('انْتَبِهْ','انْتَبِهي')}، الْأَطْباقُ قابِلَةٌ لِلْكَسْرِ`,'شكرًا! خلي بالك، الأطباق بتتكسر')],
+     [T('أَسْقي النَّباتاتِ','أسقي الزرع'),T('رائِعٌ! النَّباتاتُ عَطْشانَةٌ','جميل! الزرع عطشان')]]},
+   {say:T('أَيْنَ نَضَعُ الْمَلابِسَ الْمُتَّسِخَةَ؟','نحط الهدوم الوسخة فين؟'),fill:{t:T('نَضَعُها في ___','نحطها في ___'),ans:T('الْغَسّالَةِ','الغسالة'),opts:T(['الْغَسّالَةِ','الثَّلّاجَةِ','الْفُرْنِ'],['الغسالة','التلاجة','الفرن'])}},
+   {say:T(`كَيْفَ ${G('تُساعِدُ أَخاكَ','تُساعِدينَ أَخاكِ')} الصَّغيرَ؟`,`إزاي ${G('تساعد','تساعدي')} أخوك الصغير؟`),order:T('أَجْمَعُ أَلْعابَهُ وَأَضَعُها في الصُّنْدوقِ','ألم لعبه وأحطها في الصندوق')},
+   {say:T('أوه! انْسَكَبَ الْعَصيرُ عَلى الْأَرْضِ','أوبا! العصير اتدلق على الأرض'),pre:'juice',ok:T('لا تَقْلَقي يا أُمّي، سَأُحْضِرُ الْمِمْسَحَةَ','متقلقيش يا ماما، هجيب المساحة'),no:[T('هذا لَيْسَ عَمَلي','ده مش شغلي'),T('سَأَتْرُكُهُ هكَذا','هسيبه كده')],post:'mop'},
+   {say:T('ما رَأْيُكَ؟ هَلِ الْعَمَلُ مَعًا أَسْهَلُ؟','إيه رأيك؟ الشغل سوا أسهل؟'),ok:T('نَعَمْ، الْعَمَلُ مَعًا أَسْرَعُ وَأَجْمَلُ','أيوه، الشغل سوا أسرع وأحلى'),no:[T('لا، أُحِبُّ أَنْ يَعْمَلَ غَيْري','لأ، بحب غيري يشتغل'),T('الْمَلْعَبُ عَلى الْيَسارِ','الملعب على الشمال')]},
+   {say:T(G('شُكْرًا يا حَبيبي، أَنْتَ بَطَلُ الْبَيْتِ!','شُكْرًا يا حَبيبَتي، أَنْتِ بَطَلَةُ الْبَيْتِ!'),G('شكرًا يا حبيبي، إنت بطل البيت!','شكرًا يا حبيبتي، إنتي بطلة البيت!')),ok:T('عَفْوًا يا أُمّي، أَنا أُحِبُّ مُساعَدَتَكِ','العفو يا ماما، أنا بحب أساعدك'),no:[T('أَعْطيني مالًا أَوَّلًا','اديني فلوس الأول'),T('مَبْروكٌ، لَعِبْتُمْ جَيِّدًا','مبروك، لعبتوا كويس')],wave:1}
+  ]},
+ {id:'t9',ic:'🌙',title:'رَمَضانُ وَالْعيدُ',desc:'تهاني رمضان، ودعاء الإفطار، وتهنئة العيد، والعيدية.',scene:'ramadan',partner:'gma',ps:.92,
+  bye:(G,T)=>T(G('كُلُّ عامٍ وَأَنْتَ بِخَيْرٍ يا حَبيبي','كُلُّ عامٍ وَأَنْتِ بِخَيْرٍ يا حَبيبَتي'),G('كل سنة وإنت طيب يا حبيبي','كل سنة وإنتي طيبة يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T('رَمَضانُ كَريمٌ يا أَحْبابي!','رمضان كريم يا حبايبي!'),ok:T('اللَّهُ أَكْرَمُ يا جَدَّتي','الله أكرم يا تيتة'),no:[T('عيدُ ميلادٍ سَعيدٌ','عيد ميلاد سعيد'),T('مَبْروكٌ','مبروك')],wave:1},
+   {say:T(`هَلْ ${G('صُمْتَ','صُمْتِ')} الْيَوْمَ؟`,`${G('صمت','صمتي')} النهارده؟`),fill:{t:T('نَعَمْ، صُمْتُ حَتّى ___','أيوه، صمت لحد ___'),ans:T('الْمَغْرِبِ','المغرب'),opts:T(['الْمَغْرِبِ','الْمِمْسَحَةِ','الْمَلْعَبِ'],['المغرب','المساحة','الملعب'])}},
+   {say:T('أَذَّنَ الْمَغْرِبُ! ماذا نَقولُ عِنْدَ الْإِفْطارِ؟','المغرب أدّن! بنقول إيه وإحنا بنفطر؟'),ok:T('ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُروقُ وَثَبَتَ الْأَجْرُ إِنْ شاءَ اللَّهُ','ذهب الظمأ وابتلت العروق وثبت الأجر إن شاء الله'),no:[T('سَنَةٌ حِلْوَةٌ','سنة حلوة'),T('الْحِسابَ مِنْ فَضْلِكَ','الحساب لو سمحت')]},
+   {say:T('وَبِماذا نَبْدَأُ الْإِفْطارَ؟','وبنفطر على إيه الأول؟'),hl:'iftar',order:T('نُفْطِرُ عَلى تَمْرٍ وَماءٍ','بنفطر على تمر ومية')},
+   {say:T('وَبَعْدَ رَمَضانَ يَأْتي الْعيدُ! ماذا نَقولُ في الْعيدِ؟','وبعد رمضان بييجي العيد! بنقول إيه في العيد؟'),ok:T('كُلُّ عامٍ وَأَنْتُمْ بِخَيْرٍ، عيدٌ مُبارَكٌ','كل سنة وإنتوا طيبين، عيد مبارك'),no:[T('سَلامَتُكَ','ألف سلامة'),T('رَمَضانُ كَريمٌ','رمضان كريم')]},
+   {say:T(G('وَهذِهِ عيدِيَّتُكَ يا حَبيبي','وَهذِهِ عيدِيَّتُكِ يا حَبيبَتي'),G('ودي العيدية بتاعتك يا حبيبي','ودي العيدية بتاعتك يا حبيبتي')),ok:T('شُكْرًا يا جَدَّتي، جَزاكِ اللَّهُ خَيْرًا','شكرًا يا تيتة، ربنا يخليكي'),no:[T('هذا قَليلٌ، أُريدُ أَكْثَرَ',G('دي قليلة، عايز أكتر','دي قليلة، عايزة أكتر')),T('ذَهَبَ الظَّمَأُ','ذهب الظمأ')]},
+   {say:T(`ماذا ${G('سَتَفْعَلُ','سَتَفْعَلينَ')} بِالْعيدِيَّةِ؟`,`${G('هتعمل','هتعملي')} إيه بالعيدية؟`),branch:[
+     [T('سَأَشْتَري كِتابًا جَديدًا','هشتري كتاب جديد'),T('ما شاءَ اللَّهُ! الْكُتُبُ كَنْزٌ','ما شاء الله! الكتب كنز')],
+     [T('سَأَتَصَدَّقُ بِجُزْءٍ مِنْها','هتصدق بجزء منها'),T(`بارَكَ اللَّهُ ${G('فيكَ','فيكِ')}! الصَّدَقَةُ تُفْرِحُ الْفُقَراءَ`,`ربنا ${G('يباركلك','يباركلِك')}! الصدقة بتفرّح الغلابة`)],
+     [T('سَأَدَّخِرُها في حَصّالَتي','هحوّشها في الحصالة'),T('فِكْرَةٌ ذَكِيَّةٌ!','فكرة ذكية!')]],wave:1}
+  ]},
+ {id:'t10',ic:'🌬️',title:'حينَ أَغْضَبُ',desc:'ونس غاضب: نفهم شعوره، ونتنفّس، ونتكلّم بهدوء لحل المشكلة.',scene:'park',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('أَنا غاضِبٌ جِدًّا!','أنا متعصب أوي!'),pre:'angry',ok:T('ما بِكَ يا وَنَسُ؟ لِماذا أَنْتَ غاضِبٌ؟','مالك يا ونس؟ متعصب ليه؟'),no:[T('اذْهَبْ بَعيدًا','امشي من هنا'),T('رَمَضانُ كَريمٌ','رمضان كريم')]},
+   {say:T('أَخَذَ أَحْمَدُ دَوْري في الْأُرْجوحَةِ!','أحمد خد دوري في المرجيحة!'),fill:{t:T('أَفْهَمُ أَنَّكَ ___ لِأَنَّهُ أَخَذَ دَوْرَكَ',`${G('فاهم','فاهمة')} إنك ___ عشان خد دورك`),ans:T('غاضِبٌ','متضايق'),opts:T(['غاضِبٌ','جائِعٌ','نائِمٌ'],['متضايق','جعان','نايم'])}},
+   {say:T('أُريدُ أَنْ أَصْرُخَ عَلَيْهِ!','عايز أزعقله!'),ok:T('انْتَظِرْ، خُذْ نَفَسًا عَميقًا أَوَّلًا','استنى، خد نفس عميق الأول'),no:[T('اضْرِبْهُ!','اضربه!'),T('اصْرُخْ بِصَوْتٍ عالٍ','زعّق بصوت عالي')]},
+   {say:T('كَيْفَ أَتَنَفَّسُ؟','أتنفس إزاي؟'),order:T('شَهيقٌ مِنَ الْأَنْفِ ثُمَّ زَفيرٌ بِبُطْءٍ','خد نفس من مناخيرك وطلّعه بالراحة'),post:'calm'},
+   {say:T('أَشْعُرُ أَنّي أَهْدَأُ الْآنَ… ماذا أَقولُ لِأَحْمَدَ؟','حاسس إني هديت… أقول إيه لأحمد؟'),ok:T('قُلْ لَهُ بِهُدوءٍ: هذا دَوْري، مِنْ فَضْلِكَ','قوله بهدوء: ده دوري، لو سمحت'),no:[T('قُلْ لَهُ: أَنْتَ سَيِّئٌ','قوله: إنت وحش'),T('لا تُكَلِّمْهُ أَبَدًا','متكلموش خالص')]},
+   {say:T('أَحْمَدُ اعْتَذَرَ وَأَعْطاني دَوْري!','أحمد اعتذر وإداني دوري!'),branch:[
+     [T('رائِعٌ! الْكَلامُ الْهادِئُ يَحُلُّ الْمَشاكِلَ','جميل! الكلام الهادي بيحل المشاكل'),T('صَحيحٌ! تَعَلَّمْتُ دَرْسًا مُهِمًّا','صح! اتعلمت درس مهم')],
+     [T('هَلْ سامَحْتَهُ؟','سامحته؟'),T('نَعَمْ، سامَحْتُهُ، وَسَنَلْعَبُ مَعًا','أيوه سامحته، وهنلعب سوا')]]},
+   {say:T(`وَأَنْتَ، ماذا ${G('تَفْعَلُ عِنْدَما تَغْضَبُ','تَفْعَلينَ عِنْدَما تَغْضَبينَ')}؟`,G('وإنت، بتعمل إيه لما بتتعصب؟','وإنتي، بتعملي إيه لما بتتعصبي؟')),pick:T(['أَتَنَفَّسُ بِعُمْقٍ وَأَعُدُّ إِلى عَشَرَةٍ','أَتَكَلَّمُ مَعَ شَخْصٍ أُحِبُّهُ','أَتَوَضَّأُ فَأَهْدَأُ'],['باخد نفس عميق وأعد لعشرة','بتكلم مع حد بحبه','بتوضى فأهدى']),reply:T(`أَفْكارٌ رائِعَةٌ! شُكْرًا لِأَنَّكَ ${G('ساعَدْتَني','ساعَدْتِني')}`,`أفكار جميلة! شكرًا إنك ${G('ساعدتني','ساعدتيني')}`),wave:1}
+  ]}
+],g56:[
+ {id:'f1',ic:'✈️',title:'في الْمَطارِ',desc:'جواز السفر، والحقائب، وبطاقة الصعود، والبوابة.',scene:'airport',partner:'clerk',ps:.92,
+  bye:(G,T)=>T('رِحْلَةً آمِنَةً!',G('توصل بالسلامة!','توصلي بالسلامة!')),
+  steps:(G,n,T)=>[
+   {say:T(`مَساءُ الْخَيْرِ، جَوازَ السَّفَرِ ${G('مِنْ فَضْلِكَ','مِنْ فَضْلِكِ')}`,`مساء الخير، الباسبور ${G('لو سمحت','لو سمحتي')}`),ok:T('مَساءُ النّورِ، تَفَضَّلي جَوازَ سَفَري','مساء النور، اتفضلي الباسبور'),no:[T('لا أَعْرِفُ أَيْنَ وَضَعْتُهُ، لا يُهِمُّ',G('مش عارف حطيته فين، مش مهم','مش عارفة حطيته فين، مش مهم')),T('رَمَضانُ كَريمٌ','رمضان كريم')],wave:1},
+   {say:T(`إِلى أَيْنَ ${G('تُسافِرُ','تُسافِرينَ')}؟`,`${G('مسافر','مسافرة')} فين؟`),branch:[
+     [T('أُسافِرُ إِلى مَكَّةَ لِأَداءِ الْعُمْرَةِ مَعَ أُسْرَتي',G('مسافر مكة أعمل عمرة مع أهلي','مسافرة مكة أعمل عمرة مع أهلي')),T('تَقَبَّلَ اللَّهُ مِنْكُمْ، رِحْلَةً مُبارَكَةً','ربنا يتقبل منكم، رحلة مباركة')],
+     [T('أُسافِرُ إِلى لَنْدَنَ لِزِيارَةِ خالَتي',G('مسافر لندن أزور خالتي','مسافرة لندن أزور خالتي')),T('رِحْلَةً سَعيدَةً! الْجَوُّ هُناكَ بارِدٌ','رحلة سعيدة! الجو هناك برد')]]},
+   {say:T(`كَمْ حَقيبَةً ${G('مَعَكَ','مَعَكِ')}؟`,`${G('معاك','معاكي')} كام شنطة؟`),hl:'suitcase',fill:{t:T('مَعي حَقيبَةٌ ___ وَحَقيبَةُ يَدٍ صَغيرَةٌ','معايا شنطة ___ وشنطة إيد صغيرة'),ans:T('كَبيرَةٌ','كبيرة'),opts:T(['كَبيرَةٌ','جائِعَةٌ','غاضِبَةٌ'],['كبيرة','جعانة','متعصبة'])}},
+   {say:T('هَلْ في الْحَقيبَةِ سَوائِلُ أَوْ أَشْياءُ مَمْنوعَةٌ؟','فيه في الشنطة سوايل أو حاجات ممنوعة؟'),ok:T('لا، فيها مَلابِسُ وَكُتُبٌ فَقَطْ','لأ، فيها هدوم وكتب بس'),no:[T('فيها زُجاجَةُ عَصيرٍ كَبيرَةٌ','فيها إزازة عصير كبيرة'),T('فيها قِطَّتي','فيها القطة بتاعتي')]},
+   {say:T(`هذِهِ بِطاقَةُ الصُّعودِ. هَلْ ${G('عِنْدَكَ','عِنْدَكِ')} سُؤالٌ؟`,`دي كارت الصعود. ${G('عندك','عندِك')} سؤال؟`),order:T('مِنْ أَيِّ بَوّابَةٍ تُقْلِعُ الطّائِرَةُ؟','الطيارة هتطلع من أنهي بوابة؟')},
+   {say:T('مِنَ الْبَوّابَةِ رَقْمِ سَبْعَةٍ، بَعْدَ ساعَةٍ','من بوابة رقم سبعة، بعد ساعة'),fill:{t:T('شُكْرًا، سَأَذْهَبُ إِلى الْبَوّابَةِ ___ الْآنَ','شكرًا، هروح بوابة ___ دلوقتي'),ans:T('السّابِعَةِ','سبعة'),opts:T(['السّابِعَةِ','الثّالِثَةِ','الْعاشِرَةِ'],['سبعة','تلاتة','عشرة'])}},
+   {say:T(`رِحْلَةً سَعيدَةً! ${G('انْتَبِهْ','انْتَبِهي')} لِحَقيبَةِ يَدِكَ`,'رحلة سعيدة! خلي بالك من شنطة إيدك'),ok:T('شُكْرًا جَزيلًا عَلى مُساعَدَتِكِ','شكرًا جدًا على مساعدتك'),no:[T('الطّائِرَةُ بَطيئَةٌ جِدًّا','الطيارة بطيئة أوي'),T('أُريدُ أَنْ أَبْقى هُنا',G('عايز أفضل هنا','عايزة أفضل هنا'))],wave:1}
+  ]},
+ {id:'f2',ic:'💊',title:'في الصَّيْدَلِيَّةِ',desc:'نصف الأعراض، ونفهم طريقة أخذ الدواء، ونحسب الباقي.',scene:'pharmacy',partner:'doc',ps:.95,
+  steps:(G,n,T)=>[
+   {say:T(`أَهْلًا، كَيْفَ ${G('أُساعِدُكَ','أُساعِدُكِ')}؟`,`أهلًا، أقدر ${G('أساعدك','أساعدِك')} إزاي؟`),order:T('أُخْتي الصَّغيرَةُ عِنْدَها حَرارَةٌ وَسُعالٌ','أختي الصغيرة عندها سخونية وكحة'),wave:1},
+   {say:T('مُنْذُ مَتى وَهِيَ مَريضَةٌ؟','تعبانة من إمتى؟'),fill:{t:T('هِيَ مَريضَةٌ مُنْذُ ___','هي تعبانة من ___'),ans:T('يَوْمَيْنِ','يومين'),opts:T(['يَوْمَيْنِ','حَقيبَتَيْنِ','بَوّابَتَيْنِ'],['يومين','شنطتين','بوابتين'])}},
+   {say:T(`هَلْ ${G('مَعَكَ','مَعَكِ')} وَصْفَةٌ مِنَ الطَّبيبِ؟`,`${G('معاك','معاكي')} روشتة من الدكتور؟`),branch:[
+     [T('نَعَمْ، تَفَضَّلِ الْوَصْفَةَ','أيوه، اتفضل الروشتة'),T('حَسَنًا، سَأُحْضِرُ الدَّواءَ الْمَكْتوبَ فيها','تمام، هجيب الدوا المكتوب فيها')],
+     [T('لا، لَمْ نَذْهَبْ إِلى الطَّبيبِ بَعْدُ','لأ، لسه مروحناش للدكتور'),T('أَنْصَحُكُمْ بِزِيارَةِ الطَّبيبِ، وَهذا خافِضٌ لِلْحَرارَةِ مُؤَقَّتًا','أنصحكم تروحوا للدكتور، وده خافض حرارة مؤقتًا')]],post:'med'},
+   {say:T('تَأْخُذُهُ ثَلاثَ مَرّاتٍ في الْيَوْمِ بَعْدَ الْأَكْلِ','تاخده تلات مرات في اليوم بعد الأكل'),ok:T('ثَلاثَ مَرّاتٍ بَعْدَ الْأَكْلِ، فَهِمْتُ','تلات مرات بعد الأكل، فهمت'),no:[T('مَرَّةً واحِدَةً قَبْلَ النَّوْمِ','مرة واحدة قبل النوم'),T('عَشْرَ مَرّاتٍ في السّاعَةِ','عشر مرات في الساعة')]},
+   {say:T('وَيَجِبُ أَنْ يَحْفَظَهُ الْكِبارُ بَعيدًا عَنِ الْأَطْفالِ','ولازم الكبار يشيلوه بعيد عن الأطفال'),ok:T('سَأُعْطيهِ لِأُمّي لِتَحْفَظَهُ','هديه لماما تشيله'),no:[T('سَأَضَعُهُ في غُرْفَةِ أُخْتي','هحطه في أوضة أختي'),T('سَآخُذُ مِنْهُ أَنا أَيْضًا','هاخد منه أنا كمان')]},
+   {say:T('السِّعْرُ خَمْسَةٌ وَسَبْعونَ جُنَيْهًا','السعر خمسة وسبعين جنيه'),fill:{t:T('تَفَضَّلْ مِئَةَ جُنَيْهٍ، وَالْباقي ___ جُنَيْهًا','اتفضل مية جنيه، والباقي ___ جنيه'),ans:T('خَمْسَةٌ وَعِشْرونَ','خمسة وعشرين'),opts:T(['خَمْسَةٌ وَعِشْرونَ','خَمْسونَ','عَشَرَةٌ'],['خمسة وعشرين','خمسين','عشرة'])}},
+   {say:T(`صَحيحٌ! أَتَمَنّى ${G('لِأُخْتِكَ','لِأُخْتِكِ')} الشِّفاءَ`,'صح! ألف سلامة على أختك'),ok:T('شُكْرًا، اللَّهُ يُسَلِّمُكَ','شكرًا، الله يسلمك'),no:[T('هِيَ تَسْتَحِقُّ الْمَرَضَ','تستاهل التعب'),T('مِنْ أَيِّ بَوّابَةٍ؟','من أنهي بوابة؟')],wave:1}
+  ]},
+ {id:'f3',ic:'🤝',title:'مَشْروعٌ جَماعِيٌّ',desc:'نقسّم المهام، ونحل الخلاف بالتفاهم، ونراجع معًا.',scene:'classroom',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T('الْمُعَلِّمَةُ طَلَبَتْ مِنّا مَشْروعًا عَنِ الْماءِ. مِنْ أَيْنَ نَبْدَأُ؟','الميس طلبت مننا مشروع عن المية. نبدأ منين؟'),order:T('نُقَسِّمُ الْمَهامَ بَيْنَنا أَوَّلًا','نقسم الشغل بينا الأول'),wave:1},
+   {say:T(`أَنا أُحِبُّ الرَّسْمَ. ${G('وَأَنْتَ','وَأَنْتِ')}؟`,`أنا بحب الرسم. ${G('وإنت','وإنتي')}؟`),branch:[
+     [T('أَنا أَبْحَثُ عَنِ الْمَعْلوماتِ في الْكُتُبِ','أنا أدوّر على المعلومات في الكتب'),T('مُمْتازٌ! وَأَنا أَرْسُمُ دَوْرَةَ الْماءِ','ممتاز! وأنا أرسم دورة المية')],
+     [T('أَنا أُقَدِّمُ الْمَشْروعَ أَمامَ الْفَصْلِ','أنا أقدم المشروع قدام الفصل'),T(`رائِعٌ! ${G('صَوْتُكَ','صَوْتُكِ')} واضِحٌ وَجَميلٌ`,'جميل! صوتك واضح وحلو')]]},
+   {say:T('لكِنّي أُريدُ أَنْ أَعْمَلَ كُلَّ شَيْءٍ وَحْدي!','بس أنا عايز أعمل كل حاجة لوحدي!'),pre:'angry',ok:T('الْعَمَلُ مَعًا أَفْضَلُ، كُلُّ واحِدٍ يُضيفُ شَيْئًا','الشغل سوا أحسن، كل واحد بيضيف حاجة'),no:[T('افْعَلْ ما تُريدُ، لا يُهِمُّني','اعمل اللي إنت عايزه، ميهمنيش'),T('سَأَشْتَكيكَ لِلْمُعَلِّمَةِ فَوْرًا','هشتكيك للميس حالًا')],post:'calm'},
+   {say:T('مَعَكَ حَقٌّ… ما رَأْيُكَ في فِكْرَتي؟ نَصْنَعُ نَموذَجًا لِلسَّحابِ','عندك حق… إيه رأيك في فكرتي؟ نعمل مجسم للسحاب'),fill:{t:T('فِكْرَةٌ جَميلَةٌ، ___ نُضيفَ صُوَرًا أَيْضًا','فكرة حلوة، ___ نضيف صور كمان'),ans:T('وَيُمْكِنُ أَنْ','وممكن'),opts:T(['وَيُمْكِنُ أَنْ','لكِنْ لا','أَمْسِ'],['وممكن','بس لأ','امبارح'])}},
+   {say:T('اخْتَلَفْنا عَلى لَوْنِ اللَّوْحَةِ: أَنا أُريدُ الْأَزْرَقَ!','اختلفنا على لون اللوحة: أنا عايز الأزرق!'),ok:T('ما رَأْيُكَ أَنْ نَسْتَخْدِمَ الْأَزْرَقَ وَالْأَخْضَرَ مَعًا؟','إيه رأيك نستخدم الأزرق والأخضر سوا؟'),no:[T('لا، الْأَخْضَرُ فَقَطْ أَوْ لَنْ أَعْمَلَ','لأ، الأخضر بس وإلا مش هشتغل'),T('اخْتَرْ أَنْتَ، أَنا لا أَهْتَمُّ','اختار إنت، أنا مش فارقة معايا')]},
+   {say:T('فِكْرَةٌ رائِعَةٌ! كَيْفَ نَعْرِفُ أَنَّ الْمَشْروعَ جاهِزٌ؟','فكرة جميلة! نعرف إزاي إن المشروع جاهز؟'),order:T('نُراجِعُهُ مَعًا قَبْلَ أَنْ نُسَلِّمَهُ','نراجعه سوا قبل ما نسلمه')},
+   {say:T('أَنا سَعيدٌ أَنَّنا فَريقٌ واحِدٌ!','أنا مبسوط إننا فريق واحد!'),ok:T('وَأَنا أَيْضًا، تَعَلَّمْتُ مِنْكَ الْكَثيرَ','وأنا كمان، اتعلمت منك كتير'),no:[T('أَنا عَمِلْتُ أَكْثَرَ مِنْكَ','أنا اشتغلت أكتر منك'),T('السِّعْرُ خَمْسَةٌ وَسَبْعونَ','السعر خمسة وسبعين')],wave:1}
+  ]},
+ {id:'f4',ic:'🎤',title:'أُقَدِّمُ عَرْضًا',desc:'نتغلّب على الخوف، ونبدأ ونختم العرض، ونجيب عن سؤال صعب بأمانة.',scene:'classroom',partner:'teach',ps:.92,
+  bye:(G,T)=>T(G('أَنْتَ مُتَحَدِّثٌ رائِعٌ!','أَنْتِ مُتَحَدِّثَةٌ رائِعَةٌ!'),G('إنت متكلم شاطر!','إنتي متكلمة شاطرة!')),
+  steps:(G,n,T)=>[
+   {say:T(`${G('دَوْرُكَ','دَوْرُكِ')} الْآنَ لِتَقْديمِ الْعَرْضِ. هَلْ ${G('أَنْتَ مُسْتَعِدٌّ','أَنْتِ مُسْتَعِدَّةٌ')}؟`,`دورك دلوقتي في العرض. ${G('إنت جاهز','إنتي جاهزة')}؟`),branch:[
+     [T(G('نَعَمْ، أَنا مُسْتَعِدٌّ','نَعَمْ، أَنا مُسْتَعِدَّةٌ'),G('أيوه، أنا جاهز','أيوه، أنا جاهزة')),T(`رائِعٌ! ${G('تَفَضَّلْ','تَفَضَّلي')}`,`جميل! ${G('اتفضل','اتفضلي')}`)],
+     [T(G('أَنا خائِفٌ قَليلًا','أَنا خائِفَةٌ قَليلًا'),G('أنا خايف شوية','أنا خايفة شوية')),T(`هذا طَبيعِيٌّ، ${G('خُذْ','خُذي')} نَفَسًا عَميقًا، أَنا ${G('مَعَكَ','مَعَكِ')}`,`ده طبيعي، ${G('خد','خدي')} نفس عميق، أنا ${G('معاك','معاكي')}`)]],wave:1},
+   {say:T(`كَيْفَ ${G('تَبْدَأُ','تَبْدَئينَ')} الْعَرْضَ؟`,`${G('هتبدأ','هتبدئي')} العرض إزاي؟`),order:T('السَّلامُ عَلَيْكُمْ، مَوْضوعُ عَرْضي هُوَ النَّحْلُ','السلام عليكم، موضوع العرض بتاعي هو النحل')},
+   {say:T('جَميلٌ! وَما الْمَعْلومَةُ الْأولى؟','حلو! وإيه أول معلومة؟'),fill:{t:T('النَّحْلُ يَصْنَعُ ___ مِنْ رَحيقِ الْأَزْهارِ','النحل بيعمل ___ من رحيق الورد'),ans:T('الْعَسَلَ','العسل'),opts:T(['الْعَسَلَ','الْحَليبَ','الْخُبْزَ'],['العسل','اللبن','العيش'])}},
+   {say:T(`زَميلٌ يَسْأَلُ سُؤالًا لا ${G('تَعْرِفُ','تَعْرِفينَ')} جَوابَهُ… ماذا ${G('تَقولُ','تَقولينَ')}؟`,`زميلك سأل سؤال ${G('مش عارف','مش عارفة')} إجابته… ${G('هتقول','هتقولي')} إيه؟`),ok:T('سُؤالٌ جَميلٌ، لا أَعْرِفُ الْجَوابَ الْآنَ، وَسَأَبْحَثُ عَنْهُ','سؤال حلو، معرفش الإجابة دلوقتي، وهدوّر عليها'),no:[T('هذا سُؤالٌ سَخيفٌ','ده سؤال سخيف'),T('أُؤَلِّفُ أَيَّ جَوابٍ','أألّف أي إجابة')]},
+   {say:T(`وَكَيْفَ ${G('تَخْتِمُ','تَخْتِمينَ')} الْعَرْضَ؟`,`${G('وهتختم','وهتختمي')} العرض إزاي؟`),order:T('شُكْرًا لِاسْتِماعِكُمْ، هَلْ عِنْدَكُمْ أَسْئِلَةٌ؟','شكرًا إنكم سمعتوني، فيه أي أسئلة؟')},
+   {say:T(`صَفَّقَ الْجَميعُ ${G('لَكَ','لَكِ')}! كَيْفَ ${G('تَشْعُرُ','تَشْعُرينَ')}؟`,`الكل ${G('سقفلك','سقفلِك')}! ${G('حاسس','حاسة')} بإيه؟`),pick:T(G(['أَشْعُرُ بِالْفَخْرِ','كُنْتُ خائِفًا وَالْآنَ أَنا سَعيدٌ'],['أَشْعُرُ بِالْفَخْرِ','كُنْتُ خائِفَةً وَالْآنَ أَنا سَعيدَةٌ']),G(['حاسس إني فخور بنفسي','كنت خايف ودلوقتي مبسوط'],['حاسة إني فخورة بنفسي','كنت خايفة ودلوقتي مبسوطة'])),reply:T('الشَّجاعَةُ أَنْ نَتَقَدَّمَ رَغْمَ الْخَوْفِ','الشجاعة إننا نكمل رغم الخوف')},
+   {say:T(G('أَحْسَنْتَ! عَرْضُكَ كانَ واضِحًا وَمُرَتَّبًا','أَحْسَنْتِ! عَرْضُكِ كانَ واضِحًا وَمُرَتَّبًا'),'برافو! العرض بتاعك كان واضح ومترتب'),ok:T('شُكْرًا يا مُعَلِّمَتي عَلى تَشْجيعِكِ','شكرًا يا ميس على تشجيعك'),no:[T('كانَ عَرْضي أَفْضَلَ مِنَ الْجَميعِ','العرض بتاعي كان أحسن من الكل'),T('أُريدُ الْبَوّابَةَ السّابِعَةَ','عايز بوابة سبعة')],wave:1}
+  ]},
+ {id:'f5',ic:'🔧',title:'أُعيدُ لُعْبَةً مُعَطَّلَةً',desc:'نشرح المشكلة بهدوء، ونطلب التبديل أو استرداد النقود.',scene:'giftshop',partner:'seller',
+  bye:(G,T)=>T(`نَتَشَرَّفُ ${G('بِزِيارَتِكَ','بِزِيارَتِكِ')} دائِمًا!`,G('نورتنا!','نورتينا!')),
+  steps:(G,n,T)=>[
+   {say:T(`أَهْلًا، كَيْفَ ${G('أُساعِدُكَ','أُساعِدُكِ')}؟`,`أهلًا، أقدر ${G('أساعدك','أساعدِك')} إزاي؟`),order:T('اشْتَرَيْتُ هذِهِ اللُّعْبَةَ أَمْسِ وَلا تَعْمَلُ','اشتريت اللعبة دي امبارح ومش شغالة'),post:'gift',wave:1},
+   {say:T('أَنا آسِفٌ لِذلِكَ. ماذا حَدَثَ بِالضَّبْطِ؟','أنا آسف. حصل إيه بالظبط؟'),fill:{t:T('عِنْدَما أَضْغَطُ الزِّرَّ لا ___ شَيْءٌ','لما بدوس على الزرار مش ___ حاجة'),ans:T('يَحْدُثُ','بيحصل'),opts:T(['يَحْدُثُ','يَأْكُلُ','يَسْبَحُ'],['بيحصل','بياكل','بيعوم'])}},
+   {say:T(`هَلْ ${G('مَعَكَ','مَعَكِ')} الْفاتورَةُ؟`,`${G('معاك','معاكي')} الفاتورة؟`),ok:T('نَعَمْ، تَفَضَّلِ الْفاتورَةَ','أيوه، اتفضل الفاتورة'),no:[T('رَمَيْتُها، وَلكِنْ يَجِبُ أَنْ تُصَدِّقَني!','رميتها، بس لازم تصدقني!'),T('مِنْ أَيِّ بَوّابَةٍ؟','من أنهي بوابة؟')]},
+   {say:T(`${G('تُريدُ','تُريدينَ')} أَنْ أُبَدِّلَها أَمْ أُعيدَ ${G('لَكَ','لَكِ')} النُّقودَ؟`,`${G('تحب','تحبي')} أبدلها ولا ${G('أرجعلك','أرجعلِك')} الفلوس؟`),branch:[
+     [T('أُريدُ لُعْبَةً مِثْلَها، مِنْ فَضْلِكَ',G('عايز لعبة زيها لو سمحت','عايزة لعبة زيها لو سمحت')),T(`${G('تَفَضَّلْ','تَفَضَّلي')}، هذِهِ جَديدَةٌ وَجَرَّبْتُها ${G('أَمامَكَ','أَمامَكِ')}`,`${G('اتفضل','اتفضلي')}، دي جديدة وجربتها ${G('قدامك','قدامِك')}`)],
+     [T('أُفَضِّلُ اسْتِرْدادَ النُّقودِ','أفضّل أسترد الفلوس'),T(`حاضِرٌ، ${G('تَفَضَّلْ نُقودَكَ','تَفَضَّلي نُقودَكِ')} كامِلَةً`,`حاضر، ${G('اتفضل','اتفضلي')} فلوسك كاملة`)]]},
+   {say:T('أَعْتَذِرُ مَرَّةً أُخْرى عَنْ هذا الْخَطَأِ','بعتذر تاني عن الغلط ده'),ok:T('لا بَأْسَ، شُكْرًا عَلى تَعامُلِكَ اللَّطيفِ','مفيش مشكلة، شكرًا على ذوقك'),no:[T('مَحَلُّكَ سَيِّئٌ جِدًّا!','محلك وحش أوي!'),T('لَنْ أَشْتَرِيَ مِنْ هُنا أَبَدًا!','مش هشتري من هنا تاني أبدًا!')]},
+   {say:T(`كَيْفَ ${G('تَتَكَلَّمُ','تَتَكَلَّمينَ')} عِنْدَما تَكونُ ${G('عِنْدَكَ','عِنْدَكِ')} مُشْكِلَةٌ في مَحَلٍّ؟`,`${G('بتتكلم','بتتكلمي')} إزاي لما يبقى ${G('عندك','عندِك')} مشكلة في محل؟`),order:T('أَتَكَلَّمُ بِهُدوءٍ وَأَشْرَحُ الْمُشْكِلَةَ بِوُضوحٍ','بتكلم بهدوء وأشرح المشكلة بوضوح')},
+   {say:T(G('أَنْتَ زَبونٌ مُحْتَرَمٌ!','أَنْتِ زَبونَةٌ مُحْتَرَمَةٌ!'),G('إنت زبون محترم!','إنتي زبونة محترمة!')),ok:T('شُكْرًا، مَعَ السَّلامَةِ','شكرًا، مع السلامة'),no:[T('أَنْتَ سَبَبُ الْمُشْكِلَةِ','إنت السبب في المشكلة'),T('النَّحْلُ يَصْنَعُ الْعَسَلَ','النحل بيعمل العسل')],wave:1}
+  ]},
+ {id:'f6',ic:'♻️',title:'نُنَظِّفُ حَديقَتَنا',desc:'نقترح فكرة، ونقنع أصدقاءنا، ونفرز البلاستيك للتدوير.',scene:'parktrash',partner:'yusuf',ps:.85,
+  steps:(G,n,T)=>[
+   {say:T(`${G('انْظُرْ','انْظُري')} إِلى الْحَديقَةِ! مَليئَةٌ بِالْقُمامَةِ`,`${G('بص','بصي')} على الجنينة! مليانة زبالة`),hl:'trash',ok:T('هذا مُحْزِنٌ! ما رَأْيُكَ أَنْ نُنَظِّفَها؟','ده يزعّل! إيه رأيك ننضفها؟'),no:[T('لَيْسَتْ مَسْؤولِيَّتَنا','مش مسؤوليتنا'),T('أُفَضِّلُ اسْتِرْدادَ النُّقودِ','أفضّل أسترد الفلوس')],wave:1},
+   {say:T('فِكْرَةٌ رائِعَةٌ! ماذا نَحْتاجُ؟','فكرة جميلة! محتاجين إيه؟'),order:T('نَحْتاجُ أَكْياسًا وَقُفّازاتٍ','محتاجين أكياس وجوانتيات')},
+   {say:T('كَيْفَ نُقْنِعُ أَصْدِقاءَنا بِالْمُشارَكَةِ؟','نقنع صحابنا إزاي يشاركوا؟'),branch:[
+     [T('نَقولُ لَهُمْ: الْحَديقَةُ النَّظيفَةُ لَنا جَميعًا','نقولهم: الجنينة النضيفة لينا كلنا'),T('صَحيحٌ! الْمَكانُ الْجَميلُ يُسْعِدُ الْجَميعَ','صح! المكان الحلو بيفرّح الكل')],
+     [T('نَجْعَلُها مُسابَقَةً: مَنْ يَجْمَعُ أَكْثَرَ؟','نعملها مسابقة: مين يلم أكتر؟'),T('فِكْرَةٌ مُمْتِعَةٌ! سَيُحِبّونَها','فكرة ممتعة! هيحبوها')]]},
+   {say:T('أَيْنَ نَضَعُ الزُّجاجاتِ الْبلاسْتيكِيَّةَ؟','نحط الإزايز البلاستيك فين؟'),hl:'recycle',fill:{t:T('نَضَعُها في سَلَّةِ ___ لِيُعادَ تَصْنيعُها','نحطها في سلة ___ عشان يعيدوا تصنيعها'),ans:T('التَّدْويرِ','التدوير'),opts:T(['التَّدْويرِ','الْفاكِهَةِ','الْمَلابِسِ'],['التدوير','الفاكهة','الهدوم'])}},
+   {say:T(`انْتَهَيْنا! ${G('انْظُرْ','انْظُري')} كَمْ أَصْبَحَتْ جَميلَةً!`,`خلصنا! ${G('بص','بصي')} بقت حلوة إزاي!`),pre:'clean',ok:T('الْحَمْدُ لِلَّهِ، تَعِبْنا وَلكِنَّ النَّتيجَةَ رائِعَةٌ','الحمد لله، تعبنا بس النتيجة تحفة'),no:[T('كانَتْ أَجْمَلَ وَهِيَ مُتَّسِخَةٌ','كانت أحلى وهي وسخة'),T('أَنا آسِفٌ لِذلِكَ','أنا آسف على كده')]},
+   {say:T('كَيْفَ نُحافِظُ عَلَيْها نَظيفَةً؟','نحافظ عليها نضيفة إزاي؟'),order:T('نَضَعُ لافِتَةً: حافِظوا عَلى نَظافَةِ حَديقَتِكُمْ','نحط يافطة: حافظوا على نضافة جنينتكم')},
+   {say:T('أَنا فَخورٌ بِنا! هَلْ نُكَرِّرُها كُلَّ شَهْرٍ؟','أنا فخور بينا! نعملها تاني كل شهر؟'),ok:T('بِالتَّأْكيدِ، النَّظافَةُ مِنَ الْإيمانِ','أكيد، النضافة من الإيمان'),no:[T('لا، مَرَّةٌ واحِدَةٌ تَكْفي لِلْأَبَدِ','لأ، مرة واحدة كفاية للأبد'),T('مَعي حَقيبَةٌ كَبيرَةٌ','معايا شنطة كبيرة')],wave:1}
+  ]},
+ {id:'f7',ic:'🛡️',title:'أَقِفُ مَعَ صَديقَتي',desc:'زميلة تتعرّض للسخرية: نسمعها، ونسمّي التنمّر، ونخبر المعلّمة معها.',scene:'hall',partner:'sara',ps:.82,
+  steps:(G,n,T)=>[
+   {say:T('أَنا حَزينَةٌ… بَعْضُ الطُّلّابِ يَضْحَكونَ عَلى طَريقَةِ كَلامي','أنا زعلانة… شوية طلبة بيضحكوا على طريقة كلامي'),pre:'sad',ok:T(`أَنا ${G('آسِفٌ','آسِفَةٌ')} يا سارَةُ، أَخْبِريني ماذا حَدَثَ`,`أنا ${G('آسف','آسفة')} يا سارة، احكيلي إيه اللي حصل`),no:[T('هُمْ يَمْزَحونَ فَقَطْ، لا تَهْتَمّي','دول بيهزروا بس، متهتميش'),T('وَأَنا أَيْضًا أَضْحَكُ','وأنا كمان بضحك')]},
+   {say:T('يُقَلِّدونَ لَهْجَتي لِأَنّي مِنْ بَلَدٍ آخَرَ','بيقلدوا لهجتي عشان أنا من بلد تاني'),fill:{t:T('هذا ___، وَلَيْسَ ذَنْبَكِ أَبَدًا','ده ___، ومش ذنبك خالص'),ans:T('تَنَمُّرٌ','تنمر'),opts:T(['تَنَمُّرٌ','مُزاحٌ لَطيفٌ','لَعِبٌ'],['تنمر','هزار لطيف','لعب'])}},
+   {say:T('ماذا أَفْعَلُ؟ أَخافُ أَنْ أُخْبِرَ أَحَدًا','أعمل إيه؟ خايفة أقول لحد'),ok:T('نُخْبِرُ الْمُعَلِّمَةَ مَعًا، وَسَأَذْهَبُ مَعَكِ','نقول للميس سوا، وأنا هروح معاكي'),no:[T('اسْكُتي حَتّى يَتَوَقَّفوا','اسكتي لحد ما يبطلوا'),T('اضْرِبيهِمْ','اضربيهم')]},
+   {say:T('وَإِذا ضَحِكوا مَرَّةً أُخْرى؟','ولو ضحكوا تاني؟'),order:T('قولي بِثِقَةٍ: تَوَقَّفوا، هذا لا يُعْجِبُني','قولي بثقة: بطلوا، ده مش عاجبني')},
+   {say:T('شُكْرًا… لكِنْ هَلْ لَهْجَتي غَريبَةٌ؟','شكرًا… بس هي لهجتي غريبة؟'),branch:[
+     [T('لَهْجَتُكِ جَميلَةٌ، وَأَنْتِ تَتَكَلَّمينَ لُغَتَيْنِ!','لهجتك حلوة، وإنتي بتتكلمي لغتين!'),T('صَحيحٌ! لَمْ أُفَكِّرْ في ذلِكَ مِنْ قَبْلُ','صح! مفكرتش في كده قبل كده')],
+     [T('كُلُّنا مُخْتَلِفونَ، وَهذا يَجْعَلُنا مُمَيَّزينَ','كلنا مختلفين، وده بيخلينا مميزين'),T('كَلامُكَ جَعَلَني أَشْعُرُ بِالرّاحَةِ','كلامك ريّحني')]],post:'happy'},
+   {say:T(`هَلْ ${G('تُحِبُّ أَنْ تُعَلِّمَني','تُحِبّينَ أَنْ تُعَلِّميني')} كَلِماتٍ جَديدَةً؟`,`${G('تحب تعلمني','تحبي تعلميني')} كلمات جديدة؟`),ok:T('بِكُلِّ سُرورٍ، وَعَلِّميني كَلِماتٍ مِنْ لُغَتِكِ','أكيد، وعلميني كلمات من لغتك'),no:[T(G('أَنا مَشْغولٌ دائِمًا','أَنا مَشْغولَةٌ دائِمًا'),G('أنا مشغول على طول','أنا مشغولة على طول')),T('النَّحْلُ يَصْنَعُ الْعَسَلَ','النحل بيعمل العسل')]},
+   {say:T(G('أَنْتَ صَديقٌ حَقيقِيٌّ!','أَنْتِ صَديقَةٌ حَقيقِيَّةٌ!'),G('إنت صاحب بجد!','إنتي صاحبة بجد!')),ok:T('وَأَنْتِ صَديقَتي، وَلَنْ أَتْرُكَكِ وَحْدَكِ','وإنتي صاحبتي، ومش هسيبك لوحدك'),no:[T('سَأُخْبِرُ الْجَميعَ بِسِرِّكِ','هقول للكل سرك'),T('الْحَديقَةُ مَليئَةٌ بِالْقُمامَةِ','الجنينة مليانة زبالة')],wave:1}
+  ]},
+ {id:'f8',ic:'🆘',title:'ضاعَ أَخي في السّوقِ',desc:'نطلب المساعدة من الأمن، ونصف أخانا بدقّة، ونتعلّم ماذا نفعل إذا ضعنا.',scene:'shop',partner:'driver',
+  bye:(G,T)=>T(G('أَنْتَ أَخٌ مَسْؤولٌ!','أَنْتِ أُخْتٌ مَسْؤولَةٌ!'),G('إنت أخ مسؤول!','إنتي أخت مسؤولة!')),
+  steps:(G,n,T)=>[
+   {say:T(`ما ${G('بِكَ','بِكِ')}؟ ${G('تَبْدو قَلِقًا','تَبْدينَ قَلِقَةً')}`,`${G('مالك','مالِك')}؟ شكلك ${G('قلقان','قلقانة')}`),ok:T('أَخي الصَّغيرُ ضاعَ مِنّي هُنا في السّوقِ!','أخويا الصغير تاه مني هنا في السوق!'),no:[T('أُريدُ أَنْ أَشْتَرِيَ عَصيرًا',G('عايز أشتري عصير','عايزة أشتري عصير')),T('لا شَيْءَ، سَأَبْحَثُ وَحْدي في الشّارِعِ','مفيش، هدوّر لوحدي في الشارع')]},
+   {say:T(`لا ${G('تَقْلَقْ','تَقْلَقي')}، أَنا مِنَ الْأَمْنِ. ${G('صِفْهُ','صِفيهِ')} لي`,`${G('متقلقش','متقلقيش')}، أنا من الأمن. ${G('وصفهولي','وصفيهولي')}`),order:T('عُمْرُهُ أَرْبَعُ سَنَواتٍ وَيَلْبَسُ قَميصًا أَحْمَرَ','عنده أربع سنين ولابس تيشيرت أحمر')},
+   {say:T(`وَأَيْنَ ${G('رَأَيْتَهُ','رَأَيْتِهِ')} آخِرَ مَرَّةٍ؟`,`${G('وشفته','وشفتيه')} فين آخر مرة؟`),fill:{t:T('رَأَيْتُهُ آخِرَ مَرَّةٍ عِنْدَ قِسْمِ ___','شفته آخر مرة عند قسم ___'),ans:T('الْأَلْعابِ','اللعب'),opts:T(['الْأَلْعابِ','السَّحابِ','الْبَحْرِ'],['اللعب','السحاب','البحر'])}},
+   {say:T(`هَلْ ${G('تَعْرِفُ','تَعْرِفينَ')} رَقْمَ هاتِفِ ${G('والِدَيْكَ','والِدَيْكِ')}؟`,`${G('عارف','عارفة')} رقم تليفون بابا أو ماما؟`),branch:[
+     [T('نَعَمْ، أَحْفَظُ رَقْمَ أُمّي',G('أيوه، أنا حافظ رقم ماما','أيوه، أنا حافظة رقم ماما')),T('مُمْتازٌ! سَنَتَّصِلُ بِها الْآنَ','ممتاز! هنكلمها دلوقتي')],
+     [T('لا أَحْفَظُهُ، لكِنْ أُمّي عِنْدَ الْمَدْخَلِ',G('مش حافظه، بس ماما عند المدخل','مش حافظاه، بس ماما عند المدخل')),T('حَسَنًا، سَنُنادي عَلَيْها في الْمِكْروفونِ','تمام، هننادي عليها في الميكروفون')]]},
+   {say:T('سَأُعْلِنُ في الْمِكْروفونِ: طِفْلٌ يَلْبَسُ قَميصًا أَحْمَرَ…','هعلن في الميكروفون: طفل لابس تيشيرت أحمر…'),ok:T('شُكْرًا، سَأَنْتَظِرُ هُنا بِجانِبِكَ','شكرًا، هستنى هنا جنبك'),no:[T('سَأَخْرُجُ أَبْحَثُ عَنْهُ في الشّارِعِ وَحْدي','هخرج أدوّر عليه في الشارع لوحدي'),T('سَأَذْهَبُ مَعَ أَيِّ شَخْصٍ يُساعِدُني','هروح مع أي حد يساعدني')]},
+   {say:T('وَجَدْناهُ! كانَ عِنْدَ قِسْمِ الْأَلْعابِ','لقيناه! كان عند قسم اللعب'),ok:T('الْحَمْدُ لِلَّهِ! شُكْرًا جَزيلًا لَكَ','الحمد لله! شكرًا جدًا ليك'),no:[T('لِماذا تَأَخَّرْتَ؟','اتأخرت ليه؟'),T('أَنْتَ سَبَبُ الْمُشْكِلَةِ','إنت السبب في المشكلة')]},
+   {say:T('ماذا نَفْعَلُ إِذا ضِعْنا في مَكانٍ مُزْدَحِمٍ؟','نعمل إيه لو تهنا في مكان زحمة؟'),order:T('نَقِفُ مَكانَنا وَنَطْلُبُ الْمُساعَدَةَ مِنَ الْأَمْنِ','نقف مكاننا ونطلب المساعدة من الأمن'),wave:1}
+  ]},
+ {id:'f9',ic:'👴',title:'مُقابَلَةٌ مَعَ جَدّي',desc:'نسأل عن الماضي، ونقارن بين زمنين، ونشكر بأدب.',scene:'living',partner:'gpa',child:[220,.8],px:585,ps:.92,
+  bye:(G,T)=>T(G('بارَكَ اللَّهُ فيكَ يا حَبيبي','بارَكَ اللَّهُ فيكِ يا حَبيبَتي'),G('ربنا يباركلي فيك يا حبيبي','ربنا يباركلي فيكي يا حبيبتي')),
+  steps:(G,n,T)=>[
+   {say:T(`أَهْلًا يا ${n}! ماذا ${G('تُريدُ','تُريدينَ')}؟`,`أهلًا يا ${n}! ${G('عايز','عايزة')} إيه؟`),order:T('أُريدُ أَنْ أُجْرِيَ مَعَكَ مُقابَلَةً عَنْ طُفولَتِكَ',G('عايز أعمل معاك مقابلة عن طفولتك','عايزة أعمل معاك مقابلة عن طفولتك')),wave:1},
+   {say:T(`بِكُلِّ سُرورٍ! ${G('اسْأَلْ','اسْأَلي')} ما ${G('تَشاءُ','تَشائينَ')}`,`من عينيا! ${G('اسأل','اسألي')} اللي ${G('إنت عايزه','إنتي عايزاه')}`),ok:T('كَيْفَ كانَتْ مَدْرَسَتُكَ عِنْدَما كُنْتَ صَغيرًا؟','مدرستك كانت عاملة إزاي وإنت صغير؟'),no:[T('كَمْ عُمْرُكَ؟ أَنْتَ كَبيرٌ جِدًّا!','عندك كام سنة؟ إنت كبير أوي!'),T('أَيْنَ الْبَوّابَةُ؟','البوابة فين؟')]},
+   {say:T('كُنّا نَمْشي إِلى الْمَدْرَسَةِ، وَنَكْتُبُ عَلى لَوْحٍ صَغيرٍ بِالطَّباشيرِ','كنا بنمشي للمدرسة، ونكتب على لوح صغير بالطباشير'),fill:{t:T('أَلَمْ يَكُنْ عِنْدَكُمْ ___ وَلا حاسوبٌ؟','مكانش عندكم ___ ولا كمبيوتر؟'),ans:T('هاتِفٌ مَحْمولٌ','موبايل'),opts:T(['هاتِفٌ مَحْمولٌ','أَصْدِقاءُ','طَعامٌ'],['موبايل','صحاب','أكل'])}},
+   {say:T('لا! كُنّا نَلْعَبُ في الشّارِعِ مَعَ الْجيرانِ كُلَّ يَوْمٍ','لأ! كنا بنلعب في الشارع مع الجيران كل يوم'),branch:[
+     [T('ماذا كُنْتُمْ تَلْعَبونَ؟','كنتوا بتلعبوا إيه؟'),T('كُنّا نَلْعَبُ الْكُرَةَ الشُّرّابَ وَالِاسْتِغْمايَةَ','كنا بنلعب كورة شراب واستغماية')],
+     [T('بِماذا كُنْتَ تَحْلُمُ؟','كنت بتحلم بإيه؟'),T('كُنْتُ أَحْلُمُ أَنْ أَرْكَبَ طائِرَةً!','كنت بحلم أركب طيارة!')]]},
+   {say:T(`${G('وَأَنْتَ','وَأَنْتِ')}، ماذا ${G('تُحِبُّ','تُحِبّينَ')} في زَمَنِكُمْ؟`,`${G('وإنت','وإنتي')}، ${G('بتحب','بتحبي')} إيه في زمنكم؟`),order:T('أُحِبُّ أَنَّنا نَتَعَلَّمُ أَشْياءَ كَثيرَةً بِسُرْعَةٍ','بحب إننا بنتعلم حاجات كتير بسرعة')},
+   {say:T(`نَصيحَتي ${G('لَكَ','لَكِ')}: الْأَخْلاقُ قَبْلَ كُلِّ شَيْءٍ`,`نصيحتي ${G('ليك','ليكي')}: الأخلاق قبل أي حاجة`),ok:T('سَأَتَذَكَّرُ نَصيحَتَكَ دائِمًا يا جَدّي','هفتكر نصيحتك على طول يا جدو'),no:[T('هذِهِ نَصيحَةٌ قَديمَةٌ','دي نصيحة قديمة'),T('أُريدُ لُعْبَةً أُخْرى',G('عايز لعبة تانية','عايزة لعبة تانية'))]},
+   {say:T(`${G('أَسْعَدْتَني','أَسْعَدْتِني')} بِأَسْئِلَتِكَ!`,`${G('فرّحتني','فرّحتيني')} بأسئلتك!`),ok:T('شُكْرًا يا جَدّي، أَطالَ اللَّهُ عُمْرَكَ','شكرًا يا جدو، ربنا يطوّل في عمرك'),no:[T('انْتَهَيْتُ، لا أُريدُ أَنْ أَسْمَعَ أَكْثَرَ',G('خلصت، مش عايز أسمع أكتر','خلصت، مش عايزة أسمع أكتر')),T('نَحْتاجُ أَكْياسًا وَقُفّازاتٍ','محتاجين أكياس وجوانتيات')],wave:1}
+  ]},
+ {id:'f10',ic:'🎙️',title:'إِذاعَةُ الْمَدْرَسَةِ',desc:'ونس يحاورنا في الإذاعة: نبدي رأينا ونعلّله بـ«لأن»، ونقترح حلًّا.',scene:'hall',partner:'wones',
+  steps:(G,n,T)=>[
+   {say:T(`صَباحُ الْخَيْرِ! مَعَكُمْ إِذاعَةُ الْمَدْرَسَةِ، ${G('وَضَيْفُنا','وَضَيْفَتُنا')} الْيَوْمَ ${n}!`,`صباح الخير! معاكم إذاعة المدرسة، ${G('وضيفنا','وضيفتنا')} النهارده ${n}!`),ok:T('صَباحُ النّورِ، شُكْرًا عَلى الِاسْتِضافَةِ','صباح النور، شكرًا إنكم استضفتوني'),no:[T('لا أُريدُ الْكَلامَ',G('مش عايز أتكلم','مش عايزة أتكلم')),T('هذا تَنَمُّرٌ','ده تنمر')],wave:1},
+   {say:T(`ما ${G('رَأْيُكَ','رَأْيُكِ')}: هَلْ نَحْتاجُ الْواجِبَ الْمَنْزِلِيَّ؟`,'إيه رأيك: محتاجين الواجب البيتي؟'),branch:[
+     [T('نَعَمْ، لِأَنَّهُ يُساعِدُنا عَلى الْمُراجَعَةِ','أيوه، عشان بيساعدنا نراجع'),T('رَأْيٌ مُقْنِعٌ!','رأي مقنع!')],
+     [T('نَحْتاجُ قَليلًا مِنْهُ، لِأَنَّ اللَّعِبَ مُهِمٌّ أَيْضًا','محتاجين شوية منه، عشان اللعب مهم كمان'),T('تَوازُنٌ جَميلٌ!','توازن حلو!')]]},
+   {say:T(`وَما الْمادَّةُ الَّتي ${G('تُحِبُّها','تُحِبّينَها')}؟ وَلِماذا؟`,`${G('وبتحب','وبتحبي')} أنهي مادة؟ وليه؟`),fill:{t:T('أُحِبُّ الْعُلومَ ___ أَكْتَشِفُ أَشْياءَ جَديدَةً','بحب العلوم ___ بكتشف حاجات جديدة'),ans:T('لِأَنَّني','عشان'),opts:T(['لِأَنَّني','لكِنْ لا','مَتى'],['عشان','بس مش','إمتى'])}},
+   {say:T(`ما الَّذي ${G('تَتَمَنّى','تَتَمَنَّيْنَ')} أَنْ يَتَغَيَّرَ في الْمَدْرَسَةِ؟`,`${G('نفسك','نفسِك')} إيه يتغير في المدرسة؟`),order:T('أَتَمَنّى أَنْ تَكونَ عِنْدَنا مَكْتَبَةٌ أَكْبَرُ','نفسي يبقى عندنا مكتبة أكبر')},
+   {say:T('وَكَيْفَ نُحَقِّقُ ذلِكَ؟','وإزاي نحقق ده؟'),ok:T('نَتَبَرَّعُ بِالْكُتُبِ الَّتي قَرَأْناها','نتبرع بالكتب اللي قريناها'),no:[T('نَأْخُذُ كُتُبَ الْآخَرينَ دونَ إِذْنٍ','ناخد كتب غيرنا من غير استئذان'),T('نَنْتَظِرُ وَلا نَفْعَلُ شَيْئًا','نستنى ومنعملش حاجة')]},
+   {say:T(`رِسالَةٌ أَخيرَةٌ ${G('لِزُمَلائِكَ','لِزُمَلائِكِ')}؟`,`رسالة أخيرة ${G('لزمايلك','لزمايلِك')}؟`),pick:T(['اقْرَؤوا كُلَّ يَوْمٍ وَلَوْ صَفْحَةً واحِدَةً','كونوا لُطَفاءَ مَعَ بَعْضِكُمْ'],['اقروا كل يوم ولو صفحة واحدة','خليكم لطاف مع بعض']),reply:T('رِسالَةٌ رائِعَةٌ!','رسالة جميلة!')},
+   {say:T(`شُكْرًا يا ${n} عَلى هذا الْحِوارِ الرّائِعِ!`,`شكرًا يا ${n} على الحوار الجميل ده!`),ok:T('شُكْرًا لَكُمْ، وَصَباحُكُمْ سَعيدٌ','شكرًا ليكم، وصباحكم سعيد'),no:[T('الْحِوارُ كانَ مُمِلًّا','الحوار كان ممل'),T('أَيْنَ أَخي الصَّغيرُ؟','أخويا الصغير فين؟')],wave:1}
+  ]}
+]};
+
+
+
+
+/* ---------- state ---------- */
+const P=load(PKEY)||{g:null,n:''};if(!P.t)P.t='f';
+const DB=load(KEY)||{stars:{}};DB.stars=DB.stars||{};
+let level='kg',cur=null,steps=[],i=0,first=true,earned=[],learned=[],busy=false,token=0;
+const G=(b,g)=>P.g==='g'?g:b;
+const T=(f,a)=>P.t==='a'?a:f;
+const SK=id=>id+(P.t==='a'?'-a':'');
+
+/* ---------- views ---------- */
+function show(v){['vHome','vSetup','vPlay'].forEach(id=>$('#'+id).hidden=id!==v);window.scrollTo(0,0)}
+const mini=k=>`<svg viewBox="-70 -255 140 125">${person(K[k])}</svg>`;
+function home(){
+  stopAll();show('vHome');
+  $('#backLink').textContent='→ الرئيسية';$('#backLink').href='./';$('#backLink').onclick=null;
+  $('#playerChip').innerHTML=P.n?`${mini(P.g==='g'?'girl':'boy')}<b>${esc(P.n)}</b><button type="button" id="chg">تغيير</button>`:'';
+  $('#playerChip').hidden=!P.n;if(P.n)$('#chg').onclick=setup;
+  $('#tracks').innerHTML=TRACKS.map((t,k)=>`<button class="blk lvl ${k?'berry':'sky'}${P.t===t.id?' on':''}" type="button" data-t="${t.id}">${t.name}<small>${k?'كلام البيت والشارع في مصر':'لغة القرآن والكتب والمدرسة'}</small></button>`).join('');
+  $('#tracks').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{P.t=b.dataset.t;save(PKEY,P);home()});
+  const CL=['sun','sky','berry','grape','grass'];
+  $('#levels').innerHTML=LEVELS.map((l,k)=>`<button class="blk lvl ${CL[k]}${l.id===level?' on':''}" type="button" data-l="${l.id}" ${l.open?'':'disabled'}>${l.name}${l.open?'':'<small>قريبًا</small>'}</button>`).join('');
+  $('#levels').querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{level=b.dataset.l;home()});
+  const list=SITS[level]||[];
+  $('#mapBox').innerHTML=list.length?`<div class="grid">${list.map((s,k)=>{const st=DB.stars[SK(s.id)]||0,tot=s.steps(G,P.n||'',T).length;return `<button class="blk tile sit ${['grass','berry','grape','sky'][k%4]}" type="button" data-s="${k}" title="${s.desc}"><span class="te">${s.ic}</span><span class="tn">${s.title}</span><span class="ts">${st?'⭐ '+AR(st)+' / '+AR(tot):'ابدأ'}</span><span class="tm"><span style="width:${st/tot*100}%"></span></span></button>`}).join('')}</div>`
+    :'<div class="soon">مواقف هذا المستوى قريبًا إن شاء الله.</div>';
+  $('#mapBox').querySelectorAll('.sit').forEach(b=>b.onclick=()=>{const s=list[+b.dataset.s];if(!P.n){setup(s)}else start(s)});
+}
+function setup(next){
+  show('vSetup');
+  $('#backLink').textContent='→ المواقف';$('#backLink').href='#';$('#backLink').onclick=e=>{e.preventDefault();home()};
+  const pb=$('#pb'),pg=$('#pg'),nm=$('#nm'),go=$('#go');
+  pb.innerHTML=mini('boy')+'وَلَدٌ';pg.innerHTML=mini('girl')+'بِنْتٌ';
+  let g=P.g;nm.value=P.n||'';
+  const sync=()=>{pb.setAttribute('aria-pressed',g==='b');pg.setAttribute('aria-pressed',g==='g');go.disabled=!(g&&nm.value.trim())};
+  pb.onclick=()=>{g='b';sync()};pg.onclick=()=>{g='g';sync()};nm.oninput=sync;
+  nm.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};
+  go.onclick=()=>{P.g=g;P.n=nm.value.trim().replace(/\s+/g,' ');save(PKEY,P);(next&&next.steps)?start(next):home()};
+  sync();
+}
+
+/* ---------- voice ---------- */
+let arV=null;
+let VS=[];
+function pickVoice(){try{VS=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang))}catch(e){}}
+function voice(){if(!VS.length)pickVoice();const eg=VS.find(x=>/EG/i.test(x.lang));return P.t==='a'?(eg||VS[0]||null):(VS.find(x=>/SA|XA/i.test(x.lang))||VS.find(x=>!/EG/i.test(x.lang))||VS[0]||null)}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function stopAll(){token++;try{speechSynthesis.cancel()}catch(e){}}
+function speak(t,who){return new Promise(res=>{
+  const el=who==='w'?$('#P'):$('#C');if(el)el.classList.add('talk');
+  let done=false;const est=1300+t.length*120;
+  const fin=()=>{if(done)return;done=true;if(el)el.classList.remove('talk');res()};
+  try{if(!('speechSynthesis' in window))throw 0;speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);const v=voice();u.lang=v?v.lang:(P.t==='a'?'ar-EG':'ar-SA');if(v)u.voice=v;
+    u.rate=.8;u.pitch=who==='w'?({clerk:1.1,gpa:.8,mom:1.1,doc:.9,teach:1.15,seller:.95,gma:1.0,waiter:1,lib:1.1,yusuf:1.4,sara:1.5,dad:.9,driver:.9}[cur&&cur.partner]||1.2):1.5;u.onend=fin;u.onerror=()=>setTimeout(fin,est*.5);
+    speechSynthesis.speak(u);setTimeout(fin,est+3500);
+  }catch(e){setTimeout(fin,est)}
+});}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- game ---------- */
+function bubble(who,t,replay){
+  const b=who==='w'?$('#bw'):$('#bc');
+  if(!t){b.classList.add('hide');return}
+  b.innerHTML=`<span>${esc(t)}</span>`+(replay?`<button class="hear" type="button" aria-label="أعد الاستماع">${SPK}</button>`:'');
+  b.classList.remove('hide');if(replay)b.querySelector('button').onclick=()=>speak(t,who);
+}
+async function say(who,t,replay){bubble(who,t,replay);await speak(t,who)}
+function pop(t){const d=document.createElement('div');d.className='pop';d.textContent=t;$('#stage').appendChild(d);setTimeout(()=>d.remove(),1300)}
+function renderStars(){$('#stars').innerHTML=steps.map((_,k)=>`<span class="${earned[k]===2?'on':earned[k]===1?'half':''}">${STAR}</span>`).join('')}
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const actor=(id,k,x,s)=>`<g id="${id}" transform="translate(${x},402) scale(${s})">${person(K[k])}</g>`;
+
+function start(s){
+  stopAll();cur=s;steps=s.steps(G,P.n,T);i=0;earned=[];learned=[];
+  show('vPlay');
+  $('#backLink').textContent='→ المواقف';$('#backLink').href='#';$('#backLink').onclick=e=>{e.preventDefault();home()};
+  $('#gTitle').innerHTML=`${s.title}<small>${LEVELS.find(l=>l.id===level).name} · ${TRACKS.find(t=>t.id===P.t).name}</small>`;
+  const c=s.child||[220,.82];
+  $('#scene').innerHTML=DEFS+SCENES[s.scene]()+(s.extras||[]).map(e=>actor(e[0],e[1],e[2],e[3])).join('')
+    +actor('C',P.g==='g'?'girl':'boy',c[0],c[1])+actor('P',s.partner,s.px||585,s.ps||.92);
+  document.querySelectorAll('.pop').forEach(e=>e.remove());
+  bubble('c','');bubble('w','');renderStars();run();
+}
+function act(a){
+  const sc=$('#scene');
+  if(a==='cat'){sc.querySelector('#cat').classList.add('show');sc.querySelector('#bed').classList.add('hl')}
+  if(a==='apple'||a==='banana')sc.querySelector('#'+a).classList.add('show');
+  if(a==='fall')$('#P').classList.add('fall');
+  if(a==='up')$('#P').classList.remove('fall');
+  if(a==='sad')$('#P').classList.add('sad');
+  if(a==='happy')$('#P').classList.remove('sad');
+  if(a==='med')sc.querySelector('#med').classList.add('show');
+  const SH={rain:'rain',umb:'umb',ora:'ora',ban:'bnn',milk:'milk',cash:'cash',gift:'gift',cake:'cake',spill:'spill',food:'food',book:'book',juice:'juice'};
+  if(a==='clean'){const e=sc.querySelector('#trash');if(e)e.style.display='none';const f=sc.querySelector('#flowers');if(f)f.classList.add('show')}
+  if(a==='mop'){const e=sc.querySelector('#juice');if(e)e.classList.remove('show')}
+  if(a==='angry')$('#P').classList.add('angry');
+  if(a==='calm')$('#P').classList.remove('angry');
+  if(SH[a]){const e=sc.querySelector('#'+SH[a]);if(e)e.classList.add('show')}
+  if(a==='crash'){const t=sc.querySelector('#tower'),f=sc.querySelector('#fallen');if(t)t.style.display='none';if(f)f.classList.add('show');$('#P').classList.add('sad')}
+  if(a==='rebuild'){const t=sc.querySelector('#tower'),f=sc.querySelector('#fallen');if(t)t.style.display='';if(f)f.classList.remove('show');$('#P').classList.remove('sad')}
+  if(a==='blow'){const f=sc.querySelector('#flames');if(f)f.style.display='none'}
+  if(a==='tidy'){const e=sc.querySelector('#spill');if(e)e.classList.remove('show')}
+  if(a==='ring'){const e=sc.querySelector('#phone');if(e){e.classList.add('ring');setTimeout(()=>e.classList.remove('ring'),2200)}}
+}
+async function run(){
+  const my=token,st=steps[i];busy=false;first=true;
+  document.querySelectorAll('#scene .hl').forEach(e=>e.classList.remove('hl','wave'));
+  $('#scene').querySelectorAll('.wave').forEach(e=>e.classList.remove('wave'));
+  if(st.hl){const h=$('#scene').querySelector('#'+st.hl);h.classList.add('hl');if(['dad','mom','bro','gma'].includes(st.hl))h.classList.add('wave')}
+  if(st.pre)act(st.pre);
+  if(st.wave)$('#P').classList.add('wave');
+  if(st.waveAll)$('#scene').querySelectorAll('#dad,#mom,#bro,#gma,#P').forEach(e=>e.classList.add('wave'));
+  bubble('c','');$('#panel').innerHTML='<p class="note"></p>';
+  await say('w',st.say,true);if(my!==token)return;
+  $('#P').classList.remove('wave');
+  choices(st);
+}
+function choices(st){
+  let o,head=T(G('ماذا تَقولُ؟','ماذا تَقولينَ؟'),G('هتقول إيه؟','هتقولي إيه؟')),q='',cls='';
+  const rd=!!(LEVELS.find(l=>l.id===level)||{}).read;
+  if(st.age){o=AGES[P.t].map(a=>({t:T('عُمْري ','عندي ')+a[1],lab:`${a[0]}<span>${a[1]}</span>`,ok:true,num:1}));cls=' nums'}
+  else if(st.fill){const f=st.fill;head=T(G('أَكْمِلِ الْجُمْلَةَ','أَكْمِلي الْجُمْلَةَ'),G('كمّل الجملة','كمّلي الجملة'));
+    q=`<p class="big fillq">${esc(f.t).replace('___','<span class="blank">؟</span>')}</p>`;
+    o=shuffle(f.opts.map(w=>({t:f.t.replace('___',w),lab:esc(w),ok:w===f.ans,word:1})));cls=' words'}
+  else if(st.order){orderUI(st);return}
+  else if(st.branch)o=st.branch.map(([t,r])=>({t,ok:true,reply:r}));
+  else if(st.pick)o=st.pick.map((t,k)=>({t,ok:true,act:st.acts&&st.acts[k]}));
+  else o=shuffle([{t:st.ok,ok:true},...st.no.map(t=>({t,ok:false}))]);
+  const ear=!rd&&!st.fill&&!st.age;
+  $('#panel').innerHTML=`<h3>${head}</h3>${q}<div class="options${cls}">${o.map((x,k)=>
+    `<div class="ow"><button class="opt${x.num?' num':''}" type="button" data-i="${k}">${x.lab||esc(x.t)}</button>${ear?`<button class="hear" type="button" data-h="${k}" aria-label="استمع">${SPK}</button>`:''}</div>`).join('')}</div>
+    ${(rd||st.fill)&&!st.age?`<div class="row"><button class="blk sm plain" id="help" type="button">${SPK} ${T('مُساعَدَةٌ: اسْمَعِ الِاخْتِياراتِ','مساعدة: اسمع الاختيارات')}</button></div>`:''}`;
+  $('#panel').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>speak(o[+b.dataset.h].t,'c'));
+  $('#panel').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(b,o[+b.dataset.i],st));
+  const h=$('#help');if(h)h.onclick=async()=>{h.disabled=true;for(const x of o){await speak(st.fill?x.lab:x.t,'c')}h.disabled=false};
+}
+function orderUI(st){
+  const words=st.order.split(' ');let bank=words.map((w,k)=>({w,k}));
+  for(let tries=0;tries<10;tries++){bank=shuffle(bank);if(bank.map(b=>b.w).join(' ')!==st.order||words.length<2)break}
+  let ans=[];
+  const draw=()=>{
+    $('#ans').innerHTML=ans.length?ans.map((b,i)=>`<button class="chip in" type="button" data-a="${i}">${esc(b.w)}</button>`).join(''):`<span class="ph">${T(G('اضْغَطْ عَلى الْكَلِماتِ بِالتَّرْتيبِ','اضْغَطي عَلى الْكَلِماتِ بِالتَّرْتيبِ'),G('دوس على الكلمات بالترتيب','دوسي على الكلمات بالترتيب'))}</span>`;
+    $('#bank').innerHTML=bank.map((b,i)=>`<button class="chip" type="button" data-b="${i}">${esc(b.w)}</button>`).join('');
+    $('#chk').disabled=bank.length>0;
+    $('#ans').querySelectorAll('[data-a]').forEach(c=>c.onclick=()=>{bank.push(ans.splice(+c.dataset.a,1)[0]);draw()});
+    $('#bank').querySelectorAll('[data-b]').forEach(c=>c.onclick=()=>{ans.push(bank.splice(+c.dataset.b,1)[0]);draw()});
+  };
+  $('#panel').innerHTML=`<h3>${T(G('رَتِّبِ الْكَلِماتِ لِتَرُدَّ','رَتِّبي الْكَلِماتِ لِتَرُدّي'),G('رتّب الكلام عشان ترد','رتّبي الكلام عشان تردي'))}</h3>
+    <div class="ans" id="ans"></div><div class="bank" id="bank"></div>
+    <div class="row"><button class="blk sm sun" id="chk" type="button" disabled>${T('تَحَقَّقْ ✓','اتأكد ✓')}</button><button class="blk sm plain" id="clr" type="button">${T('امْسَحْ','امسح')}</button></div><p class="note" id="ont"></p>`;
+  $('#clr').onclick=()=>{bank=bank.concat(ans);ans=[];draw()};
+  $('#chk').onclick=async()=>{
+    if(busy)return;
+    if(ans.map(b=>b.w).join(' ')===st.order){pick($('#chk'),{t:st.order,ok:true},st)}
+    else{first=false;const a=$('#ans');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');
+      $('#ont').textContent=T(G('قَريبٌ! غَيِّرْ مَكانَ بَعْضِ الْكَلِماتِ','قَريبٌ! غَيِّري مَكانَ بَعْضِ الْكَلِماتِ'),G('قربت! غيّر مكان كام كلمة','قربتي! غيّري مكان كام كلمة'));
+      busy=true;await speak(T(G('حاوِلْ مَرَّةً أُخْرى','حاوِلي مَرَّةً أُخْرى'),G('حاول تاني','حاولي تاني')),'w');busy=false}
+  };
+  draw();
+}
+async function pick(btn,x,st){
+  if(busy)return;busy=true;const my=token;
+  if(!x.ok){first=false;btn.classList.remove('wrong');void btn.offsetWidth;btn.classList.add('wrong');
+    await say('w',T(G('حاوِلْ مَرَّةً أُخْرى','حاوِلي مَرَّةً أُخْرى'),G('حاول تاني','حاولي تاني')));if(my!==token)return;
+    bubble('w',st.say,true);busy=false;return}
+  btn.classList.add('right');$('#panel').querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  earned[i]=first?2:1;renderStars();pop(T(G('أَحْسَنْتَ!','أَحْسَنْتِ!'),G('شاطر!','شاطرة!')));learned.push(x.t);
+  if(x.act)act(x.act);
+  await say('c',x.t,true);if(my!==token)return;
+  await sayIt(x.t);if(my!==token)return;
+  if(st.post)act(st.post);
+  const rp=x.reply||st.reply;if(rp){await say('w',rp,true);if(my!==token)return}
+  if(st.after==='ball'){$('#panel').innerHTML='<h3>⚽</h3>';const bs=st.ballSay||T('هَيّا نَلْعَبُ!','يلا نلعب!');bubble('c','');bubble('w',bs);
+    const b=$('#scene').querySelector('#ball');b.classList.add('show');speak(bs,'w');await wait(3800);if(my!==token)return;b.classList.remove('show')}
+  i++;if(i<steps.length)run();else end();
+}
+const norm=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-يa-z ]/gi,' ').replace(/\s+/g,' ').trim();
+const REC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+async function recordBack(nt,btn){
+  btn.disabled=true;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mr=new MediaRecorder(stream),ch=[];
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+    mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());
+      const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));
+      const a=new Audio(url);a.onended=()=>{btn.disabled=false;nt.textContent=T(G('أَحْسَنْتَ! يُمْكِنُكَ أَنْ تُسَجِّلَ مَرَّةً أُخْرى','أَحْسَنْتِ! يُمْكِنُكِ أَنْ تُسَجِّلي مَرَّةً أُخْرى'),G('شاطر! ممكن تسجل تاني','شاطرة! ممكن تسجلي تاني'))};
+      nt.textContent=T(G('اسْمَعْ صَوْتَكَ…','اسْمَعي صَوْتَكِ…'),G('اسمع صوتك…','اسمعي صوتك…'));
+      a.play().catch(()=>{btn.disabled=false});$('#C').classList.remove('talk')};
+    mr.start();$('#C').classList.add('talk');
+    let left=5;nt.textContent=T(`أُسَجِّلُ… ${G('تَكَلَّمِ','تَكَلَّمي')} الْآنَ (${AR(left)})`,`بسجّل… ${G('اتكلم','اتكلمي')} دلوقتي (${AR(left)})`);
+    const iv=setInterval(()=>{left--;if(left<=0){clearInterval(iv);if(mr.state!=='inactive')mr.stop()}else nt.textContent=T(`أُسَجِّلُ… (${AR(left)})`,`بسجّل… (${AR(left)})`)},1000);
+  }catch(e){btn.disabled=false;nt.textContent=T('التَّسْجيلُ غَيْرُ مُتاحٍ هُنا، اضْغَطْ «قُلْتُها» بَعْدَ أَنْ تَقولَها','التسجيل مش متاح هنا، دوس «قُلْتُها» بعد ما تقولها')}
+}
+function sayIt(t){return new Promise(res=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  $('#panel').innerHTML=`<p class="turn">${T(G('دَوْرُكَ! قُلْها بِصَوْتِكَ','دَوْرُكِ! قوليها بِصَوْتِكِ'),G('دورك! قولها بصوتك','دورك! قوليها بصوتك'))}</p><p class="big">${esc(t)}</p>
+  <div class="row"><button class="blk sm plain" id="ag" type="button">${SPK} ${T('اسْمَعْها','اسمعها')}</button>${SR?`<button class="blk sm sky" id="mc" type="button">${MIC} ${T(G('قُلْها لي','قوليها لي'),G('قولها لي','قوليها لي'))}</button>`:''}${REC?`<button class="blk sm berry" id="rc" type="button">● ${T(G('سَجِّلْ وَاسْمَعْ صَوْتَكَ','سَجِّلي وَاسْمَعي صَوْتَكِ'),G('سجّل واسمع صوتك','سجّلي واسمعي صوتك'))}</button>`:''}<button class="blk sm sun" id="dn" type="button">قُلْتُها ✓</button></div><p class="note" id="nt"></p>`;
+  const nt=$('#nt');let over=false;const finish=()=>{if(over)return;over=true;res()};
+  $('#ag').onclick=()=>speak(t,'c');$('#dn').onclick=finish;
+  if(REC)$('#rc').onclick=()=>recordBack(nt,$('#rc'));
+  if(SR)$('#mc').onclick=()=>{
+    let rec;try{rec=new SR()}catch(e){nt.textContent='الميكروفون غير متاح هنا، اضغط «قُلْتُها».';return}
+    rec.lang=P.t==='a'?'ar-EG':'ar-SA';rec.interimResults=false;rec.maxAlternatives=3;nt.textContent=T('أَنا أَسْمَعُكَ الْآنَ…','أنا سامعك دلوقتي…');$('#C').classList.add('talk');
+    rec.onresult=e=>{
+      const heard=[...e.results[0]].map(a=>a.transcript),nn=norm(P.n).split(' ');
+      const keys=norm(t).split(' ').filter(w=>w.length>=3&&!nn.includes(w));
+      const hit=heard.some(h=>{const z=norm(h);return !keys.length||keys.some(k=>z.includes(k))});
+      if(hit){nt.textContent=T('رائِعٌ! سَمِعْتُكَ جَيِّدًا','جميل! سمعتك كويس');pop('★');setTimeout(finish,1100)}
+      else nt.textContent=`سَمِعْتُ: «${heard[0]||''}» — ${T(G('حاوِلْ مَرَّةً أُخْرى','حاوِلي مَرَّةً أُخْرى'),G('حاول تاني','حاولي تاني'))}`;
+    };
+    rec.onerror=()=>{nt.textContent='لم أسمع جيدًا، أو الميكروفون غير متاح. جرّب مرة أخرى أو اضغط «قُلْتُها».'};
+    rec.onend=()=>$('#C').classList.remove('talk');
+    try{rec.start()}catch(e){nt.textContent='الميكروفون غير متاح هنا، اضغط «قُلْتُها».'}
+  };
+});}
+function end(){
+  const n=earned.filter(x=>x===2).length,list=SITS[level],k=list.indexOf(cur),nx=list[k+1];
+  DB.stars[SK(cur.id)]=Math.max(DB.stars[SK(cur.id)]||0,n);save(KEY,DB);
+  const bye=cur.bye?cur.bye(G,T):T(G('أَنْتَ صَديقي!','أَنْتِ صَديقَتي!'),G('إنت صاحبي!','إنتي صاحبتي!'));
+  bubble('c','');bubble('w',bye);speak(bye,'w');
+  $('#P').classList.add('wave');$('#C').classList.add('wave');
+  const u=[...new Set(learned)];
+  $('#panel').innerHTML=`<h3>${T(G('أَحْسَنْتَ يا','أَحْسَنْتِ يا'),'برافو يا')} ${esc(P.n)}! ${AR(n)} نُجومٍ مِنْ ${AR(steps.length)}</h3>
+  <p class="hint" style="margin:0;text-align:center">الجمل التي تعلّمناها في هذا الموقف:</p>
+  <ul class="learn">${u.map((t,j)=>`<li><span>${esc(t)}</span><button class="hear" type="button" data-r="${j}" aria-label="استمع">${SPK}</button></li>`).join('')}</ul>
+  <div class="row">${nx?`<button class="blk sm sun" id="nx" type="button">الْمَوْقِفُ التّالي: ${nx.title}</button>`:''}<button class="blk sm plain" id="ag2" type="button">الْعَبْ مَرَّةً أُخْرى</button><button class="blk sm plain" id="mp" type="button">كُلُّ الْمَواقِفِ</button></div>`;
+  $('#panel').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>speak(u[+b.dataset.r],'c'));
+  if(nx)$('#nx').onclick=()=>start(nx);
+  $('#ag2').onclick=()=>start(cur);$('#mp').onclick=home;
+}
+home();
+}
+</script>
+</body>
+</html>
