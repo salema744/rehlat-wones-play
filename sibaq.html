@@ -226,7 +226,10 @@ const TRUE_T='صَحٌّ ✓', FALSE_T='خَطَأٌ ✗';
 function build(L){
   const qs=[];
   (L.match||[]).forEach(m=>{const all=m.pairs.map(p=>p[1]);m.pairs.forEach(([w,mean])=>{
-    qs.push({t:'معنى الكلمة',q:`مَا مَعْنَى كَلِمَةِ «${w}»؟`,o:shuffle([mean,...shuffle(all.filter(x=>x!==mean)).slice(0,2)]),a:mean})})});
+    qs.push({t:'الكلمات',q:`${(m.prompt||'مَا مَعْنَى كَلِمَةِ:').replace(/[:؟]\s*$/,'')} «${w}»؟`,o:shuffle([mean,...shuffle(all.filter(x=>x!==mean)).slice(0,2)]),a:mean})})});
+  (L.classify||[]).forEach(set=>set.items.forEach(([tx,a,pic,own])=>{const c=own||set.cats;if(c.length<=3&&c.includes(a))
+    qs.push({t:'صنّف',q:`${set.prompt} «${tx.replace('_','ـــ')}»`,o:shuffle(c),a})}));
+  if(L.pick&&L.pick.yes)L.pick.yes.forEach(y=>qs.push({t:'اختر',q:L.pick.prompt,o:shuffle([y,...shuffle(L.pick.no).slice(0,2)]),a:y}));
   (L.pairs||[]).forEach(([w,op],i,arr)=>{const all=arr.map(p=>p[1]);
     qs.push({t:'الكلمة وعكسها',q:`مَا عَكْسُ كَلِمَةِ «${w}»؟`,o:shuffle([op,...shuffle(all.filter(x=>x!==op)).slice(0,2)]),a:op})});
   (L.questions||[]).forEach(x=>qs.push({t:'فهم النص',q:x.text?`${x.q} «${x.text}»`:x.q,o:shuffle(x.options),a:x.answer}));
